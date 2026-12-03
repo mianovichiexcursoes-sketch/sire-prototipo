@@ -44,7 +44,7 @@ class Command(BaseCommand):
         dados = json.loads(DADOS.read_text(encoding="utf-8"))
         agencias = self._agencias(dados["agencias"])
 
-        criadas = existentes = passadas = 0
+        criadas = existentes = passadas = ajustadas = 0
         novas_fotos = 0
         for item in dados["excursoes"]:
             saida = date.fromisoformat(item["saida"])
@@ -54,12 +54,15 @@ class Command(BaseCommand):
             excursao, criada = self._excursao(agencias[item["agencia"]], item, saida)
             criadas += criada
             existentes += not criada
+            if not criada and item.get("ajustar"):
+                ajustadas += self._ajustar(excursao, item, saida)
             novas_fotos += self._fotos(excursao, item.get("fotos", []))
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Portfólio: {criadas} excursões criadas, {existentes} já existiam, "
-                f"{passadas} ignoradas por data passada, {novas_fotos} fotos enviadas."
+                f"{ajustadas} ajustadas, {passadas} ignoradas por data passada, "
+                f"{novas_fotos} fotos enviadas."
             )
         )
 
@@ -117,6 +120,58 @@ class Command(BaseCommand):
             excursao.status = StatusExcursao.PUBLICADA
             excursao.save(update_fields=["status"])
         return excursao, True
+
+    @transaction.atomic
+    def _ajustar(self, excursao, item, saida):
+        """Itens com "ajustar": iguala a excursão existente ao arquivo de dados.
+
+        Só age se ainda não houver reservas (não muda o que um passageiro já
+        contratou). Fotos em número diferente do previsto são retiradas do
+        Drive e do banco, para serem reenviadas na ordem do arquivo.
+        Devolve 1 se algo mudou; numa segunda execução não muda nada.
+        """
+        if excursao.reservas.exists():
+            self.stdout.write(self.style.WARNING(
+                f"{excursao.titulo}: tem reservas, ajuste não aplicado."))
+            return 0
+        desejado = {
+            "destino": item["destino"],
+            "tipo_pacote": item.get("tipo") or None,
+            "descricao": item.get("descricao", ""),
+            "roteiro": item.get("roteiro", ""),
+            "inclusos": item.get("inclusos", ""),
+            "data_saida": saida,
+            "data_retorno": date.fromisoformat(item["retorno"]) if item.get("retorno") else None,
+            "valor": Decimal(item["valor"]),
+            "capacidade": item["capacidade"],
+        }
+        mudou = False
+        for campo, valor in desejado.items():
+            if getattr(excursao, campo) != valor:
+                setattr(excursao, campo, valor)
+                mudou = True
+        if mudou:
+            excursao.full_clean()
+            excursao.save()
+
+        embarques = [(local, time(*(int(p) for p in h.split(":")))) for local, h in item["embarques"]]
+        atuais = list(excursao.pontos_embarque.order_by("id").values_list("local", "horario"))
+        if atuais != embarques:
+            excursao.pontos_embarque.all().delete()
+            for local, horario in embarques:
+                PontoEmbarque.objects.create(excursao=excursao, local=local, horario=horario)
+            mudou = True
+
+        fotos = excursao.fotos.all()
+        if fotos and len(fotos) != len(item.get("fotos", [])) and drive_fotos.configurado():
+            for foto in fotos:
+                try:
+                    drive_fotos.excluir(foto.drive_id)
+                except drive_fotos.FalhaDrive as erro:
+                    self.stdout.write(self.style.WARNING(f"Foto antiga não removida do Drive: {erro}"))
+                foto.delete()
+            mudou = True
+        return int(mudou)
 
     def _fotos(self, excursao, nomes):
         if not nomes or excursao.fotos.exists() or not drive_fotos.configurado():

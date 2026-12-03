@@ -72,3 +72,47 @@ class CarregarPortfolio(TestCase):
         texto = rodar()
         self.assertEqual(FotoExcursao.objects.count(), 0)
         self.assertIn("0 fotos enviadas", texto)
+
+
+class AjustePelasArtes(TestCase):
+    """Itens marcados com "ajustar" igualam a excursão já publicada ao arquivo."""
+
+    def setUp(self):
+        rodar()
+        self.thome = Excursao.objects.get(titulo__startswith="São Thomé")
+        # Simula a versão publicada antes do ajuste (dados da planilha).
+        Excursao.objects.filter(pk=self.thome.pk).update(
+            valor=399.90, data_saida=date(2026, 12, 5), data_retorno=date(2026, 12, 6))
+
+    def test_ajusta_uma_vez_e_depois_nao_muda(self):
+        texto = rodar()
+        self.assertIn("1 ajustadas", texto)
+        self.thome.refresh_from_db()
+        self.assertEqual(str(self.thome.valor), "419.90")
+        self.assertEqual(self.thome.data_saida, date(2026, 12, 7))
+        self.assertIn("479,90", self.thome.descricao)
+        self.assertIn("0 ajustadas", rodar())
+
+    @override_settings(**DRIVE)
+    def test_troca_fotos_pela_arte_na_ordem_do_arquivo(self):
+        FotoExcursao.objects.create(excursao=self.thome, drive_id="antiga")
+        ids = iter(f"novo{n}" for n in range(1000))
+        with patch.object(drive_fotos, "excluir") as excluir, \
+                patch.object(drive_fotos, "enviar", side_effect=lambda *_: next(ids)):
+            rodar()
+            excluir.assert_called_once_with("antiga")
+            self.assertEqual(self.thome.fotos.count(), 2)
+            rodar()
+            self.assertEqual(self.thome.fotos.count(), 2)
+
+    def test_nao_ajusta_excursao_com_reserva(self):
+        from django.contrib.auth.models import User
+        from sire.models import Reserva, TipoPerfil
+        conta = User.objects.create(username="passageiro_teste")
+        PerfilUsuario.objects.create(usuario=conta, tipo=TipoPerfil.PASSAGEIRO)
+        Reserva.objects.create(passageiro=conta, excursao=self.thome,
+                               ponto_embarque=self.thome.pontos_embarque.first())
+        texto = rodar()
+        self.assertIn("ajuste não aplicado", texto)
+        self.thome.refresh_from_db()
+        self.assertEqual(self.thome.data_saida, date(2026, 12, 5))
