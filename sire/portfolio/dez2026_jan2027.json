@@ -1,5 +1,5 @@
 {
-  "fonte": "Planilha 'Turística 2026/2027' (aba Turísticas 2026) e artes de divulgação da Mianovichi Excursões. Capacidade (46 lugares, ônibus semileito) e horários marcados como 'a confirmar' são estimativas do portfólio. São Thomé (07/12, R$ 419,90/479,90) e Holambra (R$ 399,90) seguem as artes de divulgação, para apresentação; a planilha registra 05–06/12 e R$ 399,90 (São Thomé) e R$ 419,90 (Holambra).",
+  "fonte": "Planilha 'Turística 2026/2027' (aba Turísticas 2026) e artes de divulgação da Mianovichi Excursões. Capacidade (46 lugares, ônibus semileito) e horários marcados como 'a confirmar' são estimativas do portfólio. São Thomé (07/12, R$ 419,90/479,90) e Holambra (R$ 399,90) seguem as artes de divulgação, para apresentação; a planilha registra 05–06/12 e R$ 399,90 (São Thomé) e R$ 419,90 (Holambra). Cabo Frio + Arraial (Natal) segue a arte de valores (R$ 1.999,90 e R$ 2.699,90; criança paga como adulto); a planilha registra R$ 1.899,90 e criança R$ 999,90.",
   "agencias": [
     {
       "chave": "mianovichi",
@@ -200,9 +200,9 @@
       "tipo": "COM_HOSPEDAGEM",
       "saida": "2026-12-22",
       "retorno": "2026-12-27",
-      "valor": "1899.90",
+      "valor": "1999.90",
       "capacidade": 46,
-      "descricao": "Natal na Região dos Lagos, com pousada exclusiva da agência. Valor por pessoa em quarto duplo ou triplo privativo; quarto compartilhado (ou privativo a partir de 4 pessoas) R$ 1.699,90. Criança: R$ 999,90 (colo até 5 anos não paga). Pagamento: entrada de R$ 200,00 + parcelas, ou até 12x no cartão.",
+      "descricao": "Natal na Região dos Lagos, com pousada exclusiva da agência. Valor por pessoa em quarto quádruplo ou em quarto coletivo (dividido entre sexos); quarto casal R$ 2.699,90 por pessoa. Criança: mesmos valores de adulto. Fotos dos quartos meramente ilustrativas. Pagamento: entrada de R$ 200,00 + parcelas, ou até 12x no cartão.",
       "roteiro": "Dia 22/12: saída\nHospedagem em pousada exclusiva da agência\nPasseio de barco de 4 horas com open bar e open food\nDias livres para as praias de Cabo Frio e Arraial do Cabo\nDia 27/12: retorno",
       "inclusos": "Transporte\nPousada exclusiva da agência, com banheiro privativo em todos os quartos\nAr-condicionado (das 20h às 7h) e armários privativos\nCozinha liberada\n4 cafés da manhã\n3 jantares\nPasseio de barco de 4 h com open bar e open food\nEstacionamento na entrada da cidade e transfer até a pousada",
       "embarques": [
@@ -212,8 +212,10 @@
         ]
       ],
       "fotos": [
+        "cabo_frio_natal_valores.jpg",
         "arraial_paisagem.jpg"
-      ]
+      ],
+      "ajustar": true
     },
     {
       "agencia": "mianovichi",
