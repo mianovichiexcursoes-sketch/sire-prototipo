@@ -588,3 +588,50 @@ def passageiros_excursao(request, id):
         "sire/passageiros_excursao.html",
         {"excursao": excursao, "reservas": reservas},
     )
+
+
+@login_required
+def reservas_recentes_agencia(request):
+    """EVO-RES-01: consulta de reservas da agência, sem operações financeiras."""
+    from django import forms
+    from django.core.paginator import Paginator
+
+    perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+    excursoes = Excursao.objects.filter(agencia_id=perfil.agencia_id).order_by(
+        "data_saida", "titulo", "id"
+    )
+
+    class FiltroReservasForm(forms.Form):
+        excursao = forms.ModelChoiceField(
+            label="Viagem", queryset=excursoes, required=False,
+            empty_label="Todas as viagens",
+        )
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.fields["excursao"].label_from_instance = (
+                lambda e: f"{e.titulo} — {e.data_saida:%d/%m/%Y}"
+            )
+
+    filtro = FiltroReservasForm(request.GET)
+    reservas = Reserva.objects.filter(
+        excursao__agencia_id=perfil.agencia_id
+    ).select_related("excursao", "passageiro", "ponto_embarque", "assento").order_by(
+        "-data_reserva", "-id"
+    )
+    excursao_id = ""
+    if filtro.is_valid():
+        excursao = filtro.cleaned_data["excursao"]
+        if excursao:
+            excursao_id = excursao.pk
+            reservas = reservas.filter(excursao_id=excursao_id)
+    else:
+        # Identificadores inválidos ou de outra agência nunca retornam dados.
+        reservas = reservas.none()
+    pagina = Paginator(reservas, 20).get_page(request.GET.get("page"))
+    return render(request, "sire/reservas_recentes_agencia.html", {
+        "agencia": perfil.agencia,
+        "filtro": filtro,
+        "pagina": pagina,
+        "excursao_id": excursao_id,
+    })

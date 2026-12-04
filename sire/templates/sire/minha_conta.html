@@ -37,6 +37,9 @@
             </dd>
         </dl>
     </article>
+    {% if perfil.tipo == 'AGENTE' and perfil.agencia_id %}
+        <p><a class="botao" href="{% url 'sire:reservas_recentes_agencia' %}">Últimas reservas da agência</a></p>
+    {% endif %}
     {% if compartilhada %}
         <p>
             Esta é uma conta compartilhada da demonstração. A senha é definida pela

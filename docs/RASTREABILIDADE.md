@@ -110,3 +110,7 @@ monografia não foi alterada.
   nenhuma reserva tiver poltrona.
 - Concorrência: AS-VF-10 (5 passageiros disputando a mesma poltrona) roda no
   CI em PostgreSQL ("Testes em PostgreSQL (com concorrência)").
+
+
+### EVO-RES-01 — Consulta de reservas recentes (03/12/2026)
+Extensão posterior à entrega da monografia, relacionada ao UC13, sem alteração da baseline. Requisito, critérios e roteiro: [EVOLUCAO_RESERVAS_RECENTES_20261203.md](EVOLUCAO_RESERVAS_RECENTES_20261203.md). Testes: `sire/tests/test_reservas_recentes.py`.
