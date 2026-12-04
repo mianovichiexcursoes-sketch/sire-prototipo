@@ -1,0 +1,24 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+<a href="{% url 'sire:minhas_reservas' %}">Voltar às minhas reservas</a>
+<h1>{{ reserva.excursao.titulo }}</h1>
+<p>Reserva nº {{ reserva.id }} · {{ reserva.get_status_display }}</p>
+<p>Viajante: {{ reserva.nome_viajante }}</p><p>Agência: {{ reserva.excursao.agencia }} · Saída: {{ reserva.excursao.data_saida|date:'d/m/Y' }} · Embarque: {{ reserva.ponto_embarque }}</p>
+{% if reserva.assento %}<p>{{ reserva.assento }}</p>{% elif reserva.assento_liberado %}<p>Poltrona anteriormente reservada: {{ reserva.assento_liberado }}</p>{% endif %}
+{% if reserva.motivo_decisao %}<p>{{ reserva.motivo_decisao }}</p>{% endif %}
+{% if reserva.status == 'PENDENTE' and futura %}
+<article><h2>Pedido aguardando aprovação</h2><p>Você pode retirar o pedido antes da análise da agência.</p>
+<form method="post" action="{% url 'sire:solicitar_reserva' reserva.id %}">{% csrf_token %}<button name="acao" value="retirar">Retirar pedido e liberar vaga</button></form></article>
+{% elif reserva.status == 'CONFIRMADA' and futura %}
+{% if pendente %}
+<article><p>{{ pendente.get_tipo_display }} — em análise. A reserva original continua válida.</p>
+<form method="post" action="{% url 'sire:solicitar_reserva' reserva.id %}">{% csrf_token %}<button name="acao" value="retirar_solicitacao">Retirar solicitação</button></form></article>
+{% else %}
+<article><h2>Solicitar cancelamento</h2><p>A agência analisará o pedido. Este protótipo não calcula multas nem processa reembolsos.</p>
+<form method="post" action="{% url 'sire:solicitar_reserva' reserva.id %}">{% csrf_token %}<label>Motivo <textarea name="motivo" maxlength="500" required></textarea></label><button name="acao" value="CANCELAMENTO">Enviar pedido de cancelamento</button></form></article>
+{% if embarques %}<article><h2>Solicitar alteração de embarque</h2>
+<form method="post" action="{% url 'sire:solicitar_reserva' reserva.id %}">{% csrf_token %}<label>Novo embarque <select name="embarque" required><option value="">Selecione</option>{% for ponto in embarques %}<option value="{{ ponto.id }}">{{ ponto }}</option>{% endfor %}</select></label><label>Motivo <textarea name="motivo" maxlength="500" required></textarea></label><button name="acao" value="ALTERACAO">Solicitar alteração</button></form></article>{% endif %}
+{% endif %}{% endif %}
+<h2>Histórico de solicitações</h2>
+{% for pedido in solicitacoes %}<article><p>{{ pedido.get_tipo_display }} · {{ pedido.get_estado_display }} · {{ pedido.criada_em|date:'d/m/Y H:i' }}</p><p>{{ pedido.motivo }}</p>{% if pedido.novo_embarque %}<p>Embarque solicitado: {{ pedido.novo_embarque }}</p>{% endif %}{% if pedido.resposta %}<p>Resposta da agência: {{ pedido.resposta }}</p>{% endif %}</article>{% empty %}<p>Nenhuma solicitação.</p>{% endfor %}
+{% endblock %}

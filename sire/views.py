@@ -1,6 +1,7 @@
 """Views do SIRE. Correspondência com os UC em docs/RASTREABILIDADE.md."""
 
 import logging
+import unicodedata
 
 from django.conf import settings
 from django.contrib import messages
@@ -13,6 +14,7 @@ from django.db.models import Max, Q
 from django.http import HttpResponse, HttpResponseRedirect, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from . import recuperacao, drive_fotos
@@ -32,7 +34,7 @@ from .forms import (
 )
 from .models import (
     Assento, Excursao, FotoExcursao, LocalEmbarque, ModeloOnibus, Reserva, StatusExcursao,
-    TipoPerfil, VendaExterna,
+    TipoPerfil, VendaExterna, StatusReserva, SolicitacaoReserva,
 )
 
 logger = logging.getLogger("sire.recuperacao")
@@ -463,6 +465,26 @@ def detalhe_excursao(request, id):
     return render(request, "sire/detalhe_excursao.html", {"excursao": excursao})
 
 
+def _nome_normalizado(nome):
+    return " ".join("".join(c for c in unicodedata.normalize("NFKD", nome.casefold()) if not unicodedata.combining(c)).split())
+
+
+def _conferir_viajante(reserva):
+    nome = _nome_normalizado(reserva.nome_viajante)
+    nascimento = reserva.nascimento_viajante
+    titular = reserva.passageiro
+    if reserva.viajante_nome:
+        nome_titular = _nome_normalizado(titular.get_full_name() or titular.username)
+        nasc_titular = getattr(getattr(titular, "perfil", None), "data_nascimento", None)
+        if nome == nome_titular and (not nasc_titular or nascimento == nasc_titular):
+            raise ValidationError("Para viajar você mesmo, selecione Eu mesmo(a).")
+    for existente in reserva.excursao.reservas_ativas().select_related("passageiro", "passageiro__perfil"):
+        if not reserva.viajante_nome and not existente.viajante_nome and existente.passageiro_id == reserva.passageiro_id:
+            raise ValidationError("Você já tem uma reserva ativa para esta viagem. Para outra vaga, informe os dados de outra pessoa.")
+        if nome == _nome_normalizado(existente.nome_viajante) and nascimento and nascimento == existente.nascimento_viajante:
+            raise ValidationError("Já existe uma reserva ativa com esses dados de viajante nesta viagem. Confira os dados com a agência.")
+
+
 @login_required
 def realizar_reserva(request, id):
     exigir_perfil(request, TipoPerfil.PASSAGEIRO)
@@ -491,10 +513,14 @@ def realizar_reserva(request, id):
                     excursao=excursao,
                     ponto_embarque=form.cleaned_data["ponto_embarque"],
                     assento=form.cleaned_data.get("assento"),
+                    status=StatusReserva.PENDENTE,
+                    viajante_nome=form.cleaned_data['viajante_nome'],
+                    viajante_nascimento=form.cleaned_data['viajante_nascimento'],
                 )
                 reserva.full_clean()
+                _conferir_viajante(reserva)
                 reserva.save()
-            messages.success(request, "Reserva realizada com sucesso.")
+            messages.success(request, "Solicitação enviada. Aguarde a aprovação da agência; nenhum pagamento foi realizado.")
             return redirect("sire:minhas_reservas")
         except ValidationError as erro:
             form.add_error(None, "; ".join(erro.messages))
@@ -707,7 +733,16 @@ def minhas_reservas(request):
     reservas = Reserva.objects.filter(passageiro=request.user).select_related(
         "excursao", "excursao__agencia", "ponto_embarque", "assento"
     )
-    return render(request, "sire/minhas_reservas.html", {"reservas": reservas})
+    hoje = timezone.localdate()
+    proximas, historico = [], []
+    for reserva in reservas.prefetch_related("solicitacoes"):
+        ativa = reserva.status in (StatusReserva.PENDENTE, StatusReserva.CONFIRMADA)
+        if ativa and (reserva.excursao.data_retorno or reserva.excursao.data_saida) >= hoje:
+            proximas.append(reserva)
+        else:
+            historico.append(reserva)
+    proximas.sort(key=lambda r: (r.excursao.data_saida, r.pk))
+    return render(request, "sire/minhas_reservas.html", {"reservas": reservas, "proximas": proximas, "historico": historico})
 
 
 @login_required
@@ -731,7 +766,7 @@ def passageiros_excursao(request, id):
     return render(
         request,
         "sire/passageiros_excursao.html",
-        {"excursao": excursao, "reservas": reservas,
+        {"excursao": excursao, "reservas": reservas.filter(status=StatusReserva.CONFIRMADA),
          "vendas": excursao.vendas_externas.select_related("ponto_embarque", "assento")},
     )
 
@@ -781,3 +816,144 @@ def reservas_recentes_agencia(request):
         "pagina": pagina,
         "excursao_id": excursao_id,
     })
+
+def _consulta_reserva(request, pk, agente=False):
+    if agente:
+        perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+        return get_object_or_404(Reserva.objects.select_related("excursao", "passageiro", "ponto_embarque", "assento"), pk=pk, excursao__agencia_id=perfil.agencia_id)
+    exigir_perfil(request, TipoPerfil.PASSAGEIRO)
+    return get_object_or_404(Reserva.objects.select_related("excursao", "passageiro", "ponto_embarque", "assento"), pk=pk, passageiro=request.user)
+
+
+@login_required
+def detalhe_reserva(request, pk):
+    reserva = _consulta_reserva(request, pk)
+    return render(request, "sire/detalhe_reserva.html", {
+        "reserva": reserva, "solicitacoes": reserva.solicitacoes.all(),
+        "pendente": reserva.solicitacoes.filter(estado="PENDENTE").first(),
+        "futura": reserva.excursao.data_saida > timezone.localdate(),
+        "embarques": reserva.excursao.pontos_embarque.exclude(pk=reserva.ponto_embarque_id),
+    })
+
+
+@login_required
+def analisar_reserva(request, pk):
+    reserva = _consulta_reserva(request, pk, agente=True)
+    return render(request, "sire/analisar_reserva.html", {
+        "reserva": reserva, "solicitacoes": reserva.solicitacoes.all(),
+        "futura": reserva.excursao.data_saida >= timezone.localdate(),
+    })
+
+
+def _motivo(request):
+    return request.POST.get("motivo", "").strip()
+
+
+@login_required
+@require_POST
+def decidir_reserva(request, pk):
+    inicial = _consulta_reserva(request, pk, agente=True)
+    acao = request.POST.get("acao")
+    motivo = _motivo(request)
+    with transaction.atomic():
+        Excursao.objects.select_for_update().get(pk=inicial.excursao_id)
+        reserva = Reserva.objects.select_for_update().get(pk=pk)
+        if reserva.status != StatusReserva.PENDENTE or reserva.excursao.data_saida < timezone.localdate():
+            messages.error(request, "Solicitação não está disponível para decisão.")
+        elif acao == "aprovar":
+            reserva.status = StatusReserva.CONFIRMADA
+            reserva.save(update_fields=["status"])
+            messages.success(request, "Reserva aprovada.")
+        elif acao == "recusar" and 0 < len(motivo) <= 500:
+            reserva.status = StatusReserva.RECUSADA
+            reserva.motivo_decisao = motivo
+            reserva.liberar_assento()
+            reserva.save(update_fields=["status", "motivo_decisao", "assento", "assento_liberado"])
+            messages.success(request, "Reserva recusada e vaga liberada.")
+        else:
+            messages.error(request, "Informe um motivo de até 500 caracteres para recusar.")
+    return redirect("sire:analisar_reserva", pk=pk)
+
+
+@login_required
+@require_POST
+def solicitar_reserva(request, pk):
+    inicial = _consulta_reserva(request, pk)
+    acao = request.POST.get("acao")
+    motivo = _motivo(request)
+    with transaction.atomic():
+        Excursao.objects.select_for_update().get(pk=inicial.excursao_id)
+        reserva = Reserva.objects.select_for_update().get(pk=pk)
+        if reserva.excursao.data_saida <= timezone.localdate():
+            messages.error(request, "Para viagens em andamento ou próximas da saída, consulte a agência.")
+        elif acao == "retirar" and reserva.status == StatusReserva.PENDENTE:
+            reserva.status = StatusReserva.CANCELADA
+            reserva.motivo_decisao = "Pedido retirado pelo passageiro."
+            reserva.liberar_assento()
+            reserva.save(update_fields=["status","motivo_decisao","assento","assento_liberado"])
+            messages.success(request, "Pedido retirado e vaga liberada.")
+        elif acao == "retirar_solicitacao":
+            n = reserva.solicitacoes.filter(estado="PENDENTE").update(estado="RETIRADA", decidida_em=timezone.now())
+            if n:
+                messages.success(request, "Solicitação retirada; reserva original mantida.")
+        elif reserva.status == StatusReserva.CONFIRMADA and acao in ("CANCELAMENTO","ALTERACAO"):
+            if reserva.solicitacoes.filter(estado="PENDENTE").exists():
+                messages.error(request, "Já existe uma solicitação em análise.")
+            elif not 0 < len(motivo) <= 500:
+                messages.error(request, "Informe o motivo, com até 500 caracteres.")
+            else:
+                novo = None
+                if acao == "ALTERACAO":
+                    valor = request.POST.get("embarque", "")
+                    if valor.isascii() and valor.isdigit() and len(valor) <= 18:
+                        novo = reserva.excursao.pontos_embarque.exclude(pk=reserva.ponto_embarque_id).filter(pk=int(valor)).first()
+                if acao == "ALTERACAO" and novo is None:
+                    messages.error(request, "Selecione outro ponto de embarque desta viagem.")
+                else:
+                    SolicitacaoReserva.objects.create(reserva=reserva, tipo=acao, motivo=motivo, novo_embarque=novo)
+                    messages.success(request, "Solicitação enviada à agência. Sua reserva continua válida enquanto estiver em análise.")
+        else:
+            messages.error(request, "Ação indisponível para esta reserva.")
+    return redirect("sire:detalhe_reserva", pk=pk)
+
+
+@login_required
+@require_POST
+def decidir_solicitacao(request, pk, sid):
+    inicial = _consulta_reserva(request, pk, agente=True)
+    acao = request.POST.get("acao")
+    motivo = _motivo(request)
+    with transaction.atomic():
+        Excursao.objects.select_for_update().get(pk=inicial.excursao_id)
+        reserva = Reserva.objects.select_for_update().get(pk=pk)
+        pedido = get_object_or_404(SolicitacaoReserva.objects.select_for_update(), pk=sid, reserva=reserva)
+        if pedido.estado != "PENDENTE" or reserva.status != StatusReserva.CONFIRMADA or reserva.excursao.data_saida <= timezone.localdate():
+            messages.error(request, "Solicitação não está disponível para decisão.")
+        elif acao == "recusar" and 0 < len(motivo) <= 500:
+            pedido.estado = "RECUSADA"
+            pedido.resposta = motivo
+            pedido.decidida_em = timezone.now()
+            pedido.decidida_por = request.user
+            pedido.save()
+            messages.success(request, "Solicitação respondida; reserva original mantida.")
+        elif acao == "aprovar":
+            if pedido.tipo == "CANCELAMENTO":
+                reserva.status = StatusReserva.CANCELADA
+                reserva.motivo_decisao = "Cancelamento aceito pela agência."
+                reserva.liberar_assento()
+                reserva.save(update_fields=["status","motivo_decisao","assento","assento_liberado"])
+            elif pedido.tipo == "ALTERACAO" and pedido.novo_embarque and pedido.novo_embarque.excursao_id == reserva.excursao_id:
+                reserva.ponto_embarque = pedido.novo_embarque
+                reserva.save(update_fields=["ponto_embarque"])
+            else:
+                messages.error(request, "Solicitação inválida.")
+                return redirect("sire:analisar_reserva", pk=pk)
+            pedido.estado = "ACEITA"
+            pedido.resposta = motivo[:500]
+            pedido.decidida_em = timezone.now()
+            pedido.decidida_por = request.user
+            pedido.save()
+            messages.success(request, "Solicitação aceita. Nenhum valor financeiro foi movimentado.")
+        else:
+            messages.error(request, "Informe o motivo da recusa.")
+    return redirect("sire:analisar_reserva", pk=pk)

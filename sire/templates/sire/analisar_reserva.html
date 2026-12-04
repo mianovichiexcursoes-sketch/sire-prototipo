@@ -1,0 +1,20 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+<a href="{% url 'sire:reservas_recentes_agencia' %}">Voltar às últimas reservas</a>
+<h1>Analisar reserva nº {{ reserva.id }}</h1>
+<p>{{ reserva.get_status_display }} · {{ reserva.excursao.titulo }} · {{ reserva.excursao.data_saida|date:'d/m/Y' }}</p>
+<p>Titular: {{ reserva.passageiro.username }} · Nascimento: {{ reserva.nascimento_viajante|date:'d/m/Y'|default:'—' }}</p><p>Passageiro: {{ reserva.nome_viajante }} · Embarque: {{ reserva.ponto_embarque }}{% if reserva.assento %} · {{ reserva.assento }}{% endif %}</p>
+{% if reserva.motivo_decisao %}<p>{{ reserva.motivo_decisao }}</p>{% endif %}
+{% if reserva.status == 'PENDENTE' and futura %}
+<article><h2>Decidir solicitação de reserva</h2>
+<form method="post" action="{% url 'sire:decidir_reserva' reserva.id %}">{% csrf_token %}<button name="acao" value="aprovar">Aprovar reserva</button></form>
+<form method="post" action="{% url 'sire:decidir_reserva' reserva.id %}">{% csrf_token %}<label>Motivo da recusa <textarea name="motivo" maxlength="500" required></textarea></label><button name="acao" value="recusar">Recusar e liberar vaga</button></form></article>
+{% endif %}
+<h2>Solicitações do passageiro</h2>
+{% for pedido in solicitacoes %}
+<article><h3>{{ pedido.get_tipo_display }} — {{ pedido.get_estado_display }}</h3><p>{{ pedido.motivo }}</p>{% if pedido.novo_embarque %}<p>Embarque solicitado: {{ pedido.novo_embarque }}</p>{% endif %}
+{% if pedido.estado == 'PENDENTE' and reserva.status == 'CONFIRMADA' %}
+<form method="post" action="{% url 'sire:decidir_solicitacao' reserva.id pedido.id %}">{% csrf_token %}<label>Resposta (opcional para aceitar) <textarea name="motivo" maxlength="500"></textarea></label><button name="acao" value="aprovar">Aceitar solicitação</button><button name="acao" value="recusar">Recusar solicitação</button></form>
+{% endif %}{% if pedido.resposta %}<p>Resposta: {{ pedido.resposta }}</p>{% endif %}
+</article>{% empty %}<p>Nenhuma solicitação adicional.</p>{% endfor %}
+{% endblock %}

@@ -416,6 +416,11 @@ class VendaExternaForm(forms.ModelForm):
 
 
 class ReservaForm(forms.Form):
+    quem_viaja = forms.ChoiceField(label="Quem vai viajar?", choices=[("eu", "Eu mesmo(a)"), ("outro", "Outra pessoa")], required=False, initial="eu")
+    viajante_nome = forms.CharField(label="Nome completo do viajante", max_length=200, required=False)
+    viajante_nascimento = forms.DateField(label="Data de nascimento do viajante", required=False, widget=forms.DateInput(attrs={"type":"date"}, format="%Y-%m-%d"), input_formats=["%Y-%m-%d"])
+    aceite_terceiro = forms.BooleanField(label="Tenho autorização para informar estes dados", required=False)
+
     ponto_embarque = forms.ModelChoiceField(
         queryset=PontoEmbarque.objects.none(),
         label="Ponto de embarque",
@@ -428,7 +433,7 @@ class ReservaForm(forms.Form):
         # EVO-RF-04: só aparece quando a agência cadastrou o mapa do ônibus.
         if excursao.assentos.exists():
             self.fields["assento"] = forms.ModelChoiceField(
-                queryset=excursao.assentos.filter(reserva__isnull=True),
+                queryset=excursao.assentos.filter(reserva__isnull=True, venda_externa__isnull=True),
                 label="Assento",
                 widget=forms.RadioSelect,
                 empty_label=None,
@@ -437,3 +442,20 @@ class ReservaForm(forms.Form):
                     "invalid_choice": "Esse assento não está mais livre. Escolha outro.",
                 },
             )
+
+    def clean(self):
+        dados = super().clean()
+        if dados.get("quem_viaja") == "outro":
+            nome = " ".join((dados.get("viajante_nome") or "").split())
+            if len(nome.split()) < 2 or not any(c.isalpha() for c in nome):
+                self.add_error("viajante_nome", "Informe o nome completo da pessoa que vai viajar.")
+            nascimento = dados.get("viajante_nascimento")
+            if not nascimento or nascimento > date.today() or nascimento.year < date.today().year - 120:
+                self.add_error("viajante_nascimento", "Informe uma data de nascimento válida.")
+            if not dados.get("aceite_terceiro"):
+                self.add_error("aceite_terceiro", "Confirme a autorização para informar os dados.")
+            dados["viajante_nome"] = nome
+        else:
+            dados["viajante_nome"] = ""
+            dados["viajante_nascimento"] = None
+        return dados

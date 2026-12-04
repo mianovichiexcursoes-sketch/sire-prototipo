@@ -34,13 +34,13 @@
                 {% for reserva in reservas %}
                     <tr>
                         <td>
-                            {{ reserva.passageiro.get_full_name|default:reserva.passageiro.username }}
+                            {{ reserva.nome_viajante }}
                         </td>
                         <td>
                             {{ reserva.passageiro.username }}
                         </td>
                         <td>
-                            {{ reserva.passageiro.perfil.data_nascimento|date:'d/m/Y'|default:'—' }}
+                            {{ reserva.nascimento_viajante|date:'d/m/Y'|default:'—' }}
                         </td>
                         <td>
                             {{ reserva.ponto_embarque }}

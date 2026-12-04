@@ -221,11 +221,21 @@ class Reservas(CasoSire):
         self.assertEqual(self.reservar(rascunho, ponto).status_code, 404)
         self.assertEqual(reservas_de(rascunho), 0)
 
-    def test_baseline_nao_limita_reservas_por_passageiro(self):
-        # ER-SIRE 2.1: não há regra de uma reserva por passageiro por excursão.
+    def test_extensao_impede_duplicidade_do_titular(self):
         self.reservar()
+        r = self.reservar()
+        self.assertContains(r, "Você já tem uma reserva ativa")
+        self.assertEqual(Reserva.objects.filter(passageiro=self.p1).count(), 1)
+
+    def test_extensao_permite_reserva_para_outro(self):
         self.reservar()
-        self.assertEqual(Reserva.objects.filter(passageiro=self.p1).count(), 2)
+        url = f"/excursao/{self.excursao.pk}/reservar/"
+        self.assertEqual(self.client.post(url, {"ponto_embarque": self.ponto.pk, "quem_viaja":"outro"}).status_code, 200)
+        self.assertEqual(Reserva.objects.count(),1)
+        r = self.client.post(url, {"ponto_embarque":self.ponto.pk,"quem_viaja":"outro","viajante_nome":"Pessoa Fictícia","viajante_nascimento":"1990-05-20","aceite_terceiro":"on"})
+        self.assertEqual(r.status_code,302)
+        self.assertEqual(Reserva.objects.get(viajante_nome="Pessoa Fictícia").passageiro,self.p1)
+        self.assertEqual(Reserva.objects.count(),2)
 
 
 class ConsultasDoAgente(CasoSire):
