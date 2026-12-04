@@ -1,0 +1,26 @@
+{# Desenho do ônibus: fileiras de 2 + corredor + 2. EVO-RF-04. #}
+<div class="onibus" role="group" aria-label="Mapa de poltronas do ônibus">
+    <div class="onibus-frente" aria-hidden="true">Frente do ônibus · motorista</div>
+    {% for fileira in fileiras %}
+        <div class="onibus-fileira">
+            {% for assento in fileira %}
+                {% if forloop.counter == 3 %}<span class="onibus-corredor" aria-hidden="true"></span>{% endif %}
+                {% if assento.ocupado %}
+                    <span class="poltrona ocupada" title="{{ assento }} ocupada{% if mostrar_reserva %} — reserva nº {{ assento.reserva.id }}{% endif %}">
+                        {{ assento.numero|stringformat:"02d" }}
+                        <span class="sr-only">ocupada</span>
+                    </span>
+                {% elif selecionavel %}
+                    <label class="poltrona livre" title="{{ assento }} livre">
+                        <input type="radio" name="assento" value="{{ assento.id }}"
+                               {% if form.assento.value|stringformat:"s" == assento.id|stringformat:"s" %}checked{% endif %}
+                               required>
+                        <span>{{ assento.numero|stringformat:"02d" }}</span>
+                    </label>
+                {% else %}
+                    <span class="poltrona livre" title="{{ assento }} livre">{{ assento.numero|stringformat:"02d" }}</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endfor %}
+</div>

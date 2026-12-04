@@ -144,6 +144,15 @@ class Excursao(models.Model):
             erros["capacidade"] = (
                 "Capacidade não pode ser menor que as reservas existentes."
             )
+        if (
+            self.pk
+            and self.capacidade is not None
+            and self.assentos.exists()
+            and self.capacidade != self.assentos.count()
+        ):
+            erros["capacidade"] = (
+                "Esta excursão tem mapa de assentos. Remova o mapa antes de mudar a capacidade."
+            )
         if erros:
             raise ValidationError(erros)
 
@@ -179,6 +188,39 @@ class PontoEmbarque(models.Model):
         return f"{self.local} — {self.horario:%H:%M}"
 
 
+class Assento(models.Model):
+    """Extensão EVO-RF-04: poltrona numerada do ônibus de uma excursão.
+
+    Opcional: excursão sem mapa continua com a reserva por vaga (baseline).
+    Com mapa, cada reserva ocupa exatamente um assento, e o banco garante
+    que o mesmo assento não fique em duas reservas (OneToOne em Reserva).
+    """
+
+    excursao = models.ForeignKey(
+        Excursao, on_delete=models.CASCADE, related_name="assentos"
+    )
+    numero = models.PositiveSmallIntegerField("número da poltrona")
+
+    class Meta:
+        db_table = "sire_assento"
+        ordering = ("numero",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("excursao", "numero"), name="assento_unico_por_excursao"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(numero__gt=0), name="assento_numero_positivo"
+            ),
+        ]
+
+    @property
+    def ocupado(self):
+        return hasattr(self, "reserva")
+
+    def __str__(self):
+        return f"Poltrona {self.numero:02d}"
+
+
 class Reserva(models.Model):
     data_reserva = models.DateTimeField(auto_now_add=True)
     passageiro = models.ForeignKey(
@@ -188,6 +230,10 @@ class Reserva(models.Model):
         Excursao, on_delete=models.PROTECT, related_name="reservas"
     )
     ponto_embarque = models.ForeignKey(PontoEmbarque, on_delete=models.PROTECT)
+    # EVO-RF-04: nulo nas excursões sem mapa; único (OneToOne) = assento travado.
+    assento = models.OneToOneField(
+        Assento, on_delete=models.PROTECT, null=True, blank=True, related_name="reserva"
+    )
 
     class Meta:
         db_table = "sire_reserva"
@@ -210,6 +256,18 @@ class Reserva(models.Model):
             raise ValidationError("A excursão não está publicada.")
         if not self.pk and self.excursao_id and not self.excursao.possui_vaga():
             raise ValidationError("Não há vagas disponíveis.")
+        if self.excursao_id and self.excursao.assentos.exists():
+            if not self.assento_id:
+                raise ValidationError({"assento": "Escolha um assento no mapa do ônibus."})
+            if self.assento.excursao_id != self.excursao_id:
+                raise ValidationError({"assento": "Escolha um assento desta excursão."})
+            ocupado = Reserva.objects.filter(assento_id=self.assento_id).exclude(pk=self.pk)
+            if ocupado.exists():
+                raise ValidationError(
+                    {"assento": f"A {self.assento} acabou de ser reservada. Escolha outra."}
+                )
+        elif self.assento_id:
+            raise ValidationError({"assento": "Esta excursão não tem mapa de assentos."})
 
     def __str__(self):
         return f"Reserva {self.pk} — {self.excursao}"

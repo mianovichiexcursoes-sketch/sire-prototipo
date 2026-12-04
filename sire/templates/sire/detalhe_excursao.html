@@ -81,9 +81,26 @@
         </h2>
         <form method="post">
             {% csrf_token %}
-            {{ form.as_p }}
+            {{ form.non_field_errors }}
+            <p>
+                {{ form.ponto_embarque.label_tag }}
+                {{ form.ponto_embarque }}
+                {{ form.ponto_embarque.errors }}
+            </p>
+            {% if form.assento %}
+                <fieldset class="mapa-onibus" aria-describedby="legenda-onibus">
+                    <legend>Escolha o seu assento</legend>
+                    <p id="legenda-onibus" class="legenda-onibus">
+                        <span class="poltrona-exemplo livre"></span> livre
+                        <span class="poltrona-exemplo ocupada"></span> ocupado
+                        <span class="poltrona-exemplo escolhida"></span> sua escolha
+                    </p>
+                    {{ form.assento.errors }}
+                    {% include 'sire/_onibus.html' with selecionavel=True %}
+                </fieldset>
+            {% endif %}
             <button>
-                Confirmar reserva de uma vaga
+                {% if form.assento %}Confirmar reserva do assento{% else %}Confirmar reserva de uma vaga{% endif %}
             </button>
         </form>
     {% elif excursao.possui_vaga %}

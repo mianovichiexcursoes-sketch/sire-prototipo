@@ -89,7 +89,8 @@ urlpatterns += [
     path("fotos/<int:foto_id>/imagem/", views.imagem_excursao, name="imagem_excursao"),
 ]
 urlpatterns += [
-    path("excursao/<int:id>/reservar/", views.realizar_reserva, name="realizar_reserva")
+    path("excursao/<int:id>/reservar/", views.realizar_reserva, name="realizar_reserva"),
+    path("agente/excursoes/<int:id>/assentos/", views.mapa_assentos, name="mapa_assentos"),
 ]
 urlpatterns += [path("minhas-reservas/", views.minhas_reservas, name="minhas_reservas")]
 urlpatterns += [

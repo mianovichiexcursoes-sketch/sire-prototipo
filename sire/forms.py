@@ -321,3 +321,15 @@ class ReservaForm(forms.Form):
     def __init__(self, *args, excursao, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["ponto_embarque"].queryset = excursao.pontos_embarque.all()
+        # EVO-RF-04: só aparece quando a agência cadastrou o mapa do ônibus.
+        if excursao.assentos.exists():
+            self.fields["assento"] = forms.ModelChoiceField(
+                queryset=excursao.assentos.filter(reserva__isnull=True),
+                label="Assento",
+                widget=forms.RadioSelect,
+                empty_label=None,
+                error_messages={
+                    "required": "Escolha um assento no mapa do ônibus.",
+                    "invalid_choice": "Esse assento não está mais livre. Escolha outro.",
+                },
+            )

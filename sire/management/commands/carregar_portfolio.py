@@ -25,6 +25,7 @@ from django.db import transaction
 from sire import drive_fotos
 from sire.models import (
     Agencia,
+    Assento,
     Excursao,
     FotoExcursao,
     PerfilUsuario,
@@ -44,7 +45,7 @@ class Command(BaseCommand):
         dados = json.loads(DADOS.read_text(encoding="utf-8"))
         agencias = self._agencias(dados["agencias"])
 
-        criadas = existentes = passadas = ajustadas = 0
+        criadas = existentes = passadas = ajustadas = mapas = 0
         novas_fotos = 0
         for item in dados["excursoes"]:
             saida = date.fromisoformat(item["saida"])
@@ -57,12 +58,14 @@ class Command(BaseCommand):
             if not criada and item.get("ajustar"):
                 ajustadas += self._ajustar(excursao, item, saida)
             novas_fotos += self._fotos(excursao, item.get("fotos", []))
+            if dados.get("mapa_assentos"):
+                mapas += self._mapa(excursao)
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Portfólio: {criadas} excursões criadas, {existentes} já existiam, "
                 f"{ajustadas} ajustadas, {passadas} ignoradas por data passada, "
-                f"{novas_fotos} fotos enviadas."
+                f"{novas_fotos} fotos enviadas, {mapas} mapas de assentos criados."
             )
         )
 
@@ -172,6 +175,16 @@ class Command(BaseCommand):
                 foto.delete()
             mudou = True
         return int(mudou)
+
+    @transaction.atomic
+    def _mapa(self, excursao):
+        """EVO-RF-04: cria o mapa de poltronas só se ainda não há mapa nem reservas."""
+        if excursao.assentos.exists() or excursao.reservas.exists() or excursao.capacidade > 80:
+            return 0
+        Assento.objects.bulk_create(
+            Assento(excursao=excursao, numero=n) for n in range(1, excursao.capacidade + 1)
+        )
+        return 1
 
     def _fotos(self, excursao, nomes):
         if not nomes or excursao.fotos.exists() or not drive_fotos.configurado():

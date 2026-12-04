@@ -36,6 +36,9 @@
                 <a href="{% url 'sire:passageiros_excursao' excursao.id %}">
                     Passageiros
                 </a>
+                <a href="{% url 'sire:mapa_assentos' excursao.id %}">
+                    Mapa de assentos
+                </a>
                 {% if excursao.status == 'RASCUNHO' %}
                     <form method="post" action="{% url 'sire:publicar_excursao' excursao.id %}">
                         {% csrf_token %}

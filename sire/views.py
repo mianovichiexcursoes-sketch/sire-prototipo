@@ -8,7 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import PasswordChangeView, PasswordResetView
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import OperationalError, transaction
+from django.db import IntegrityError, OperationalError, transaction
 from django.db.models import Max, Q
 from django.http import HttpResponse, HttpResponseRedirect, Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -26,7 +26,7 @@ from .forms import (
     RecuperacaoPorCodigoForm,
     ReservaForm,
 )
-from .models import Excursao, FotoExcursao, Reserva, StatusExcursao, TipoPerfil
+from .models import Assento, Excursao, FotoExcursao, Reserva, StatusExcursao, TipoPerfil
 
 logger = logging.getLogger("sire.recuperacao")
 
@@ -477,6 +477,7 @@ def realizar_reserva(request, id):
                     passageiro=request.user,
                     excursao=excursao,
                     ponto_embarque=form.cleaned_data["ponto_embarque"],
+                    assento=form.cleaned_data.get("assento"),
                 )
                 reserva.full_clean()
                 reserva.save()
@@ -484,6 +485,9 @@ def realizar_reserva(request, id):
             return redirect("sire:minhas_reservas")
         except ValidationError as erro:
             form.add_error(None, "; ".join(erro.messages))
+        except IntegrityError:
+            # Última barreira: o banco recusa o mesmo assento em duas reservas.
+            form.add_error(None, "Esse assento acabou de ser reservado. Escolha outro.")
         except OperationalError as erro:
             if "locked" not in str(erro).lower() and "busy" not in str(erro).lower():
                 raise
@@ -492,7 +496,64 @@ def realizar_reserva(request, id):
                 "O banco está ocupado. Tente novamente; a reserva não foi confirmada.",
             )
     return render(
-        request, "sire/detalhe_excursao.html", {"excursao": excursao, "form": form}
+        request,
+        "sire/detalhe_excursao.html",
+        {"excursao": excursao, "form": form, "fileiras": fileiras_onibus(excursao)},
+    )
+
+
+def fileiras_onibus(excursao):
+    """Fileiras de 4 poltronas (2 + corredor + 2), na ordem da numeração."""
+    assentos = list(excursao.assentos.select_related("reserva"))
+    return [assentos[i:i + 4] for i in range(0, len(assentos), 4)]
+
+
+@login_required
+def mapa_assentos(request, id):
+    """EVO-RF-04: o agente gera ou remove o mapa de poltronas da excursão."""
+    perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+    excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
+    if request.method == "POST":
+        acao = request.POST.get("acao")
+        with transaction.atomic():
+            excursao = get_object_or_404(
+                Excursao.objects.select_for_update(), pk=id, agencia=perfil.agencia
+            )
+            if acao == "gerar":
+                if excursao.assentos.exists():
+                    messages.error(request, "Esta excursão já tem mapa de assentos.")
+                elif excursao.reservas.exists():
+                    messages.error(
+                        request,
+                        "Esta excursão já tem reservas sem assento. O mapa só pode ser "
+                        "criado antes da primeira reserva.",
+                    )
+                elif excursao.capacidade > 80:
+                    messages.error(request, "O mapa aceita até 80 poltronas.")
+                else:
+                    Assento.objects.bulk_create(
+                        Assento(excursao=excursao, numero=n)
+                        for n in range(1, excursao.capacidade + 1)
+                    )
+                    messages.success(
+                        request,
+                        f"Mapa criado com {excursao.capacidade} poltronas. A partir de "
+                        "agora, cada reserva escolhe a sua.",
+                    )
+            elif acao == "remover":
+                if excursao.reservas.filter(assento__isnull=False).exists():
+                    messages.error(
+                        request,
+                        "Há reservas com assento escolhido. O mapa não pode ser removido.",
+                    )
+                else:
+                    excursao.assentos.all().delete()
+                    messages.success(request, "Mapa de assentos removido.")
+        return redirect("sire:mapa_assentos", id=excursao.id)
+    return render(
+        request,
+        "sire/mapa_assentos.html",
+        {"excursao": excursao, "fileiras": fileiras_onibus(excursao)},
     )
 
 
@@ -500,7 +561,7 @@ def realizar_reserva(request, id):
 def minhas_reservas(request):
     exigir_perfil(request, TipoPerfil.PASSAGEIRO)
     reservas = Reserva.objects.filter(passageiro=request.user).select_related(
-        "excursao", "excursao__agencia", "ponto_embarque"
+        "excursao", "excursao__agencia", "ponto_embarque", "assento"
     )
     return render(request, "sire/minhas_reservas.html", {"reservas": reservas})
 
@@ -509,7 +570,7 @@ def minhas_reservas(request):
 def reservas_excursao(request, id):
     perfil = exigir_perfil(request, TipoPerfil.AGENTE)
     excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
-    reservas = excursao.reservas.select_related("passageiro", "ponto_embarque")
+    reservas = excursao.reservas.select_related("passageiro", "ponto_embarque", "assento")
     return render(
         request,
         "sire/reservas_excursao.html",
@@ -521,7 +582,7 @@ def reservas_excursao(request, id):
 def passageiros_excursao(request, id):
     perfil = exigir_perfil(request, TipoPerfil.AGENTE)
     excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
-    reservas = excursao.reservas.select_related("passageiro", "ponto_embarque")
+    reservas = excursao.reservas.select_related("passageiro", "ponto_embarque", "assento")
     return render(
         request,
         "sire/passageiros_excursao.html",

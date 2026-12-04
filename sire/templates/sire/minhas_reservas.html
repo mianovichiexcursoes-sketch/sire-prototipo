@@ -15,7 +15,7 @@
                 {{ reserva.excursao.agencia }} · {{ reserva.excursao.data_saida|date:'d/m/Y' }}
             </p>
             <p>
-                Embarque: {{ reserva.ponto_embarque }}
+                Embarque: {{ reserva.ponto_embarque }}{% if reserva.assento %} · {{ reserva.assento }}{% endif %}
             </p>
         </article>
     {% empty %}
