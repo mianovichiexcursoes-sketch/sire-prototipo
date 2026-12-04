@@ -87,3 +87,26 @@ Extensão do catálogo, sem substituir ER-SIRE 2.1: CAT-RF-01 (RF013/RF014) → 
 ## Proposta de evolução: categorias, faixa de preço e apresentação do SIRE (26/11/2026)
 
 CAT-RF-01 (extensão de RF013/RF014) → UC03/UC04 → categoria, preço mínimo e máximo inclusivos; destino, período de saída e tipo de pacote em destaque; categoria e filtros adicionais recolhidos → `FiltroCatalogoForm`, `catalogo`, `catalogo.html`, `filtro-preco.js`, `test_filtros_destinos.py`. CAT-RF-06 (novo complemento) → UC06/UC07/UC05 → categoria principal opcional no cadastro/edição/ficha → `Excursao.categoria`, `ExcursaoForm`, migration 0008. Legados permanecem sem classificação até edição autorizada. Seção Por que o SIRE? é conteúdo informativo, não caso de uso independente. Preserva a baseline e os vídeos históricos. Aprovação e publicação dependem dos testes e da integração da PR.
+
+## Extensão EVO-RF-04 — mapa de assentos (03/12/2026)
+
+Extensão posterior à baseline ER-SIRE 2.1, a pedido da autora, sem alterar os
+UC01–UC14 (só notas de extensão na Especificação de Casos de Uso). A
+monografia não foi alterada.
+
+| UC | Requisito | Função / componente | Template | Verificação |
+| --- | --- | --- | --- | --- |
+| UC15 Cadastrar mapa de assentos | EVO-RF-04 | `mapa_assentos`; `Assento` | `mapa_assentos.html`, `_onibus.html` | AS-VF-01 a AS-VF-05 (`sire/tests/test_assentos.py`) |
+| UC16 Selecionar assento («include» em UC10 quando há mapa) | EVO-RF-04 | `ReservaForm` (campo `assento`); `Reserva.clean`; `realizar_reserva` | `detalhe_excursao.html`, `_onibus.html` | AS-VF-06 a AS-VF-10 |
+
+- Persistência: migration `0009_assentos_onibus` cria `Assento` (`sire_assento`:
+  excursão + número único por excursão) e acrescenta `Reserva.assento`
+  (OneToOne opcional). O OneToOne garante no banco que a mesma poltrona não fica
+  em duas reservas; a linha da excursão continua bloqueada com
+  `select_for_update()` durante a reserva.
+- Excursão sem mapa: a reserva continua por vaga, sem poltrona (baseline).
+- O mapa só é criado antes da primeira reserva e com a capacidade da excursão
+  (até 80); a capacidade não muda enquanto houver mapa; o mapa só é removido se
+  nenhuma reserva tiver poltrona.
+- Concorrência: AS-VF-10 (5 passageiros disputando a mesma poltrona) roda no
+  CI em PostgreSQL ("Testes em PostgreSQL (com concorrência)").
