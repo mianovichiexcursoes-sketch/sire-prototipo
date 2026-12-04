@@ -61,6 +61,7 @@ urlpatterns = [
 ]
 urlpatterns += [
     path("agente/excursoes/", views.agente_excursoes, name="agente_excursoes"),
+    path("agente/reservas/", views.reservas_recentes_agencia, name="reservas_recentes_agencia"),
     path("agente/excursoes/nova/", views.cadastrar_excursao, name="cadastrar_excursao"),
     path("agente/excursoes/<int:id>/fotos/nova/", views.adicionar_foto, name="adicionar_foto"),
     path("agente/excursoes/<int:id>/fotos/<int:foto_id>/excluir/", views.remover_foto, name="remover_foto"),

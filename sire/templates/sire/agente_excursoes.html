@@ -9,6 +9,7 @@
     <a class="botao" href="{% url 'sire:cadastrar_excursao' %}">
         Nova excursão
     </a>
+    <a class="botao" href="{% url 'sire:reservas_recentes_agencia' %}">Últimas reservas</a>
     {% for excursao in excursoes %}
         <article>
             <span class="etiqueta">

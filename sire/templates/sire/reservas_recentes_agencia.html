@@ -1,0 +1,46 @@
+{% extends 'sire/base.html' %}
+{% block titulo %}Últimas reservas — SIRE{% endblock %}
+{% block conteudo %}
+    <p class="sobretitulo">ÁREA DO AGENTE</p>
+    <h1>Últimas reservas — {{ agencia }}</h1>
+    <p>Consulte as reservas da sua agência, da mais recente para a mais antiga. O registro não representa pagamento confirmado.</p>
+    <form method="get" action="{% url 'sire:reservas_recentes_agencia' %}">
+        <p>{{ filtro.excursao.label_tag }} {{ filtro.excursao }}</p>
+        {{ filtro.excursao.errors }}
+        <button type="submit">Filtrar</button>
+        <a href="{% url 'sire:reservas_recentes_agencia' %}">Limpar filtro</a>
+    </form>
+    <p>{{ pagina.paginator.count }} reserva{{ pagina.paginator.count|pluralize }} encontrada{{ pagina.paginator.count|pluralize }}</p>
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reserva</th><th>Registro</th><th>Passageiro</th>
+                    <th>Viagem / saída</th><th>Embarque</th><th>Assento</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reserva in pagina %}
+                    <tr>
+                        <td>{{ reserva.id }}</td>
+                        <td>{{ reserva.data_reserva|date:'d/m/Y H:i' }}</td>
+                        <td>{{ reserva.passageiro.get_full_name|default:reserva.passageiro.username }}</td>
+                        <td><a href="{% url 'sire:reservas_excursao' reserva.excursao_id %}">{{ reserva.excursao.titulo }}</a><br>{{ reserva.excursao.data_saida|date:'d/m/Y' }}</td>
+                        <td>{{ reserva.ponto_embarque }}</td>
+                        <td>{{ reserva.assento|default:'—' }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">Nenhuma reserva encontrada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if pagina.has_other_pages %}
+        <p>
+            {% if pagina.has_previous %}<a href="?excursao={{ excursao_id }}&amp;page={{ pagina.previous_page_number }}">Anterior</a> · {% endif %}
+            Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+            {% if pagina.has_next %} · <a href="?excursao={{ excursao_id }}&amp;page={{ pagina.next_page_number }}">Próxima</a>{% endif %}
+        </p>
+    {% endif %}
+    <p><a href="{% url 'sire:agente_excursoes' %}">Voltar às excursões da agência</a></p>
+{% endblock %}
