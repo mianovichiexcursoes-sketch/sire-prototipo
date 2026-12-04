@@ -1,0 +1,77 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ÁREA DO AGENTE</p>
+    <h1>Verificação da agência</h1>
+    {% include 'sire/_agente_menu.html' with aba='verificacao' %}
+    <p class="status-agencia status-{{ agencia.status|lower }}" role="status">
+        Situação: <strong>{{ agencia.get_status_display }}</strong>
+        {% if agencia.status == 'EM_ANALISE' %} — enviada em {{ agencia.enviada_em|date:'d/m/Y H:i' }}. Aguarde a análise do administrador.{% endif %}
+        {% if agencia.status == 'APROVADA' %} — a agência pode publicar pacotes no catálogo.{% endif %}
+    </p>
+    {% if agencia.parecer and agencia.status == 'CORRECAO' or agencia.parecer and agencia.status == 'REPROVADA' %}
+        <p class="aviso-agente"><strong>Parecer do administrador:</strong> {{ agencia.parecer }}</p>
+    {% endif %}
+
+    <h2>Documentos exigidos: {{ concluidos }} de {{ checklist|length }} prontos</h2>
+    <ul class="checklist">
+        {% for item, ok in checklist %}
+            <li class="{% if ok %}feito{% endif %}"><span aria-hidden="true">{% if ok %}✓{% else %}○{% endif %}</span> {{ item }}{% if ok %}<span class="sr-only"> (concluído)</span>{% endif %}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Comprovantes enviados</h2>
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Documento</th><th>Número</th><th>Validade</th><th>Situação</th><th></th></tr></thead>
+            <tbody>
+                {% for c in comprovantes %}
+                    <tr>
+                        <td>{{ c.get_tipo_display }}</td>
+                        <td>{{ c.numero }}</td>
+                        <td>{{ c.validade|date:'d/m/Y'|default:'—' }}{% if c.vencido %} <span class="etiqueta">vencido</span>{% endif %}</td>
+                        <td>{{ c.get_situacao_display }}{% if c.motivo %}<br><small>{{ c.motivo }}</small>{% endif %}</td>
+                        <td class="acoes">
+                            <a href="{% url 'sire:baixar_comprovante' c.id %}">Baixar</a>
+                            {% if editavel and c.situacao != 'ACEITO' %}
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="acao" value="remover">
+                                    <input type="hidden" name="comprovante" value="{{ c.id }}">
+                                    <button class="secundario">Remover</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">Nenhum comprovante enviado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if editavel %}
+        <h2>Enviar comprovante</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="comprovante">
+            {{ comprovante_form.as_p }}
+            <button>Enviar comprovante</button>
+        </form>
+
+        <h2>Dados da agência</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="dados">
+            {{ dados_form.as_p }}
+            <button class="secundario">Salvar dados</button>
+        </form>
+
+        <h2>Enviar para análise</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="enviar">
+            <p>Confira os documentos. Depois de enviar, eles ficam bloqueados até a análise.</p>
+            <button>Enviar para análise</button>
+        </form>
+    {% endif %}
+{% endblock %}

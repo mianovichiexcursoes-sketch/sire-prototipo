@@ -13,8 +13,12 @@ from django.utils.safestring import mark_safe
 from . import recuperacao
 from .destinos import DESTINOS, padronizar_destino
 from .models import (
+    TipoComprovante,
+    OrgaoRegulador,
+    Agencia, ComprovacaoViagem, ComprovanteAgencia, StatusAgencia,
     CategoriaViagem, Excursao, LocalEmbarque, ModeloOnibus, PerfilUsuario, PontoEmbarque,
-    TipoDocumento, TipoPacote, TipoPerfil, VendaExterna, cpf_valido, normalizar_documento,
+    TipoPacote, TipoPerfil, VendaExterna, normalizar_orgao, normalizar_rg, somente_digitos,
+    validar_documentos,
 )
 
 
@@ -245,6 +249,11 @@ class ExcursaoForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.destinos_predefinidos = DESTINOS
+        # O Django 6.1 mostra "- Select an option -" (sem tradução) na opção vazia.
+        for campo in ("tipo_pacote", "categoria"):
+            if campo in self.fields:
+                opcoes = [c for c in self.fields[campo].choices if c[0] != ""]
+                self.fields[campo].choices = [("", "Selecione")] + opcoes
         self.fields["destino"].widget.attrs.update({"list": "destinos-predefinidos"})
         self.fields["destino"].help_text = (
             "Selecione uma sugestão ou informe um destino ainda não listado."
@@ -394,7 +403,17 @@ class EscolherOnibusForm(forms.Form):
 class VendaExternaForm(forms.ModelForm):
     class Meta:
         model = VendaExterna
-        fields = ("nome_passageiro", "observacao", "ponto_embarque")
+        fields = (
+            "nome_passageiro", "nascimento", "rg_numero", "rg_orgao", "cpf",
+            "observacao", "ponto_embarque",
+        )
+        widgets = {
+            "nascimento": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "rg_orgao": forms.TextInput(attrs={"placeholder": "SSP/SP"}),
+        }
+        help_texts = {
+            "rg_numero": "Documento para a lista ANTT/ARTESP. Sem RG ou CPF, o passageiro fica pendente na lista.",
+        }
 
     def __init__(self, *args, excursao, **kwargs):
         super().__init__(*args, **kwargs)
@@ -422,7 +441,7 @@ class ReservaForm(forms.Form):
         empty_label="Selecione o embarque",
     )
 
-    def __init__(self, *args, excursao, **kwargs):
+    def __init__(self, *args, excursao, titular=True, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["ponto_embarque"].queryset = excursao.pontos_embarque.all()
         # EVO-RF-04: só aparece quando a agência cadastrou o mapa do ônibus.
@@ -447,19 +466,29 @@ class ReservaForm(forms.Form):
             label="Data de nascimento",
             widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         )
-        self.fields["documento_tipo"] = forms.ChoiceField(
-            label="Documento", choices=TipoDocumento.choices, initial=TipoDocumento.RG,
-            widget=forms.RadioSelect,
-        )
-        self.fields["documento_numero"] = forms.CharField(
-            label="Número do documento", max_length=20,
-            help_text="Usado só pela agência na lista de embarque. Não é exibido no catálogo.",
-            widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "off"}),
-        )
+        # EVO-RF-08 revisado: quem compra (titular) informa RG com órgão emissor e
+        # CPF; acompanhante, RG com órgão emissor ou CPF (lista ANTT/ARTESP).
+        self.titular = titular
         self.fields["telefone_viajante"] = forms.CharField(
             label="Telefone (WhatsApp)", max_length=20,
             widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
         )
+        self.fields["rg_numero"] = forms.CharField(
+            label="RG", max_length=20, required=False,
+            widget=forms.TextInput(attrs={"autocomplete": "off"}),
+        )
+        self.fields["rg_orgao"] = forms.CharField(
+            label="Órgão emissor do RG", max_length=20, required=False,
+            widget=forms.TextInput(attrs={"placeholder": "SSP/SP", "autocomplete": "off"}),
+        )
+        self.fields["cpf"] = forms.CharField(
+            label="CPF" if titular else "CPF (se tiver)", max_length=14, required=False,
+            widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "off"}),
+        )
+        self.fields["telefone_viajante"].required = titular
+        if titular:
+            for campo in ("rg_numero", "rg_orgao", "cpf"):
+                self.fields[campo].widget.attrs["required"] = True
 
     def clean_nascimento_viajante(self):
         nascimento = self.cleaned_data["nascimento_viajante"]
@@ -469,18 +498,208 @@ class ReservaForm(forms.Form):
 
     def clean_telefone_viajante(self):
         telefone = self.cleaned_data["telefone_viajante"].strip()
+        if not telefone and not self.titular:
+            return ""
         if not 10 <= len("".join(c for c in telefone if c.isdigit())) <= 13:
             raise forms.ValidationError("Informe o telefone com DDD.")
         return telefone
 
     def clean(self):
         dados = super().clean()
-        tipo, numero = dados.get("documento_tipo"), dados.get("documento_numero")
-        if tipo and numero:
-            numero = normalizar_documento(tipo, numero)
-            if tipo == TipoDocumento.CPF and not cpf_valido(numero):
-                self.add_error("documento_numero", "CPF inválido. Confira os números.")
-            elif tipo == TipoDocumento.RG and not 5 <= len(numero) <= 14:
-                self.add_error("documento_numero", "RG inválido. Confira os números.")
-            dados["documento_numero"] = numero
+        dados["rg_numero"] = normalizar_rg(dados.get("rg_numero"))
+        dados["rg_orgao"] = normalizar_orgao(dados.get("rg_orgao"))
+        dados["cpf"] = somente_digitos(dados.get("cpf"))
+        erros = validar_documentos(
+            dados["rg_numero"], dados["rg_orgao"], dados["cpf"], self.titular
+        )
+        for campo, mensagem in erros.items():
+            self.add_error(campo, mensagem)
+        return dados
+
+
+
+class DadosViajanteForm(ReservaForm):
+    """EVO-RF-10: completar ou corrigir os dados de quem viaja numa reserva já feita."""
+
+    def __init__(self, *args, excursao, titular=True, **kwargs):
+        super().__init__(*args, excursao=excursao, titular=titular, **kwargs)
+        del self.fields["ponto_embarque"]
+        self.fields.pop("assento", None)
+
+
+# ---------------------------------------------------------------------------
+# EVO-RF-10 e EVO-RF-11: arquivos privados, lista oficial e aprovação de agências
+# ---------------------------------------------------------------------------
+
+LIMITE_ARQUIVO = 5 * 1024 * 1024
+ASSINATURAS_ARQUIVO = (
+    (b"%PDF", "application/pdf"),
+    (b"\x89PNG\r\n\x1a\n", "image/png"),
+    (b"\xff\xd8\xff", "image/jpeg"),
+)
+
+
+def ler_arquivo_privado(arquivo):
+    """Valida tamanho e tipo pelo conteúdo (não pela extensão) e devolve os bytes."""
+    if arquivo.size > LIMITE_ARQUIVO:
+        raise forms.ValidationError("O arquivo passa de 5 MB.")
+    dados = arquivo.read()
+    for inicio, tipo in ASSINATURAS_ARQUIVO:
+        if dados.startswith(inicio):
+            return dados, tipo
+    raise forms.ValidationError("Envie um PDF, JPG ou PNG.")
+
+
+def cnpj_valido(cnpj):
+    cnpj = somente_digitos(cnpj)
+    if len(cnpj) != 14 or cnpj == cnpj[0] * 14:
+        return False
+    for tamanho in (12, 13):
+        pesos = list(range(tamanho - 7, 1, -1)) + list(range(9, 1, -1))
+        soma = sum(int(cnpj[i]) * pesos[i] for i in range(tamanho))
+        digito = 0 if soma % 11 < 2 else 11 - soma % 11
+        if digito != int(cnpj[tamanho]):
+            return False
+    return True
+
+
+class ArquivoPrivadoMixin:
+    def clean_arquivo(self):
+        arquivo = self.cleaned_data["arquivo"]
+        self.bytes_arquivo, self.tipo_arquivo = ler_arquivo_privado(arquivo)
+        self.nome_arquivo = arquivo.name[-150:]
+        return arquivo
+
+    def preencher_arquivo(self, objeto):
+        objeto.arquivo = self.bytes_arquivo
+        objeto.tipo_arquivo = self.tipo_arquivo
+        objeto.nome_arquivo = self.nome_arquivo
+
+
+class ComprovacaoViagemForm(ArquivoPrivadoMixin, forms.ModelForm):
+    arquivo = forms.FileField(
+        label="Comprovante (licença ou comunicado)",
+        help_text="PDF, JPG ou PNG até 5 MB.",
+    )
+
+    class Meta:
+        model = ComprovacaoViagem
+        fields = ("orgao", "numero")
+        widgets = {"orgao": forms.RadioSelect}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Sem a opção em branco no meio dos botões de rádio.
+        self.fields["orgao"].choices = OrgaoRegulador.choices
+
+
+class DadosAgenciaForm(forms.ModelForm):
+    class Meta:
+        model = Agencia
+        fields = ("nome", "cnpj", "cadastur", "responsavel", "telefone", "email")
+        labels = {"nome": "Nome da agência"}
+
+    def clean_cnpj(self):
+        cnpj = somente_digitos(self.cleaned_data["cnpj"])
+        if not cnpj_valido(cnpj):
+            raise forms.ValidationError("CNPJ inválido. Confira os números.")
+        return cnpj
+
+    def clean(self):
+        dados = super().clean()
+        for campo in ("cnpj", "cadastur", "responsavel", "telefone", "email"):
+            if not dados.get(campo) and campo not in self.errors:
+                self.add_error(campo, "Campo obrigatório para a verificação.")
+        return dados
+
+
+class CadastroAgenciaForm(UserCreationForm):
+    """EVO-RF-11: autocadastro da agência (começa EM_CADASTRO)."""
+
+    agencia_nome = forms.CharField(label="Nome da agência", max_length=150)
+    cnpj = forms.CharField(label="CNPJ", max_length=18)
+    cadastur = forms.CharField(label="Número do Cadastur", max_length=30)
+    telefone = forms.CharField(label="Telefone da agência", max_length=20)
+    email = forms.EmailField(label="E-mail da agência e do agente")
+    aceite = forms.BooleanField(
+        label=mark_safe(
+            'Li o <a href="/privacidade/" target="_blank" rel="noopener">aviso de '
+            "privacidade</a> e declaro que os documentos enviados são verdadeiros."
+        ),
+        error_messages={"required": "É preciso concordar para continuar."},
+    )
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ("username", "first_name", "last_name", "email")
+        labels = {"first_name": "Nome do responsável", "last_name": "Sobrenome do responsável"}
+
+    field_order = (
+        "agencia_nome", "cnpj", "cadastur", "telefone", "first_name", "last_name", "email",
+        "username", "password1", "password2", "aceite",
+    )
+
+    def clean_cnpj(self):
+        cnpj = somente_digitos(self.cleaned_data["cnpj"])
+        if not cnpj_valido(cnpj):
+            raise forms.ValidationError("CNPJ inválido. Confira os números.")
+        if Agencia.objects.filter(cnpj=cnpj).exists():
+            raise forms.ValidationError("Já existe uma agência com este CNPJ.")
+        return cnpj
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("Já existe uma conta com este e-mail.")
+        return email
+
+    @transaction.atomic
+    def save(self, commit=True):
+        usuario = super().save()
+        dados = self.cleaned_data
+        agencia = Agencia.objects.create(
+            nome=dados["agencia_nome"].strip(), status=StatusAgencia.EM_CADASTRO,
+            cnpj=dados["cnpj"], cadastur=dados["cadastur"].strip(),
+            responsavel=f'{dados["first_name"]} {dados["last_name"]}'.strip(),
+            telefone=dados["telefone"].strip(), email=dados["email"],
+        )
+        PerfilUsuario.objects.create(usuario=usuario, tipo=TipoPerfil.AGENTE, agencia=agencia)
+        return usuario
+
+
+class ComprovanteAgenciaForm(ArquivoPrivadoMixin, forms.ModelForm):
+    arquivo = forms.FileField(label="Arquivo", help_text="PDF, JPG ou PNG até 5 MB.")
+
+    class Meta:
+        model = ComprovanteAgencia
+        fields = ("tipo", "numero", "validade")
+        widgets = {"validade": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["tipo"].choices = [("", "Escolha o documento")] + TipoComprovante.choices
+
+    def clean_validade(self):
+        validade = self.cleaned_data.get("validade")
+        if validade and validade < date.today():
+            raise forms.ValidationError("Este documento está vencido. Envie o documento válido.")
+        return validade
+
+
+class AnaliseAgenciaForm(forms.Form):
+    DECISOES = (
+        ("aprovar", "Aprovar a agência"),
+        ("correcao", "Pedir correção (a agência reenvia)"),
+        ("reprovar", "Reprovar"),
+    )
+    decisao = forms.ChoiceField(choices=DECISOES, widget=forms.RadioSelect, label="Decisão")
+    parecer = forms.CharField(
+        label="Parecer para a agência", required=False, max_length=1000,
+        widget=forms.Textarea(attrs={"rows": 3}),
+    )
+
+    def clean(self):
+        dados = super().clean()
+        if dados.get("decisao") in ("correcao", "reprovar") and not dados.get("parecer", "").strip():
+            self.add_error("parecer", "Explique o motivo para a agência.")
         return dados

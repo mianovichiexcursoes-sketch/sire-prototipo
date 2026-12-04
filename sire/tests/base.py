@@ -23,14 +23,24 @@ SENHA = "Senha-de-teste-123"
 _viajantes = itertools.count(1)
 
 
+def gerar_cpf(numero):
+    """CPF de teste: 9 dígitos a partir do número + dígitos verificadores calculados."""
+    base = f"{900000000 + numero:09d}"[-9:]
+    for tamanho in (9, 10):
+        soma = sum(int(base[i]) * (tamanho + 1 - i) for i in range(tamanho))
+        base += str((soma * 10) % 11 % 10)
+    return base
+
+
 def viajante(numero=None, **alteracoes):
-    """EVO-RF-08: dados fictícios de quem viaja (RG fictício diferente a cada chamada)."""
+    """EVO-RF-08: dados fictícios de quem viaja (RG + órgão + CPF de teste, únicos por chamada)."""
     numero = numero or next(_viajantes)
     dados = {
         "nome_viajante": f"Viajante Fictício {numero}",
         "nascimento_viajante": "1990-05-20",
-        "documento_tipo": "RG",
-        "documento_numero": f"99{numero:07d}",
+        "rg_numero": f"99{numero:07d}",
+        "rg_orgao": "SSP/SP",
+        "cpf": gerar_cpf(numero),
         "telefone_viajante": "(16) 90000-0000",
     }
     dados.update(alteracoes)

@@ -1,0 +1,17 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">PARA AGÊNCIAS</p>
+    <h1>Cadastre sua agência</h1>
+    <ol class="passos-verificacao">
+        <li><strong>Crie a conta</strong> com os dados da agência.</li>
+        <li><strong>Envie os comprovantes</strong>: Cadastur, ANTT (TAF) ou ARTESP, e o documento do ônibus (CRLV).</li>
+        <li><strong>Aguarde a análise</strong> do administrador. Enquanto isso, você já pode montar pacotes em rascunho.</li>
+        <li><strong>Aprovada</strong>, a agência publica pacotes no catálogo.</li>
+    </ol>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Criar conta da agência</button>
+    </form>
+    <p>É passageiro? <a href="{% url 'sire:cadastro_passageiro' %}">Crie sua conta de passageiro</a>.</p>
+{% endblock %}

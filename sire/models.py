@@ -5,14 +5,128 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 
+class StatusAgencia(models.TextChoices):
+    """EVO-RF-11: ciclo de verificação da agência (como a revisão de anúncios)."""
+
+    EM_CADASTRO = "EM_CADASTRO", "Em cadastro"
+    EM_ANALISE = "EM_ANALISE", "Em análise"
+    CORRECAO = "CORRECAO", "Correção solicitada"
+    APROVADA = "APROVADA", "Aprovada"
+    REPROVADA = "REPROVADA", "Reprovada"
+
+
 class Agencia(models.Model):
     nome = models.CharField(max_length=150)
+    # EVO-RF-11. O padrão APROVADA mantém a baseline (agências pré-cadastradas
+    # pela administração já operam); o autocadastro público começa EM_CADASTRO.
+    status = models.CharField(
+        max_length=12, choices=StatusAgencia.choices, default=StatusAgencia.APROVADA
+    )
+    cnpj = models.CharField("CNPJ", max_length=14, blank=True)
+    cadastur = models.CharField("número do Cadastur", max_length=30, blank=True)
+    responsavel = models.CharField("responsável", max_length=120, blank=True)
+    telefone = models.CharField(max_length=20, blank=True)
+    email = models.EmailField("e-mail", blank=True)
+    enviada_em = models.DateTimeField("enviada para análise em", null=True, blank=True)
+    analisada_em = models.DateTimeField(null=True, blank=True)
+    analisada_por = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    parecer = models.TextField("parecer do administrador", blank=True)
 
     class Meta:
         db_table = "sire_agencia"
+        constraints = [
+            # EVO-RF-11: o mesmo CNPJ não cadastra duas agências.
+            models.UniqueConstraint(
+                fields=["cnpj"], condition=~models.Q(cnpj=""), name="agencia_cnpj_unico"
+            ),
+        ]
 
     def __str__(self):
         return self.nome
+
+    @property
+    def aprovada(self):
+        return self.status == StatusAgencia.APROVADA
+
+    @property
+    def cnpj_formatado(self):
+        c = self.cnpj or ""
+        return f"{c[:2]}.{c[2:5]}.{c[5:8]}/{c[8:12]}-{c[12:]}" if len(c) == 14 else c
+
+    def pendencias_envio(self):
+        """O que falta para enviar à análise (comprovantes obrigatórios e validade)."""
+        from datetime import date
+
+        tipos = {
+            c.tipo for c in self.comprovantes.all()
+            if c.situacao != SituacaoComprovante.RECUSADO
+            and (c.validade is None or c.validade >= date.today())
+        }
+        faltas = []
+        if TipoComprovante.CADASTUR not in tipos:
+            faltas.append("Certificado do Cadastur")
+        if not tipos & {TipoComprovante.ANTT, TipoComprovante.ARTESP}:
+            faltas.append("Autorização da ANTT (TAF) ou registro de fretamento da ARTESP")
+        if TipoComprovante.CRLV not in tipos:
+            faltas.append("Documento do ônibus (CRLV)")
+        if not (self.cnpj and self.cadastur and self.responsavel):
+            faltas.append("Dados da agência: CNPJ, número do Cadastur e responsável")
+        return faltas
+
+
+class TipoComprovante(models.TextChoices):
+    CADASTUR = "CADASTUR", "Certificado do Cadastur"
+    ANTT = "ANTT", "ANTT — Termo de Autorização de Fretamento (TAF)"
+    ARTESP = "ARTESP", "ARTESP — registro de fretamento"
+    CRLV = "CRLV", "Documento do ônibus (CRLV)"
+    CSV = "CSV", "Certificado de Segurança Veicular (CSV)"
+    SEGURO = "SEGURO", "Apólice de seguro de responsabilidade civil"
+
+
+class SituacaoComprovante(models.TextChoices):
+    PENDENTE = "PENDENTE", "Aguardando análise"
+    ACEITO = "ACEITO", "Aceito"
+    RECUSADO = "RECUSADO", "Recusado"
+
+
+class ArquivoPrivado(models.Model):
+    """Arquivo guardado no banco (não fica público). Até 5 MB: PDF, JPG ou PNG."""
+
+    arquivo = models.BinaryField(editable=False)
+    nome_arquivo = models.CharField(max_length=150)
+    tipo_arquivo = models.CharField(max_length=40)
+
+    class Meta:
+        abstract = True
+
+
+class ComprovanteAgencia(ArquivoPrivado):
+    """EVO-RF-11: documento enviado pela agência para a verificação."""
+
+    agencia = models.ForeignKey(Agencia, on_delete=models.CASCADE, related_name="comprovantes")
+    tipo = models.CharField(max_length=10, choices=TipoComprovante.choices)
+    numero = models.CharField("número do documento", max_length=60)
+    validade = models.DateField("válido até", null=True, blank=True)
+    enviado_em = models.DateTimeField(auto_now_add=True)
+    situacao = models.CharField(
+        max_length=10, choices=SituacaoComprovante.choices, default=SituacaoComprovante.PENDENTE
+    )
+    motivo = models.CharField("motivo da recusa", max_length=300, blank=True)
+
+    class Meta:
+        db_table = "sire_comprovante_agencia"
+        ordering = ("tipo", "-enviado_em")
+
+    @property
+    def vencido(self):
+        from datetime import date
+
+        return self.validade is not None and self.validade < date.today()
+
+    def __str__(self):
+        return f"{self.get_tipo_display()} — {self.agencia}"
 
 
 class TipoPerfil(models.TextChoices):
@@ -59,21 +173,18 @@ class PerfilUsuario(models.Model):
         return f"{self.usuario} — {self.get_tipo_display()}"
 
 
-class TipoDocumento(models.TextChoices):
-    RG = "RG", "RG"
-    CPF = "CPF", "CPF"
-
-
 def somente_digitos(valor):
     return "".join(c for c in (valor or "") if c.isdigit())
 
 
-def normalizar_documento(tipo, numero):
-    """CPF: só dígitos. RG: dígitos e a letra X final (dígito verificador de alguns estados)."""
-    numero = (numero or "").strip().upper()
-    if tipo == TipoDocumento.CPF:
-        return somente_digitos(numero)
-    return "".join(c for c in numero if c.isdigit() or c == "X")
+def normalizar_rg(numero):
+    """RG: dígitos e a letra X (dígito verificador de alguns estados), sem pontuação."""
+    return "".join(c for c in (numero or "").strip().upper() if c.isdigit() or c == "X")
+
+
+def normalizar_orgao(orgao):
+    """Órgão emissor e UF, ex.: SSP/SP. Maiúsculas, sem espaços extras."""
+    return " ".join((orgao or "").upper().split())
 
 
 def cpf_valido(cpf):
@@ -88,13 +199,54 @@ def cpf_valido(cpf):
     return True
 
 
-def mascarar_documento(tipo, numero):
-    """Mostra só o fim do documento (privacidade): CPF ***.***.789-01, RG ****5678."""
-    if not numero:
-        return ""
-    if tipo == TipoDocumento.CPF and len(numero) == 11:
-        return f"***.***.{numero[6:9]}-{numero[9:]}"
-    return "*" * max(len(numero) - 4, 0) + numero[-4:]
+def formatar_cpf(cpf):
+    return f"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}" if len(cpf or "") == 11 else (cpf or "")
+
+
+def mascarar_cpf(cpf):
+    """Privacidade: mostra só o fim do CPF (***.***.789-01)."""
+    return f"***.***.{cpf[6:9]}-{cpf[9:]}" if len(cpf or "") == 11 else ""
+
+
+def mascarar_rg(rg):
+    return ("*" * max(len(rg) - 4, 0) + rg[-4:]) if rg else ""
+
+
+def validar_documentos(rg, orgao, cpf, exigir_rg_e_cpf):
+    """EVO-RF-08 revisado. Devolve dicionário campo -> mensagem.
+
+    Titular (quem compra): RG com órgão emissor E CPF. Acompanhante: RG com
+    órgão emissor OU CPF. Formatos: CPF com dígitos verificadores; RG de 5 a 14.
+    """
+    erros = {}
+    if cpf and not cpf_valido(cpf):
+        erros["cpf"] = "CPF inválido. Confira os números."
+    if rg and not 5 <= len(rg) <= 14:
+        erros["rg_numero"] = "RG inválido. Confira os números."
+    if rg and not orgao:
+        erros["rg_orgao"] = "Informe o órgão emissor do RG (ex.: SSP/SP)."
+    if exigir_rg_e_cpf:
+        if not rg:
+            erros.setdefault("rg_numero", "Quem compra precisa informar o RG.")
+        if not cpf:
+            erros.setdefault("cpf", "Quem compra precisa informar o CPF.")
+    elif not rg and not cpf:
+        erros["rg_numero"] = "Informe o RG (com órgão emissor) ou o CPF de quem vai viajar."
+    return erros
+
+
+def documento_ja_usado(excursao_id, rg, cpf, reserva_id=None, venda_id=None):
+    """A mesma pessoa (mesmo RG ou CPF) não ocupa duas vagas da mesma excursão."""
+    filtro = models.Q()
+    if rg:
+        filtro |= models.Q(rg_numero=rg)
+    if cpf:
+        filtro |= models.Q(cpf=cpf)
+    if not filtro:
+        return False
+    reservas = Reserva.objects.filter(filtro, excursao_id=excursao_id).exclude(pk=reserva_id)
+    vendas = VendaExterna.objects.filter(filtro, excursao_id=excursao_id).exclude(pk=venda_id)
+    return reservas.exists() or vendas.exists()
 
 
 class StatusExcursao(models.TextChoices):
@@ -348,26 +500,47 @@ class Reserva(models.Model):
     # mesma excursão. Em branco só nas reservas anteriores a esta extensão.
     nome_viajante = models.CharField("nome completo do viajante", max_length=150, blank=True)
     nascimento_viajante = models.DateField("data de nascimento", null=True, blank=True)
-    documento_tipo = models.CharField(
-        "documento", max_length=3, choices=TipoDocumento.choices, blank=True
-    )
-    documento_numero = models.CharField("número do documento", max_length=20, blank=True)
     telefone_viajante = models.CharField("telefone (WhatsApp)", max_length=20, blank=True)
+    # EVO-RF-08 revisado: o titular (primeira vaga da conta = quem compra) informa
+    # RG com órgão emissor E CPF; acompanhante, RG com órgão emissor OU CPF.
+    titular = models.BooleanField("comprador (titular da conta)", default=False)
+    rg_numero = models.CharField("RG", max_length=20, blank=True)
+    rg_orgao = models.CharField("órgão emissor do RG", max_length=20, blank=True)
+    cpf = models.CharField("CPF", max_length=11, blank=True)
 
     class Meta:
         db_table = "sire_reserva"
         ordering = ("-data_reserva", "-id")
         constraints = [
             models.UniqueConstraint(
-                fields=("excursao", "documento_tipo", "documento_numero"),
-                condition=~models.Q(documento_numero=""),
-                name="viajante_unico_por_excursao",
-            )
+                fields=("excursao", "rg_numero"), condition=~models.Q(rg_numero=""),
+                name="reserva_rg_unico_por_excursao",
+            ),
+            models.UniqueConstraint(
+                fields=("excursao", "cpf"), condition=~models.Q(cpf=""),
+                name="reserva_cpf_unico_por_excursao",
+            ),
+            models.UniqueConstraint(
+                fields=("excursao", "passageiro"), condition=models.Q(titular=True),
+                name="um_titular_por_conta_e_excursao",
+            ),
         ]
 
     @property
-    def documento_mascarado(self):
-        return mascarar_documento(self.documento_tipo, self.documento_numero)
+    def cpf_mascarado(self):
+        return mascarar_cpf(self.cpf)
+
+    @property
+    def rg_mascarado(self):
+        return mascarar_rg(self.rg_numero)
+
+    @property
+    def dados_incompletos(self):
+        """Falta algo para a lista ANTT/ARTESP (reservas antigas, por exemplo)."""
+        return not (
+            self.nome_viajante and self.nascimento_viajante
+            and not validar_documentos(self.rg_numero, self.rg_orgao, self.cpf, self.titular)
+        )
 
     @property
     def nome_exibicao(self):
@@ -402,22 +575,18 @@ class Reserva(models.Model):
                 )
         elif self.assento_id:
             raise ValidationError({"assento": "Esta excursão não tem mapa de assentos."})
-        if self.documento_numero:
-            self.documento_numero = normalizar_documento(self.documento_tipo, self.documento_numero)
-            if self.documento_tipo == TipoDocumento.CPF and not cpf_valido(self.documento_numero):
-                raise ValidationError({"documento_numero": "CPF inválido. Confira os números."})
-            if self.documento_tipo == TipoDocumento.RG and not 5 <= len(self.documento_numero) <= 14:
-                raise ValidationError({"documento_numero": "RG inválido. Confira os números."})
-            repetido = Reserva.objects.filter(
-                excursao_id=self.excursao_id,
-                documento_tipo=self.documento_tipo,
-                documento_numero=self.documento_numero,
-            ).exclude(pk=self.pk)
-            if repetido.exists():
-                raise ValidationError(
-                    "Esta pessoa já tem uma vaga nesta excursão. Para reservar outra vaga, "
-                    "informe os dados de outro viajante."
-                )
+        self.rg_numero = normalizar_rg(self.rg_numero)
+        self.rg_orgao = normalizar_orgao(self.rg_orgao)
+        self.cpf = somente_digitos(self.cpf)
+        if self.nome_viajante:  # reservas anteriores à EVO-RF-08 não têm viajante
+            erros = validar_documentos(self.rg_numero, self.rg_orgao, self.cpf, self.titular)
+            if erros:
+                raise ValidationError(erros)
+        if documento_ja_usado(self.excursao_id, self.rg_numero, self.cpf, reserva_id=self.pk):
+            raise ValidationError(
+                "Esta pessoa já tem uma vaga nesta excursão. Para reservar outra vaga, "
+                "informe os dados de outro viajante."
+            )
 
     def __str__(self):
         return f"Reserva {self.pk} — {self.excursao}"
@@ -434,8 +603,14 @@ class VendaExterna(models.Model):
     nome_passageiro = models.CharField("nome do passageiro", max_length=120)
     observacao = models.CharField(
         "canal ou observação (opcional)", max_length=200, blank=True,
-        help_text="Ex.: venda no balcão, WhatsApp, parceiro. Não informe CPF nem pagamento.",
+        help_text="Ex.: venda no balcão, WhatsApp, parceiro. Não informe dados de pagamento.",
     )
+    # EVO-RF-10: necessários para a lista ANTT/ARTESP. Opcionais no registro;
+    # sem eles o passageiro fica "pendente" na lista oficial.
+    nascimento = models.DateField("data de nascimento", null=True, blank=True)
+    rg_numero = models.CharField("RG", max_length=20, blank=True)
+    rg_orgao = models.CharField("órgão emissor do RG", max_length=20, blank=True)
+    cpf = models.CharField("CPF", max_length=11, blank=True)
     ponto_embarque = models.ForeignKey(
         PontoEmbarque, on_delete=models.PROTECT, null=True, blank=True, verbose_name="embarque"
     )
@@ -466,6 +641,15 @@ class VendaExterna(models.Model):
                 raise ValidationError({"assento": f"A {self.assento} já está ocupada."})
         elif self.assento_id:
             raise ValidationError({"assento": "Esta excursão não tem mapa de assentos."})
+        self.rg_numero = normalizar_rg(self.rg_numero)
+        self.rg_orgao = normalizar_orgao(self.rg_orgao)
+        self.cpf = somente_digitos(self.cpf)
+        if self.rg_numero or self.cpf:
+            erros = validar_documentos(self.rg_numero, self.rg_orgao, self.cpf, False)
+            if erros:
+                raise ValidationError(erros)
+        if documento_ja_usado(self.excursao_id, self.rg_numero, self.cpf, venda_id=self.pk):
+            raise ValidationError("Esta pessoa já tem uma vaga nesta excursão.")
 
     def __str__(self):
         return f"Venda externa — {self.nome_passageiro}"
@@ -504,3 +688,30 @@ class Favorito(models.Model):
 
     def __str__(self):
         return f"{self.usuario} ♥ {self.excursao}"
+
+
+class OrgaoRegulador(models.TextChoices):
+    ANTT = "ANTT", "ANTT (viagem interestadual)"
+    ARTESP = "ARTESP", "ARTESP (viagem intermunicipal em SP)"
+
+
+class ComprovacaoViagem(ArquivoPrivado):
+    """EVO-RF-10: licença/comunicado da viagem obtido pela agência com a lista do SIRE.
+
+    Guarda a assinatura da lista no momento do envio; se a lista mudar depois,
+    a comprovação fica desatualizada e precisa ser reenviada.
+    """
+
+    excursao = models.OneToOneField(Excursao, on_delete=models.CASCADE, related_name="comprovacao")
+    orgao = models.CharField("órgão", max_length=6, choices=OrgaoRegulador.choices)
+    numero = models.CharField("nº da licença de viagem ou protocolo do comunicado", max_length=60)
+    assinatura_lista = models.CharField(max_length=64)
+    passageiros_na_lista = models.PositiveIntegerField()
+    enviada_em = models.DateTimeField(auto_now=True)
+    enviada_por = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name="+")
+
+    class Meta:
+        db_table = "sire_comprovacao_viagem"
+
+    def __str__(self):
+        return f"{self.get_orgao_display()} {self.numero} — {self.excursao}"

@@ -1,0 +1,80 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ÁREA DO AGENTE</p>
+    <h1>Lista ANTT/ARTESP — {{ excursao.titulo }}</h1>
+    <p>
+        Relação de passageiros para pedir a licença de viagem na ANTT (interestadual) ou fazer o
+        comunicado de viagem na ARTESP (intermunicipal em SP). O SIRE monta a lista; o envio ao
+        órgão é feito pela agência no sistema do órgão.
+        Saída: {{ excursao.data_saida|date:'d/m/Y' }} · {{ itens|length }} passageiro{{ itens|length|pluralize }}.
+    </p>
+    <p class="acoes-lista">
+        <a class="botao" href="{% url 'sire:lista_oficial_csv' excursao.id %}">Baixar planilha (CSV)</a>
+        <button type="button" class="secundario" onclick="window.print()">Imprimir</button>
+    </p>
+    {% if pendentes %}
+        <p class="mensagem error" role="alert">
+            {{ pendentes|length }} passageiro{{ pendentes|length|pluralize }} com dados pendentes. Corrija antes de
+            enviar ao órgão: reservas antigas são completadas pelo próprio passageiro em Minhas reservas →
+            "Completar dados"; vendas externas sem documento podem ser liberadas e registradas de novo em
+            <a href="{% url 'sire:vendas_externas' excursao.id %}">Vendas externas</a>.
+        </p>
+    {% endif %}
+    <div class="tabela">
+        <table class="lista-oficial">
+            <thead>
+                <tr><th>Nº</th><th>Nome completo</th><th>Nascimento</th><th>RG</th><th>Órgão emissor</th><th>CPF</th><th>Embarque</th><th>Poltrona</th><th>Origem</th></tr>
+            </thead>
+            <tbody>
+                {% for i in itens %}
+                    <tr {% if i.pendencias %}class="pendente"{% endif %}>
+                        <td>{{ i.ordem }}</td>
+                        <td>{{ i.nome|default:'—' }}{% if i.pendencias %}<br><small>Falta: {{ i.pendencias|join:', ' }}</small>{% endif %}</td>
+                        <td>{{ i.nascimento|date:'d/m/Y'|default:'—' }}</td>
+                        <td>{{ i.rg|default:'—' }}</td>
+                        <td>{{ i.orgao|default:'—' }}</td>
+                        <td>{{ i.cpf_formatado|default:'—' }}</td>
+                        <td>{{ i.embarque }}</td>
+                        <td>{% if i.poltrona %}{{ i.poltrona|stringformat:"02d" }}{% else %}—{% endif %}</td>
+                        <td>{{ i.origem }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="9">Nenhum passageiro ainda.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <section class="comprovacao" aria-labelledby="titulo-comprovacao">
+        <h2 id="titulo-comprovacao">Comprovação da viagem</h2>
+        {% if situacao == 'em_dia' %}
+            <p class="mensagem success" role="status">
+                Comprovação em dia: {{ comprovacao.get_orgao_display }} nº {{ comprovacao.numero }},
+                registrada em {{ comprovacao.enviada_em|date:'d/m/Y H:i' }} com {{ comprovacao.passageiros_na_lista }}
+                passageiro{{ comprovacao.passageiros_na_lista|pluralize }}.
+                <a href="{% url 'sire:baixar_comprovacao' excursao.id %}">Baixar comprovante</a>
+            </p>
+        {% elif situacao == 'desatualizada' %}
+            <p class="mensagem error" role="alert">
+                A lista mudou depois da comprovação registrada em {{ comprovacao.enviada_em|date:'d/m/Y H:i' }}
+                ({{ comprovacao.get_orgao_display }} nº {{ comprovacao.numero }}). Atualize a licença ou o comunicado
+                no órgão com a lista abaixo e reenvie a comprovação.
+            </p>
+        {% elif situacao == 'pendente' %}
+            <p role="status">
+                Antes de viajar: envie a lista ao órgão e registre aqui o número e o arquivo da licença de viagem
+                (ANTT) ou do comunicado (ARTESP).
+            </p>
+        {% else %}
+            <p>Quando houver passageiros, a comprovação poderá ser registrada aqui.</p>
+        {% endif %}
+        {% if itens and not pendentes %}
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button>{% if comprovacao %}Reenviar comprovação com a lista atual{% else %}Registrar comprovação{% endif %}</button>
+            </form>
+        {% endif %}
+    </section>
+    <p><a href="{% url 'sire:passageiros_excursao' excursao.id %}">Voltar aos passageiros</a></p>
+{% endblock %}

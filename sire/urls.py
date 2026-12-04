@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
-from . import views
+from . import views, views_aprovacao
 from .forms import LoginSireForm, RecuperacaoSenhaForm
 
 app_name = "sire"
@@ -101,8 +101,21 @@ urlpatterns += [
 ]
 urlpatterns += [
     path("minhas-reservas/", views.minhas_reservas, name="minhas_reservas"),
+    path(
+        "minhas-reservas/<int:reserva_id>/viajante/", views.dados_viajante, name="dados_viajante"
+    ),
     path("minha-conta/favoritos/", views.favoritos, name="favoritos"),
     path("excursao/<int:id>/favorito/", views.alternar_favorito, name="alternar_favorito"),
+    # EVO-RF-10: lista ANTT/ARTESP e comprovação da viagem
+    path("agente/excursoes/<int:id>/lista-oficial/", views_aprovacao.lista_oficial_view, name="lista_oficial"),
+    path("agente/excursoes/<int:id>/lista-oficial.csv", views_aprovacao.lista_oficial_csv, name="lista_oficial_csv"),
+    path("agente/excursoes/<int:id>/comprovacao/", views_aprovacao.baixar_comprovacao, name="baixar_comprovacao"),
+    # EVO-RF-11: cadastro e aprovação de agências
+    path("agencias/cadastro/", views_aprovacao.cadastro_agencia, name="cadastro_agencia"),
+    path("agente/verificacao/", views_aprovacao.verificacao_agencia, name="verificacao_agencia"),
+    path("comprovantes/<int:comprovante_id>/", views_aprovacao.baixar_comprovante, name="baixar_comprovante"),
+    path("administracao/agencias/", views_aprovacao.adm_agencias, name="adm_agencias"),
+    path("administracao/agencias/<int:agencia_id>/", views_aprovacao.adm_agencia, name="adm_agencia"),
 ]
 urlpatterns += [
     path(

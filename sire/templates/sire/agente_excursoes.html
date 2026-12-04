@@ -7,6 +7,13 @@
         Excursões — {{ agencia }}
     </h1>
     {% include 'sire/_agente_menu.html' with aba='pacotes' %}
+    {% if not agencia.aprovada %}
+        <p class="aviso-agente" role="status">
+            Sua agência está <strong>{{ agencia.get_status_display|lower }}</strong>. Você já pode montar
+            pacotes em rascunho; a publicação no catálogo libera depois da aprovação.
+            <a href="{% url 'sire:verificacao_agencia' %}">Ver verificação</a>
+        </p>
+    {% endif %}
     <a class="botao" href="{% url 'sire:cadastrar_excursao' %}">
         Nova excursão
     </a>
@@ -45,6 +52,9 @@
                 </a>
                 <a href="{% url 'sire:vendas_externas' excursao.id %}">
                     Vendas externas
+                </a>
+                <a href="{% url 'sire:lista_oficial' excursao.id %}">
+                    Lista ANTT/ARTESP
                 </a>
                 {% if excursao.status == 'RASCUNHO' %}
                     <form method="post" action="{% url 'sire:publicar_excursao' excursao.id %}">

@@ -1,0 +1,52 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ADMINISTRAÇÃO</p>
+    <h1>{{ agencia.nome }}</h1>
+    <p>Situação: <strong>{{ agencia.get_status_display }}</strong>{% if agencia.enviada_em %} · enviada em {{ agencia.enviada_em|date:'d/m/Y H:i' }}{% endif %}</p>
+    <dl class="dados-agencia">
+        <dt>CNPJ</dt><dd>{{ agencia.cnpj_formatado|default:'—' }}</dd>
+        <dt>Cadastur</dt><dd>{{ agencia.cadastur|default:'—' }}</dd>
+        <dt>Responsável</dt><dd>{{ agencia.responsavel|default:'—' }}</dd>
+        <dt>Contato</dt><dd>{{ agencia.telefone|default:'—' }} · {{ agencia.email|default:'—' }}</dd>
+    </dl>
+    {% if faltas %}
+        <p class="mensagem error">Falta: {{ faltas|join:'; ' }}.</p>
+    {% endif %}
+    <h2>Comprovantes</h2>
+    <p class="helptext">Confira cada documento no órgão emissor (Cadastur, ANTT, ARTESP, Detran) antes de aceitar.</p>
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Documento</th><th>Número</th><th>Validade</th><th>Situação</th><th>Analisar</th></tr></thead>
+            <tbody>
+                {% for c in comprovantes %}
+                    <tr>
+                        <td>{{ c.get_tipo_display }}<br><a href="{% url 'sire:baixar_comprovante' c.id %}">Baixar arquivo</a></td>
+                        <td>{{ c.numero }}</td>
+                        <td>{{ c.validade|date:'d/m/Y'|default:'—' }}{% if c.vencido %} <span class="etiqueta">vencido</span>{% endif %}</td>
+                        <td>{{ c.get_situacao_display }}{% if c.motivo %}<br><small>{{ c.motivo }}</small>{% endif %}</td>
+                        <td class="acoes">
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="comprovante" value="{{ c.id }}">
+                                <button name="acao" value="aceitar">Aceitar</button>
+                                <label for="motivo-{{ c.id }}" class="sr-only">Motivo da recusa</label>
+                                <input id="motivo-{{ c.id }}" name="motivo" placeholder="Motivo da recusa" maxlength="300">
+                                <button name="acao" value="recusar" class="secundario">Recusar</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">Nenhum comprovante enviado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <h2>Decisão</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="acao" value="decidir">
+        {{ form.as_p }}
+        <button>Registrar decisão</button>
+    </form>
+    <p><a href="{% url 'sire:adm_agencias' %}">Voltar</a></p>
+{% endblock %}

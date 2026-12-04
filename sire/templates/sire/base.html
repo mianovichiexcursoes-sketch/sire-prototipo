@@ -39,6 +39,9 @@
                             </a>
                             <a href="{% url 'sire:reservas_recentes_agencia' %}">Últimas reservas</a>
                         {% endif %}
+                        {% if user.is_staff %}
+                            <a href="{% url 'sire:adm_agencias' %}">Aprovar agências</a>
+                        {% endif %}
                         <a href="{% url 'sire:minha_conta' %}">
                             Minha conta
                         </a>
@@ -55,6 +58,7 @@
                         <a href="{% url 'sire:login' %}">
                             Entrar
                         </a>
+                        <a href="{% url 'sire:cadastro_agencia' %}">Sou agência</a>
                         <a class="botao" href="{% url 'sire:cadastro_passageiro' %}">
                             Criar conta
                         </a>

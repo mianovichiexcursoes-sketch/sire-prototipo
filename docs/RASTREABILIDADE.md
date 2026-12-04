@@ -140,15 +140,59 @@ Estudo de apoio: [ESTUDO_VENDAS_EXTERNAS.md](ESTUDO_VENDAS_EXTERNAS.md).
 
 | UC | Requisito | Função / componente | Template | Verificação |
 | --- | --- | --- | --- | --- |
-| UC10 Realizar reserva (estendido) | EVO-RF-08 | `ReservaForm` (dados do viajante); `Reserva.clean`; restrição `viajante_unico_por_excursao` | `detalhe_excursao.html` | `test_viajantes_favoritos.DadosDoViajante`; `test_cenarios_vf` |
-| UC12 Consultar minhas reservas (em Minha conta) | EVO-RF-08 | `minhas_reservas`; `Reserva.documento_mascarado` | `minhas_reservas.html`, `_conta_menu.html` | `AbasDaConta`; `DadosDoViajante` |
+| UC10 Realizar reserva (estendido) | EVO-RF-08 | `ReservaForm` (dados do viajante); `Reserva.clean`; restrições `reserva_rg_unico_por_excursao` e `reserva_cpf_unico_por_excursao` (desde a 0012) | `detalhe_excursao.html` | `test_viajantes_favoritos.DadosDoViajante`; `test_cenarios_vf` |
+| UC12 Consultar minhas reservas (em Minha conta) | EVO-RF-08 | `minhas_reservas`; `Reserva.rg_mascarado` / `cpf_mascarado` (desde a 0012) | `minhas_reservas.html`, `_conta_menu.html` | `AbasDaConta`; `DadosDoViajante` |
 | UC14 Consultar passageiros (lista de embarque) | EVO-RF-08 | `passageiros_excursao` | `passageiros_excursao.html` | `DadosDoViajante.test_agente_ve_lista_de_embarque_completa` |
 | UC20 Favoritar excursão | EVO-RF-09 | `alternar_favorito`; `favoritos`; `Favorito`; `sire.contexto.favoritos` | `_coracao.html`, `favoritos.html` | `test_viajantes_favoritos.Favoritos` |
 
 - Migration `0011_viajantes_favoritos`.
+- Revisado em 03/12/2026 pela seção seguinte: o documento único deu lugar a
+  RG + órgão emissor + CPF (migration 0012).
 - Privacidade: o documento é guardado só com números; o passageiro vê o
   documento mascarado; a agência vê completo na lista de embarque. O aviso de
   privacidade foi atualizado. Na demonstração, usar somente dados fictícios.
+
+## Lista ANTT/ARTESP e aprovação de agências (03/12/2026)
+
+Extensão posterior à baseline, a pedido da autora. A monografia e a apresentação
+não foram alteradas. Estudo de apoio (fontes e decisões):
+[ESTUDO_REGULATORIO_E_APROVACAO.md](ESTUDO_REGULATORIO_E_APROVACAO.md).
+
+| UC | Requisito | Função / componente | Template | Verificação |
+| --- | --- | --- | --- | --- |
+| UC10 Realizar reserva (revisado) | EVO-RF-08 rev. | `ReservaForm(titular=...)`; `validar_documentos`; `documento_ja_usado`; `Reserva.clean` | `detalhe_excursao.html` | `test_viajantes_favoritos.DadosDoViajante` |
+| UC12 Consultar minhas reservas (revisado) | EVO-RF-08 rev. | `minhas_reservas`; `Reserva.dados_incompletos` | `minhas_reservas.html` | `CompletarDadosDoViajante` |
+| UC25 Completar dados do viajante | EVO-RF-10 | `dados_viajante`; `DadosViajanteForm` | `dados_viajante.html` | `test_lista_e_aprovacao.CompletarDadosDoViajante` |
+| UC26 Emitir lista ANTT/ARTESP | EVO-RF-10 | `views_aprovacao.lista_oficial_view`, `lista_oficial_csv`; módulo `sire/lista_oficial.py` | `lista_oficial.html` | `test_lista_e_aprovacao.ListaOficial` |
+| UC27 Registrar comprovação da viagem | EVO-RF-10 | `lista_oficial_view` (POST); `ComprovacaoViagem`; `ComprovacaoViagemForm`; `baixar_comprovacao` | `lista_oficial.html` | `ListaOficial.test_comprovacao_fica_desatualizada_quando_a_lista_muda` |
+| UC19 Registrar venda externa (revisado) | EVO-RF-07/10 | `VendaExternaForm` (nascimento, RG, órgão, CPF) | `vendas_externas.html` | `test_cadastros_agente.VendasExternas` |
+| UC28 Cadastrar agência | EVO-RF-11 | `cadastro_agencia`; `CadastroAgenciaForm`; `cnpj_valido` | `cadastro_agencia.html` | `CadastroEAprovacaoDeAgencia.test_cnpj_invalido_ou_repetido` |
+| UC29 Enviar comprovantes da agência | EVO-RF-11 | `verificacao_agencia`; `ComprovanteAgencia`; `ComprovanteAgenciaForm`; `Agencia.pendencias_envio` | `verificacao_agencia.html` | `CadastroEAprovacaoDeAgencia.test_fluxo_completo_cadastro_analise_correcao_e_aprovacao` |
+| UC30 Analisar agência (Administrador) | EVO-RF-11 | `adm_agencias`; `adm_agencia`; `AnaliseAgenciaForm`; `exigir_administrador` | `adm_agencias.html`, `adm_agencia.html` | idem; `test_so_administrador_analisa_e_cada_agencia_baixa_os_seus` |
+| UC09 Publicar excursão (revisado) | EVO-RF-11 | `publicar_excursao` exige `agencia.aprovada` | `agente_excursoes.html` | idem |
+| UC03–UC05 Catálogo (revisado) | EVO-RF-11 | filtros `agencia__status=APROVADA` | `catalogo.html` | `test_catalogo_esconde_agencia_nao_aprovada` |
+
+Numeração: UC25–UC30 foram escolhidos para não colidir com os UC21–UC24
+propostos nas PRs nº 85 e 86 (fluxo de pedidos com aprovação), que estão
+abertas e **não** fazem parte do site publicado. Essas PRs partem do commit
+d261da3 e usam migrations 0011/0012 diferentes das que estão em produção
+(0011_viajantes_favoritos); precisam ser refeitas sobre esta versão antes de
+qualquer integração.
+
+Banco de dados (dicionário completo em [BANCO_DE_DADOS.md](BANCO_DE_DADOS.md)):
+
+- Migration `0012_documentos_viajante`: `Reserva` ganha `titular`, `rg_numero`,
+  `rg_orgao`, `cpf` (os antigos `documento_tipo`/`documento_numero` são
+  convertidos e removidos); restrições `reserva_rg_unico_por_excursao`,
+  `reserva_cpf_unico_por_excursao` e `um_titular_por_conta_e_excursao`;
+  `VendaExterna` ganha `nascimento`, `rg_numero`, `rg_orgao`, `cpf`.
+- Migration `0013_aprovacao_agencias_e_lista_oficial`: `Agencia` ganha `status`,
+  `cnpj` (restrição `agencia_cnpj_unico` quando preenchido), `cadastur`, `responsavel`, `telefone`, `email`, `enviada_em`,
+  `analisada_em`, `analisada_por`, `parecer` (agências já existentes ficam
+  APROVADA); novas tabelas `sire_comprovante_agencia` e
+  `sire_comprovacao_viagem` (arquivos guardados no banco, fora da área pública).
+- Novo ator **Administrador** = usuário `is_staff` (comando
+  `criar_administrador`, senha só por variável de ambiente `SIRE_ADMIN_SENHA`).
 
 ### EVO-RES-01 — Consulta de reservas recentes (03/12/2026)
 Extensão posterior à entrega da monografia, relacionada ao UC13, sem alteração da baseline. Requisito, critérios e roteiro: [EVOLUCAO_RESERVAS_RECENTES_20261203.md](EVOLUCAO_RESERVAS_RECENTES_20261203.md). Testes: `sire/tests/test_reservas_recentes.py`.

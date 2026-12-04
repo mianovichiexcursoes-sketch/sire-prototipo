@@ -5,6 +5,13 @@ import os
 out=Path(__file__).resolve().parents[1] / 'evidencias/2026-11-18_tutorial'
 out.mkdir(parents=True, exist_ok=True)
 checks=[]
+def cpf_teste(numero):
+    """CPF fictício com dígitos verificadores válidos (mesma regra de sire/tests/base.py)."""
+    base=f"{900000000+numero:09d}"[-9:]
+    for tamanho in (9,10):
+        soma=sum(int(base[i])*(tamanho+1-i) for i in range(tamanho))
+        base+=str((soma*10)%11%10)
+    return base
 def ok(name, condition):
     checks.append({'cenario':name,'conforme':bool(condition)})
     assert condition,name
@@ -60,7 +67,9 @@ with sync_playwright() as p:
         page.locator('#id_nome_viajante').fill(f'Viajante Ensaio {width}')
         page.locator('#id_nascimento_viajante').fill('1990-05-20')
         page.locator('#id_telefone_viajante').fill('(16) 90000-0000')
-        page.locator('#id_documento_numero').fill(f'99{width:07d}')
+        page.locator('#id_rg_numero').fill(f'99{width:07d}')
+        page.locator('#id_rg_orgao').fill('SSP/SP')
+        page.locator('#id_cpf').fill(cpf_teste(width))
         page.get_by_role('button',name='Confirmar reserva de uma vaga',exact=True).click()
         page.goto('http://127.0.0.1:8765/minhas-reservas/')
         ok(f'{width}: reserva consultável',page.locator('main').inner_text().find('Viagem fictícia')>=0)
@@ -74,7 +83,7 @@ with sync_playwright() as p:
     ok('Agente: perfil correto',page.locator('body').get_attribute('data-sire-role')=='agente')
     page.get_by_role('button',name='Pular',exact=True).click()
     page.get_by_role('link',name='Reservas',exact=True).click()
-    ok('Agente: reserva do passageiro visível', 'passageiro_ensaio' in page.locator('main').inner_text())
+    ok('Agente: reserva do passageiro visível', 'Viajante Ensaio' in page.locator('main').inner_text())
     page.close()
     page=browser.new_page()
     page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}});Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked')}})")

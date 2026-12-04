@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from sire.models import Favorito, Reserva, cpf_valido, mascarar_documento
+from sire.models import Favorito, Reserva, cpf_valido, mascarar_cpf, mascarar_rg
 
 from .base import (
     CasoSire,
@@ -24,18 +24,41 @@ class DadosDoViajante(CasoSire):
         self.p1 = criar_passageiro("p1")
         self.url = f"/excursao/{self.excursao.pk}/reservar/"
 
-    def reservar(self, **dados):
-        return self.client.post(self.url, {**viajante(**dados), "ponto_embarque": self.ponto.pk})
+    def reservar(self, numero=None, **dados):
+        return self.client.post(
+            self.url, {**viajante(numero, **dados), "ponto_embarque": self.ponto.pk}
+        )
 
     def test_cpf_validado_e_guardado_sem_pontuacao(self):
         self.assertTrue(cpf_valido(CPF_TESTE))
         self.assertFalse(cpf_valido("111.444.777-36"))
         self.assertFalse(cpf_valido("000.000.000-00"))
         self.entrar("p1")
-        resposta = self.reservar(documento_tipo="CPF", documento_numero="111.444.777-36")
+        resposta = self.reservar(cpf="111.444.777-36")
         self.assertContains(resposta, "CPF inválido")
-        self.reservar(documento_tipo="CPF", documento_numero=CPF_TESTE)
-        self.assertEqual(Reserva.objects.get().documento_numero, "11144477735")
+        self.reservar(cpf=CPF_TESTE, rg_numero="12.345.678-x", rg_orgao=" ssp/sp ")
+        reserva = Reserva.objects.get()
+        self.assertEqual(reserva.cpf, "11144477735")
+        self.assertEqual((reserva.rg_numero, reserva.rg_orgao), ("12345678X", "SSP/SP"))
+        self.assertTrue(reserva.titular)
+
+    def test_comprador_precisa_de_rg_com_orgao_e_cpf(self):
+        self.entrar("p1")
+        self.assertContains(self.reservar(cpf=""), "Quem compra precisa informar o CPF")
+        self.assertContains(self.reservar(rg_numero=""), "Quem compra precisa informar o RG")
+        self.assertContains(self.reservar(rg_orgao=""), "órgão emissor")
+        self.assertFalse(Reserva.objects.exists())
+
+    def test_acompanhante_pode_ter_so_rg_ou_so_cpf(self):
+        self.entrar("p1")
+        self.reservar(1)
+        self.assertContains(self.client.get(self.url), "CPF (se tiver)")
+        self.reservar(2, cpf="", telefone_viajante="")
+        self.reservar(3, rg_numero="", rg_orgao="")
+        resposta = self.reservar(4, rg_numero="", rg_orgao="", cpf="")
+        self.assertContains(resposta, "RG (com órgão emissor) ou o CPF")
+        self.assertEqual(Reserva.objects.filter(passageiro=self.p1).count(), 3)
+        self.assertEqual(Reserva.objects.filter(passageiro=self.p1, titular=True).count(), 1)
 
     def test_campos_obrigatorios_e_data_futura(self):
         self.entrar("p1")
@@ -55,39 +78,52 @@ class DadosDoViajante(CasoSire):
         self.entrar("p1")
         pagina = self.client.get(self.url)
         self.assertContains(pagina, 'value="Ana Fictícia"')
-        self.assertContains(pagina, "Preenchemos com os dados da sua conta")
-        self.reservar(numero=1)
+        self.assertContains(pagina, "Quem compra informa RG com órgão emissor e CPF")
+        self.reservar(1)
         pagina = self.client.get(self.url)
         self.assertContains(pagina, "informe os dados")
         self.assertNotContains(pagina, 'value="Ana Fictícia"')
 
-    def test_minhas_reservas_mostra_documento_mascarado(self):
+    def test_mesmo_rg_ou_mesmo_cpf_nao_ocupa_duas_vagas(self):
         self.entrar("p1")
-        self.reservar(documento_tipo="CPF", documento_numero=CPF_TESTE)
+        self.reservar(5)
+        dados = viajante(5)
+        resposta = self.reservar(6, rg_numero=dados["rg_numero"])
+        self.assertContains(resposta, "já tem uma vaga nesta excursão")
+        resposta = self.reservar(7, cpf=dados["cpf"], rg_numero="", rg_orgao="")
+        self.assertContains(resposta, "já tem uma vaga nesta excursão")
+        self.assertEqual(Reserva.objects.count(), 1)
+
+    def test_minhas_reservas_mostra_documentos_mascarados(self):
+        self.entrar("p1")
+        self.reservar(cpf=CPF_TESTE)
         resposta = self.client.get("/minhas-reservas/")
         self.assertContains(resposta, "***.***.777-35")
+        self.assertContains(resposta, "(comprador)")
         self.assertNotContains(resposta, "11144477735")
-        self.assertEqual(mascarar_documento("RG", "991234567"), "*****4567")
+        self.assertEqual(mascarar_rg("991234567"), "*****4567")
+        self.assertEqual(mascarar_cpf("11144477735"), "***.***.777-35")
 
     def test_agente_ve_lista_de_embarque_completa(self):
         criar_agente("agente", self.agencia)
         self.entrar("p1")
-        self.reservar(numero=7, nome_viajante="Acompanhante Fictício")
+        self.reservar(7, nome_viajante="Comprador Fictício")
         self.client.logout()
         self.entrar("agente")
         resposta = self.client.get(f"/agente/excursoes/{self.excursao.pk}/passageiros/")
-        self.assertContains(resposta, "Acompanhante Fictício")
-        self.assertContains(resposta, "RG 990000007")
+        self.assertContains(resposta, "Comprador Fictício")
+        self.assertContains(resposta, "990000007 SSP/SP")
+        self.assertContains(resposta, viajante(7)["cpf"])
         self.assertContains(resposta, "(16) 90000-0000")
 
     def test_mesmo_documento_em_outra_excursao_e_permitido(self):
         outra, ponto = criar_excursao(self.agencia, "Outra", capacidade=2)
         self.entrar("p1")
-        self.reservar(numero=5)
+        self.reservar(8)
         self.client.post(
-            f"/excursao/{outra.pk}/reservar/", {**viajante(numero=5), "ponto_embarque": ponto.pk}
+            f"/excursao/{outra.pk}/reservar/", {**viajante(8), "ponto_embarque": ponto.pk}
         )
-        self.assertEqual(Reserva.objects.filter(documento_numero="990000005").count(), 2)
+        self.assertEqual(Reserva.objects.filter(rg_numero="990000008").count(), 2)
 
 
 class Favoritos(CasoSire):

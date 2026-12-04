@@ -13,6 +13,7 @@ from django.db.models import Max, Q
 from django.http import HttpResponse, HttpResponseRedirect, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
@@ -20,6 +21,7 @@ from . import recuperacao, drive_fotos
 from .destinos import grupos_destinos
 from .forms import (
     CadastroPassageiroForm,
+    DadosViajanteForm,
     ExcursaoForm,
     FiltroCatalogoForm,
     FotoExcursaoForm,
@@ -32,7 +34,7 @@ from .forms import (
     VendaExternaForm,
 )
 from .models import (
-    Assento, Excursao, Favorito, FotoExcursao, LocalEmbarque, ModeloOnibus, Reserva, StatusExcursao,
+    Assento, Excursao, Favorito, FotoExcursao, LocalEmbarque, ModeloOnibus, Reserva, StatusAgencia, StatusExcursao,
     TipoPerfil, VendaExterna,
 )
 
@@ -334,7 +336,10 @@ def imagem_excursao(request, foto_id):
     foto = get_object_or_404(
         FotoExcursao.objects.select_related("excursao", "excursao__agencia"), pk=foto_id
     )
-    publicada = foto.excursao.status == StatusExcursao.PUBLICADA
+    publicada = (
+        foto.excursao.status == StatusExcursao.PUBLICADA
+        and foto.excursao.agencia.status == StatusAgencia.APROVADA
+    )
     perfil = getattr(request.user, "perfil", None) if request.user.is_authenticated else None
     propria = bool(
         perfil
@@ -392,7 +397,14 @@ def publicar_excursao(request, id):
     perfil = exigir_perfil(request, TipoPerfil.AGENTE)
     with transaction.atomic():
         excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
-        if excursao.pode_publicar():
+        if not perfil.agencia.aprovada:
+            # EVO-RF-11: como na revisão de anúncios, só publica depois de aprovada.
+            messages.error(
+                request,
+                "A agência ainda não foi aprovada. Envie os comprovantes em "
+                "Verificação da agência; o pacote fica em rascunho até a aprovação.",
+            )
+        elif excursao.pode_publicar():
             excursao.status = StatusExcursao.PUBLICADA
             excursao.save(update_fields=["status"])
             messages.success(request, "Excursão publicada no catálogo.")
@@ -405,7 +417,9 @@ def publicar_excursao(request, id):
 
 
 def catalogo(request):
-    excursoes = Excursao.objects.filter(status=StatusExcursao.PUBLICADA).select_related(
+    excursoes = Excursao.objects.filter(
+        status=StatusExcursao.PUBLICADA, agencia__status=StatusAgencia.APROVADA
+    ).select_related(
         "agencia"
     ).prefetch_related("fotos")
     valor_teto = excursoes.aggregate(teto=Max('valor'))['teto']
@@ -460,14 +474,18 @@ def buscar_excursoes(request):
 
 
 def detalhe_excursao(request, id):
-    excursao = get_object_or_404(Excursao, pk=id, status=StatusExcursao.PUBLICADA)
+    excursao = get_object_or_404(
+        Excursao, pk=id, status=StatusExcursao.PUBLICADA, agencia__status=StatusAgencia.APROVADA
+    )
     return render(request, "sire/detalhe_excursao.html", {"excursao": excursao})
 
 
 @login_required
 def realizar_reserva(request, id):
     exigir_perfil(request, TipoPerfil.PASSAGEIRO)
-    excursao = get_object_or_404(Excursao, pk=id, status=StatusExcursao.PUBLICADA)
+    excursao = get_object_or_404(
+        Excursao, pk=id, status=StatusExcursao.PUBLICADA, agencia__status=StatusAgencia.APROVADA
+    )
     if request.method == "GET" and not excursao.possui_vaga():
         messages.error(request, "Não há vagas disponíveis.")
         return render(request, "sire/detalhe_excursao.html", {"excursao": excursao})
@@ -482,7 +500,7 @@ def realizar_reserva(request, id):
         }
     form = ReservaForm(
         (request.POST if request.method == "POST" else None), excursao=excursao,
-        initial=inicial,
+        initial=inicial, titular=not ja_reservou,
     )
     if request.method == "POST" and form.is_valid():
         try:
@@ -496,6 +514,7 @@ def realizar_reserva(request, id):
                     Excursao.objects.select_for_update(),
                     pk=id,
                     status=StatusExcursao.PUBLICADA,
+                    agencia__status=StatusAgencia.APROVADA,
                 )
                 reserva = Reserva(
                     passageiro=request.user,
@@ -504,8 +523,10 @@ def realizar_reserva(request, id):
                     assento=form.cleaned_data.get("assento"),
                     nome_viajante=form.cleaned_data["nome_viajante"].strip(),
                     nascimento_viajante=form.cleaned_data["nascimento_viajante"],
-                    documento_tipo=form.cleaned_data["documento_tipo"],
-                    documento_numero=form.cleaned_data["documento_numero"],
+                    titular=not ja_reservou,
+                    rg_numero=form.cleaned_data["rg_numero"],
+                    rg_orgao=form.cleaned_data["rg_orgao"],
+                    cpf=form.cleaned_data["cpf"],
                     telefone_viajante=form.cleaned_data["telefone_viajante"].strip(),
                 )
                 reserva.full_clean()
@@ -761,7 +782,47 @@ def minhas_reservas(request):
     reservas = Reserva.objects.filter(passageiro=request.user).select_related(
         "excursao", "excursao__agencia", "ponto_embarque", "assento"
     )
-    return render(request, "sire/minhas_reservas.html", {"reservas": reservas})
+    return render(
+        request, "sire/minhas_reservas.html",
+        {"reservas": reservas, "hoje": timezone.localdate()},
+    )
+
+
+@login_required
+def dados_viajante(request, reserva_id):
+    """EVO-RF-10: o passageiro completa ou corrige quem viaja, até a data de saída."""
+    exigir_perfil(request, TipoPerfil.PASSAGEIRO)
+    reserva = get_object_or_404(
+        Reserva.objects.select_related("excursao"), pk=reserva_id, passageiro=request.user
+    )
+    if reserva.excursao.data_saida < timezone.localdate():
+        messages.error(request, "Esta viagem já aconteceu; os dados não podem mais ser alterados.")
+        return redirect("sire:minhas_reservas")
+    inicial = {
+        "nome_viajante": reserva.nome_viajante or request.user.get_full_name(),
+        "nascimento_viajante": reserva.nascimento_viajante or request.user.perfil.data_nascimento,
+        "telefone_viajante": reserva.telefone_viajante,
+        "rg_numero": reserva.rg_numero, "rg_orgao": reserva.rg_orgao, "cpf": reserva.cpf,
+    }
+    form = DadosViajanteForm(
+        request.POST or None, excursao=reserva.excursao, titular=reserva.titular, initial=inicial
+    )
+    if request.method == "POST" and form.is_valid():
+        for campo in ("nome_viajante", "telefone_viajante"):
+            setattr(reserva, campo, form.cleaned_data[campo].strip())
+        for campo in ("nascimento_viajante", "rg_numero", "rg_orgao", "cpf"):
+            setattr(reserva, campo, form.cleaned_data[campo])
+        try:
+            reserva.full_clean()
+            reserva.save()
+        except ValidationError as erro:
+            form.add_error(None, "; ".join(erro.messages))
+        except IntegrityError:
+            form.add_error(None, "Esta pessoa já tem uma vaga nesta excursão.")
+        else:
+            messages.success(request, "Dados do viajante atualizados.")
+            return redirect("sire:minhas_reservas")
+    return render(request, "sire/dados_viajante.html", {"reserva": reserva, "form": form})
 
 
 @login_required

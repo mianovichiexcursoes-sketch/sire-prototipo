@@ -1,0 +1,28 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ADMINISTRAÇÃO</p>
+    <h1>Aprovação de agências</h1>
+    <h2>Aguardando análise ({{ em_analise|length }})</h2>
+    <ul>
+        {% for a in em_analise %}
+            <li><a href="{% url 'sire:adm_agencia' a.id %}">{{ a.nome }}</a> — enviada em {{ a.enviada_em|date:'d/m/Y H:i' }}</li>
+        {% empty %}
+            <li>Nenhuma agência aguardando.</li>
+        {% endfor %}
+    </ul>
+    <h2>Todas as agências</h2>
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Agência</th><th>Situação</th><th>Última análise</th></tr></thead>
+            <tbody>
+                {% for a in demais %}
+                    <tr>
+                        <td><a href="{% url 'sire:adm_agencia' a.id %}">{{ a.nome }}</a></td>
+                        <td>{{ a.get_status_display }}</td>
+                        <td>{{ a.analisada_em|date:'d/m/Y H:i'|default:'—' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

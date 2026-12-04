@@ -1,0 +1,27 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p><a href="{% url 'sire:minhas_reservas' %}">Voltar às minhas reservas</a></p>
+    <h1>Dados de quem viaja</h1>
+    <p>{{ reserva.excursao.titulo }} · Reserva nº {{ reserva.id }} · saída {{ reserva.excursao.data_saida|date:'d/m/Y' }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <fieldset class="dados-viajante">
+            <legend>{% if reserva.titular %}Vaga de quem compra{% else %}Vaga de acompanhante{% endif %}</legend>
+            <div class="grade-viajante">
+                <p class="campo-largo">{{ form.nome_viajante.label_tag }} {{ form.nome_viajante }} {{ form.nome_viajante.errors }}</p>
+                <p>{{ form.nascimento_viajante.label_tag }} {{ form.nascimento_viajante }} {{ form.nascimento_viajante.errors }}</p>
+                <p>{{ form.telefone_viajante.label_tag }} {{ form.telefone_viajante }} {{ form.telefone_viajante.errors }}</p>
+                <p>{{ form.rg_numero.label_tag }} {{ form.rg_numero }} {{ form.rg_numero.errors }}</p>
+                <p>{{ form.rg_orgao.label_tag }} {{ form.rg_orgao }} {{ form.rg_orgao.errors }}</p>
+                <p>{{ form.cpf.label_tag }} {{ form.cpf }} {{ form.cpf.errors }}</p>
+                <p class="campo-largo helptext">
+                    {% if reserva.titular %}Quem compra informa RG com órgão emissor e CPF.{% else %}Acompanhante: informe o RG com órgão emissor ou o CPF.{% endif %}
+                    Esses dados vão para a lista de passageiros que a agência entrega à ANTT ou à ARTESP.
+                    Se a agência já tiver enviado a lista, ela verá que a lista mudou e reenviará a comprovação.
+                </p>
+            </div>
+        </fieldset>
+        <button>Salvar dados do viajante</button>
+    </form>
+{% endblock %}

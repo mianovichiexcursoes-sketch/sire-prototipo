@@ -6,6 +6,7 @@
     <h1>
         Passageiros — {{ excursao.titulo }}
     </h1>
+    <p><a class="botao" href="{% url 'sire:lista_oficial' excursao.id %}">Lista ANTT/ARTESP e comprovação da viagem</a></p>
     <p class="helptext">Lista de embarque. Os documentos aparecem só para a agência; não compartilhe esta página.</p>
     <div class="tabela">
         <table>
@@ -13,7 +14,8 @@
                 <tr>
                     <th>Viajante</th>
                     <th>Nascimento</th>
-                    <th>Documento</th>
+                    <th>RG / órgão</th>
+                    <th>CPF</th>
                     <th>Telefone</th>
                     <th>Embarque</th>
                     <th>Assento</th>
@@ -25,7 +27,8 @@
                     <tr>
                         <td>{{ reserva.nome_exibicao }}</td>
                         <td>{{ reserva.nascimento_viajante|default:reserva.passageiro.perfil.data_nascimento|date:'d/m/Y'|default:'—' }}</td>
-                        <td>{% if reserva.documento_numero %}{{ reserva.documento_tipo }} {{ reserva.documento_numero }}{% else %}—{% endif %}</td>
+                        <td>{% if reserva.rg_numero %}{{ reserva.rg_numero }} {{ reserva.rg_orgao }}{% else %}—{% endif %}</td>
+                        <td>{{ reserva.cpf|default:'—' }}</td>
                         <td>{{ reserva.telefone_viajante|default:'—' }}</td>
                         <td>{{ reserva.ponto_embarque }}</td>
                         <td>{{ reserva.assento|default:'—' }}</td>
@@ -35,8 +38,9 @@
                 {% for venda in vendas %}
                     <tr class="venda-externa">
                         <td>{{ venda.nome_passageiro }}</td>
-                        <td>—</td>
-                        <td>—</td>
+                        <td>{{ venda.nascimento|date:'d/m/Y'|default:'—' }}</td>
+                        <td>{% if venda.rg_numero %}{{ venda.rg_numero }} {{ venda.rg_orgao }}{% else %}—{% endif %}</td>
+                        <td>{{ venda.cpf|default:'—' }}</td>
                         <td>—</td>
                         <td>{{ venda.ponto_embarque|default:'—' }}</td>
                         <td>{{ venda.assento|default:'—' }}</td>
@@ -45,7 +49,7 @@
                 {% endfor %}
                 {% if not reservas and not vendas %}
                     <tr>
-                        <td colspan="7">
+                        <td colspan="8">
                             Nenhum passageiro associado.
                         </td>
                     </tr>

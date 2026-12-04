@@ -110,19 +110,19 @@
                         do acompanhante. Cada vaga é de uma pessoa.
                     </p>
                 {% else %}
-                    <p class="helptext">Preenchemos com os dados da sua conta. Se a vaga for de outra pessoa, troque.</p>
+                    <p class="helptext">Esta é a vaga de quem compra (você). Preenchemos com os dados da sua conta.</p>
                 {% endif %}
                 <div class="grade-viajante">
                     <p class="campo-largo">{{ form.nome_viajante.label_tag }} {{ form.nome_viajante }} {{ form.nome_viajante.errors }}</p>
                     <p>{{ form.nascimento_viajante.label_tag }} {{ form.nascimento_viajante }} {{ form.nascimento_viajante.errors }}</p>
                     <p>{{ form.telefone_viajante.label_tag }} {{ form.telefone_viajante }} {{ form.telefone_viajante.errors }}</p>
-                    <div class="escolha-documento">
-                        <span class="rotulo">{{ form.documento_tipo.label }}</span>
-                        {% for opcao in form.documento_tipo %}<span class="opcao-documento">{{ opcao.tag }}<label for="{{ opcao.id_for_label }}">{{ opcao.choice_label }}</label></span>{% endfor %}
-                        {{ form.documento_tipo.errors }}
-                    </div>
-                    <p>{{ form.documento_numero.label_tag }} {{ form.documento_numero }} {{ form.documento_numero.errors }}
-                        <span class="helptext">{{ form.documento_numero.help_text }}</span></p>
+                    <p>{{ form.rg_numero.label_tag }} {{ form.rg_numero }} {{ form.rg_numero.errors }}</p>
+                    <p>{{ form.rg_orgao.label_tag }} {{ form.rg_orgao }} {{ form.rg_orgao.errors }}</p>
+                    <p>{{ form.cpf.label_tag }} {{ form.cpf }} {{ form.cpf.errors }}</p>
+                    <p class="campo-largo helptext">
+                        {% if ja_reservou %}Acompanhante: informe o RG com órgão emissor ou o CPF.{% else %}Quem compra informa RG com órgão emissor e CPF.{% endif %}
+                        Esses dados vão para a lista de passageiros que a agência entrega à ANTT ou à ARTESP e não aparecem no catálogo.
+                    </p>
                 </div>
             </fieldset>
             <p class="helptext">

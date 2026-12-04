@@ -9,7 +9,15 @@
             <p>Reserva nº {{ reserva.id }} · {{ reserva.data_reserva|date:'d/m/Y H:i' }}</p>
             <p>{{ reserva.excursao.agencia }} · {{ reserva.excursao.data_saida|date:'d/m/Y' }}</p>
             <p>Embarque: {{ reserva.ponto_embarque }}{% if reserva.assento %} · {{ reserva.assento }}{% endif %}</p>
-            <p>Viajante: {{ reserva.nome_exibicao }}{% if reserva.documento_numero %} · {{ reserva.documento_tipo }} {{ reserva.documento_mascarado }}{% endif %}</p>
+            <p>Viajante: {{ reserva.nome_exibicao }}{% if reserva.titular %} (comprador){% endif %}{% if reserva.rg_numero %} · RG {{ reserva.rg_mascarado }}{% endif %}{% if reserva.cpf %} · CPF {{ reserva.cpf_mascarado }}{% endif %}</p>
+            {% if reserva.excursao.data_saida >= hoje %}
+                {% if reserva.dados_incompletos %}
+                    <p class="aviso-agente" role="note">Faltam dados de quem viaja para a lista da ANTT/ARTESP.
+                        <a class="botao" href="{% url 'sire:dados_viajante' reserva.id %}">Completar dados</a></p>
+                {% else %}
+                    <p><a href="{% url 'sire:dados_viajante' reserva.id %}">Corrigir dados do viajante</a></p>
+                {% endif %}
+            {% endif %}
         </article>
     {% empty %}
         <p>Você ainda não possui reservas.</p>

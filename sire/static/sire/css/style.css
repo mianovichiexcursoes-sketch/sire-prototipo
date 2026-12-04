@@ -479,3 +479,24 @@ tr.venda-externa td { background: var(--superficie-rosa); }
 .opcao-documento { display: inline-flex; align-items: center; gap: 6px; margin-right: 18px; }
 .opcao-documento input { width: 20px; height: 20px; margin: 0; }
 .opcao-documento label { display: inline; margin: 0; font-weight: 400; }
+
+/* EVO-RF-10: lista ANTT/ARTESP */
+.lista-oficial tr.pendente td { background: #fdecec; }
+.lista-oficial small { color: var(--erro); }
+.acoes-lista { display: flex; flex-wrap: wrap; gap: 10px; }
+.comprovacao { margin-top: 24px; }
+@media print {
+    header, footer, .acoes-lista, .comprovacao, .menu-cadastros, .pular, .mensagem { display: none !important; }
+    .lista-oficial { font-size: 11px; }
+}
+
+/* EVO-RF-11: verificação de agências */
+.checklist { list-style: none; padding: 0; }
+.checklist li { padding: 6px 0; }
+.checklist li.feito { color: #1d6b3a; font-weight: 700; }
+.passos-verificacao li { margin-bottom: 6px; }
+.status-agencia { padding: 10px 14px; border-radius: 10px; background: var(--superficie-rosa); }
+.status-agencia.status-aprovada { background: #e3f4e8; }
+.status-agencia.status-reprovada, .status-agencia.status-correcao { background: #fdecec; }
+.dados-agencia { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+td.acoes input { max-width: 180px; }
