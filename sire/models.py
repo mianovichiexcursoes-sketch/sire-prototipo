@@ -120,6 +120,13 @@ class CategoriaViagem(models.TextChoices):
     EVENTO = "EVENTO", "Eventos e shows"
 
 
+class StatusReserva(models.TextChoices):
+    PENDENTE = "PENDENTE", "Aguardando aprovação"
+    CONFIRMADA = "CONFIRMADA", "Confirmada"
+    RECUSADA = "RECUSADA", "Recusada"
+    CANCELADA = "CANCELADA", "Cancelada"
+
+
 class Excursao(models.Model):
     titulo = models.CharField(max_length=200)
     destino = models.CharField(max_length=150)
@@ -199,9 +206,12 @@ class Excursao(models.Model):
         if erros:
             raise ValidationError(erros)
 
+    def reservas_ativas(self):
+        return self.reservas.filter(status__in=(StatusReserva.PENDENTE, StatusReserva.CONFIRMADA))
+
     def vagas_ocupadas(self):
         """Reservas da plataforma + vendas registradas fora dela (EVO-RF-07)."""
-        return self.reservas.count() + self.vendas_externas.count()
+        return self.reservas_ativas().count() + self.vendas_externas.count()
 
     def calcular_disponibilidade(self):
         return self.capacidade - self.vagas_ocupadas()
@@ -330,6 +340,9 @@ class Assento(models.Model):
 
 
 class Reserva(models.Model):
+    status = models.CharField(max_length=12, choices=StatusReserva.choices, default=StatusReserva.CONFIRMADA)
+    motivo_decisao = models.CharField(max_length=500, blank=True, default="")
+    assento_liberado = models.PositiveSmallIntegerField(null=True, blank=True)
     data_reserva = models.DateTimeField(auto_now_add=True)
     passageiro = models.ForeignKey(
         User, on_delete=models.PROTECT, related_name="reservas_sire"
@@ -360,10 +373,17 @@ class Reserva(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=("excursao", "documento_tipo", "documento_numero"),
-                condition=~models.Q(documento_numero=""),
+                condition=~models.Q(documento_numero="") & models.Q(status__in=["PENDENTE", "CONFIRMADA"]),
                 name="viajante_unico_por_excursao",
-            )
+            ),
+            models.CheckConstraint(condition=models.Q(status__in=["PENDENTE","CONFIRMADA","RECUSADA","CANCELADA"]), name="reserva_status_valido"),
+            models.CheckConstraint(condition=models.Q(status__in=["PENDENTE","CONFIRMADA"]) | models.Q(assento__isnull=True), name="reserva_inativa_sem_assento"),
         ]
+
+    def liberar_assento(self):
+        if self.assento_id:
+            self.assento_liberado = self.assento.numero
+            self.assento = None
 
     @property
     def documento_mascarado(self):
@@ -409,6 +429,7 @@ class Reserva(models.Model):
             if self.documento_tipo == TipoDocumento.RG and not 5 <= len(self.documento_numero) <= 14:
                 raise ValidationError({"documento_numero": "RG inválido. Confira os números."})
             repetido = Reserva.objects.filter(
+                status__in=(StatusReserva.PENDENTE, StatusReserva.CONFIRMADA),
                 excursao_id=self.excursao_id,
                 documento_tipo=self.documento_tipo,
                 documento_numero=self.documento_numero,
@@ -421,6 +442,35 @@ class Reserva(models.Model):
 
     def __str__(self):
         return f"Reserva {self.pk} — {self.excursao}"
+
+
+class SolicitacaoReserva(models.Model):
+    class Tipo(models.TextChoices):
+        CANCELAMENTO = "CANCELAMENTO", "Cancelamento"
+        ALTERACAO = "ALTERACAO", "Alteração de embarque"
+
+    class Estado(models.TextChoices):
+        PENDENTE = "PENDENTE", "Em análise"
+        ACEITA = "ACEITA", "Aceita"
+        RECUSADA = "RECUSADA", "Recusada"
+        RETIRADA = "RETIRADA", "Retirada pelo passageiro"
+
+    reserva = models.ForeignKey(Reserva, on_delete=models.PROTECT, related_name="solicitacoes")
+    tipo = models.CharField(max_length=12, choices=Tipo.choices)
+    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.PENDENTE)
+    motivo = models.CharField(max_length=500)
+    novo_embarque = models.ForeignKey(PontoEmbarque, null=True, blank=True, on_delete=models.PROTECT)
+    resposta = models.CharField(max_length=500, blank=True, default="")
+    criada_em = models.DateTimeField(auto_now_add=True)
+    decidida_em = models.DateTimeField(null=True, blank=True)
+    decidida_por = models.ForeignKey(User, null=True, blank=True, on_delete=models.PROTECT, related_name="decisoes_sire")
+
+    class Meta:
+        db_table = "sire_solicitacao_reserva"
+        ordering = ("-criada_em", "-id")
+        constraints = [
+            models.UniqueConstraint(fields=("reserva",), condition=models.Q(estado="PENDENTE"), name="uma_solicitacao_pendente"),
+        ]
 
 
 class VendaExterna(models.Model):

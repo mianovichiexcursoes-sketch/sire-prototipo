@@ -116,3 +116,10 @@ urlpatterns += [
         name="passageiros_excursao",
     ),
 ]
+urlpatterns += [
+    path("minhas-reservas/<int:pk>/", views.detalhe_reserva, name="detalhe_reserva"),
+    path("minhas-reservas/<int:pk>/solicitar/", views.solicitar_reserva, name="solicitar_reserva"),
+    path("agente/reservas/<int:pk>/", views.analisar_reserva, name="analisar_reserva"),
+    path("agente/reservas/<int:pk>/decidir/", views.decidir_reserva, name="decidir_reserva"),
+    path("agente/reservas/<int:pk>/solicitacoes/<int:sid>/", views.decidir_solicitacao, name="decidir_solicitacao"),
+]
