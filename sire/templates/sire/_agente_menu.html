@@ -1,0 +1,6 @@
+{# Cadastros do agente: pacotes, ônibus (assentos) e embarques. #}
+<nav class="menu-cadastros" aria-label="Cadastros da agência">
+    <a href="{% url 'sire:agente_excursoes' %}" {% if aba == 'pacotes' %}aria-current="page"{% endif %}>Pacotes</a>
+    <a href="{% url 'sire:modelos_onibus' %}" {% if aba == 'onibus' %}aria-current="page"{% endif %}>Ônibus e assentos</a>
+    <a href="{% url 'sire:locais_embarque' %}" {% if aba == 'embarques' %}aria-current="page"{% endif %}>Embarques</a>
+</nav>

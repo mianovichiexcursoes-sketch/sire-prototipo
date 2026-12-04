@@ -8,6 +8,7 @@
     </h1>
     <p>
         Disponibilidade: {{ excursao.calcular_disponibilidade }} de {{ excursao.capacidade }} vagas.
+        <a href="{% url 'sire:vendas_externas' excursao.id %}">Vendas externas</a>
     </p>
     <div class="tabela">
         <table>
@@ -49,13 +50,23 @@
                             {{ reserva.assento|default:'—' }}
                         </td>
                     </tr>
-                {% empty %}
+                {% endfor %}
+                {% for venda in vendas %}
+                    <tr class="venda-externa">
+                        <td>Venda externa</td>
+                        <td>{{ venda.registrada_em|date:'d/m/Y H:i' }}</td>
+                        <td>{{ venda.nome_passageiro }}</td>
+                        <td>{{ venda.ponto_embarque|default:'—' }}</td>
+                        <td>{{ venda.assento|default:'—' }}</td>
+                    </tr>
+                {% endfor %}
+                {% if not reservas and not vendas %}
                     <tr>
                         <td colspan="5">
                             Nenhuma reserva registrada.
                         </td>
                     </tr>
-                {% endfor %}
+                {% endif %}
             </tbody>
         </table>
     </div>

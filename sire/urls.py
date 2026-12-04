@@ -92,6 +92,12 @@ urlpatterns += [
 urlpatterns += [
     path("excursao/<int:id>/reservar/", views.realizar_reserva, name="realizar_reserva"),
     path("agente/excursoes/<int:id>/assentos/", views.mapa_assentos, name="mapa_assentos"),
+    path("agente/onibus/", views.modelos_onibus, name="modelos_onibus"),
+    path("agente/onibus/<int:modelo_id>/", views.modelos_onibus, name="editar_modelo_onibus"),
+    path("agente/embarques/", views.locais_embarque, name="locais_embarque"),
+    path("agente/embarques/<int:local_id>/excluir/", views.locais_embarque, name="excluir_local_embarque"),
+    path("agente/excursoes/<int:id>/vendas-externas/", views.vendas_externas, name="vendas_externas"),
+    path("agente/excursoes/<int:id>/vendas-externas/<int:venda_id>/liberar/", views.vendas_externas, name="liberar_venda_externa"),
 ]
 urlpatterns += [path("minhas-reservas/", views.minhas_reservas, name="minhas_reservas")]
 urlpatterns += [

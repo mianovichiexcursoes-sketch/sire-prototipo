@@ -443,3 +443,14 @@ label.poltrona { cursor: pointer; margin: 0; }
 .poltrona-exemplo.escolhida { background: var(--destaque); border-color: var(--destaque-escuro); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 420px) { .poltrona { width: 38px; height: 38px; font-size: 13px; } .onibus-fileira { gap: 6px; } }
+.onibus-andares { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+
+/* Cadastros do agente: pacotes, ônibus e embarques */
+.menu-cadastros { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; border-bottom: 2px solid var(--borda); }
+.menu-cadastros a { padding: 8px 14px; border-radius: 10px 10px 0 0; text-decoration: none; color: var(--destaque-escuro); font-weight: 700; }
+.menu-cadastros a[aria-current="page"] { background: var(--destaque); color: var(--superficie); }
+.menu-cadastros a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.item-cadastro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.item-cadastro form, td.acoes form { display: inline; }
+tr.venda-externa td { background: var(--superficie-rosa); }
+.aviso-agente { padding: 10px 14px; border-left: 4px solid var(--destaque); background: var(--superficie-rosa); }

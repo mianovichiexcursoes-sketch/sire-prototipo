@@ -52,13 +52,24 @@
                             {{ reserva.id }}
                         </td>
                     </tr>
-                {% empty %}
+                {% endfor %}
+                {% for venda in vendas %}
+                    <tr class="venda-externa">
+                        <td>{{ venda.nome_passageiro }}</td>
+                        <td>Venda externa</td>
+                        <td>—</td>
+                        <td>{{ venda.ponto_embarque|default:'—' }}</td>
+                        <td>{{ venda.assento|default:'—' }}</td>
+                        <td>—</td>
+                    </tr>
+                {% endfor %}
+                {% if not reservas and not vendas %}
                     <tr>
                         <td colspan="6">
                             Nenhum passageiro associado.
                         </td>
                     </tr>
-                {% endfor %}
+                {% endif %}
             </tbody>
         </table>
     </div>

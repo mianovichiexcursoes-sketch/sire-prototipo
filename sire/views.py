@@ -22,11 +22,18 @@ from .forms import (
     ExcursaoForm,
     FiltroCatalogoForm,
     FotoExcursaoForm,
+    EscolherOnibusForm,
+    LocalEmbarqueForm,
+    ModeloOnibusForm,
     PontoEmbarqueForm,
     RecuperacaoPorCodigoForm,
     ReservaForm,
+    VendaExternaForm,
 )
-from .models import Assento, Excursao, FotoExcursao, Reserva, StatusExcursao, TipoPerfil
+from .models import (
+    Assento, Excursao, FotoExcursao, LocalEmbarque, ModeloOnibus, Reserva, StatusExcursao,
+    TipoPerfil, VendaExterna,
+)
 
 logger = logging.getLogger("sire.recuperacao")
 
@@ -360,11 +367,17 @@ def imagem_excursao(request, foto_id):
 def cadastrar_ponto_embarque(request, id):
     perfil = exigir_perfil(request, TipoPerfil.AGENTE)
     excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
-    form = PontoEmbarqueForm((request.POST if request.method == "POST" else None))
+    form = PontoEmbarqueForm(
+        (request.POST if request.method == "POST" else None), agencia=perfil.agencia
+    )
     if request.method == "POST" and form.is_valid():
         ponto = form.save(commit=False)
         ponto.excursao = excursao
         ponto.save()
+        digitado = (request.POST.get("local") or "").strip()
+        if not form.cleaned_data.get("local_salvo") and form.cleaned_data.get("salvar_no_cadastro"):
+            if not perfil.agencia.locais_embarque.filter(nome__iexact=digitado).exists():
+                LocalEmbarque.objects.create(agencia=perfil.agencia, nome=digitado[:200])
         messages.success(request, "Ponto de embarque cadastrado.")
         return redirect("sire:agente_excursoes")
     return render(
@@ -498,21 +511,108 @@ def realizar_reserva(request, id):
     return render(
         request,
         "sire/detalhe_excursao.html",
-        {"excursao": excursao, "form": form, "fileiras": fileiras_onibus(excursao)},
+        {"excursao": excursao, "form": form, "andares": fileiras_onibus(excursao)},
     )
 
 
 def fileiras_onibus(excursao):
-    """Fileiras de 4 poltronas (2 + corredor + 2), na ordem da numeração."""
-    assentos = list(excursao.assentos.select_related("reserva"))
-    return [assentos[i:i + 4] for i in range(0, len(assentos), 4)]
+    """Andares do ônibus, cada um em fileiras de 4 (2 + corredor + 2)."""
+    assentos = list(excursao.assentos.select_related("reserva", "venda_externa"))
+    andares = sorted({a.andar for a in assentos})
+    resultado = []
+    for andar in andares:
+        do_andar = [a for a in assentos if a.andar == andar]
+        nome = "" if len(andares) == 1 else ("Andar inferior" if andar == 1 else "Andar superior")
+        resultado.append(
+            {"nome": nome, "fileiras": [do_andar[i:i + 4] for i in range(0, len(do_andar), 4)]}
+        )
+    return resultado
+
+
+MODELOS_PADRAO = (
+    ("Ônibus 46 lugares", 46, 0),
+    ("Ônibus 42 lugares", 42, 0),
+    ("Double Deck (DD)", 12, 48),
+)
+
+
+def garantir_modelos_padrao(agencia):
+    """Primeiro acesso: deixa prontos os três tipos de ônibus mais comuns (editáveis)."""
+    if agencia.modelos_onibus.exists():
+        return False
+    ModeloOnibus.objects.bulk_create(
+        ModeloOnibus(agencia=agencia, nome=n, poltronas_andar_1=a1, poltronas_andar_2=a2)
+        for n, a1, a2 in MODELOS_PADRAO
+    )
+    return True
+
+
+def criar_assentos(excursao, modelo):
+    """Copia o modelo para o pacote: inferior (ou único) primeiro, depois o superior."""
+    numeros = [(1, n) for n in range(1, modelo.poltronas_andar_1 + 1)]
+    numeros += [
+        (2, modelo.poltronas_andar_1 + n) for n in range(1, (modelo.poltronas_andar_2 or 0) + 1)
+    ]
+    Assento.objects.bulk_create(
+        Assento(excursao=excursao, numero=numero, andar=andar) for andar, numero in numeros
+    )
+
+
+@login_required
+def modelos_onibus(request, modelo_id=None):
+    """EVO-RF-04: cadastro dos tipos de ônibus da agência (46, 42, DD...)."""
+    perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+    if garantir_modelos_padrao(perfil.agencia):
+        messages.info(request, "Deixamos prontos três modelos comuns. Ajuste se precisar.")
+    instancia = (
+        get_object_or_404(ModeloOnibus, pk=modelo_id, agencia=perfil.agencia) if modelo_id else None
+    )
+    if request.method == "POST" and request.POST.get("acao") == "excluir" and instancia:
+        instancia.delete()
+        messages.success(request, "Modelo excluído. Os pacotes que já usavam o mapa não mudam.")
+        return redirect("sire:modelos_onibus")
+    form = ModeloOnibusForm(
+        (request.POST if request.method == "POST" else None),
+        instance=instancia, agencia=perfil.agencia,
+    )
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Modelo de ônibus salvo.")
+        return redirect("sire:modelos_onibus")
+    return render(request, "sire/modelos_onibus.html", {
+        "form": form, "editando": instancia, "modelos": perfil.agencia.modelos_onibus.all(),
+    })
+
+
+@login_required
+def locais_embarque(request, local_id=None):
+    """EVO-RF-05: cadastro dos locais de embarque da agência (horário fica no pacote)."""
+    perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+    if request.method == "POST" and request.POST.get("acao") == "excluir" and local_id:
+        get_object_or_404(LocalEmbarque, pk=local_id, agencia=perfil.agencia).delete()
+        messages.success(request, "Local removido do cadastro. Pacotes já criados não mudam.")
+        return redirect("sire:locais_embarque")
+    form = LocalEmbarqueForm(
+        (request.POST if request.method == "POST" else None), agencia=perfil.agencia
+    )
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Local de embarque cadastrado.")
+        return redirect("sire:locais_embarque")
+    return render(request, "sire/locais_embarque.html", {
+        "form": form, "locais": perfil.agencia.locais_embarque.all(),
+    })
 
 
 @login_required
 def mapa_assentos(request, id):
-    """EVO-RF-04: o agente gera ou remove o mapa de poltronas da excursão."""
+    """EVO-RF-04: o agente escolhe o ônibus do pacote (gera o mapa) ou remove o mapa."""
     perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+    garantir_modelos_padrao(perfil.agencia)
     excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
+    form = EscolherOnibusForm(
+        (request.POST if request.POST.get("acao") == "gerar" else None), agencia=perfil.agencia
+    )
     if request.method == "POST":
         acao = request.POST.get("acao")
         with transaction.atomic():
@@ -521,40 +621,84 @@ def mapa_assentos(request, id):
             )
             if acao == "gerar":
                 if excursao.assentos.exists():
-                    messages.error(request, "Esta excursão já tem mapa de assentos.")
-                elif excursao.reservas.exists():
+                    messages.error(request, "Este pacote já tem ônibus escolhido.")
+                elif excursao.vagas_ocupadas():
                     messages.error(
                         request,
-                        "Esta excursão já tem reservas sem assento. O mapa só pode ser "
-                        "criado antes da primeira reserva.",
+                        "Este pacote já tem reservas ou vendas sem poltrona. O ônibus só pode "
+                        "ser escolhido antes da primeira venda.",
                     )
-                elif excursao.capacidade > 80:
-                    messages.error(request, "O mapa aceita até 80 poltronas.")
+                elif not form.is_valid():
+                    messages.error(request, "Escolha um modelo de ônibus.")
                 else:
-                    Assento.objects.bulk_create(
-                        Assento(excursao=excursao, numero=n)
-                        for n in range(1, excursao.capacidade + 1)
-                    )
+                    modelo = form.cleaned_data["modelo"]
+                    criar_assentos(excursao, modelo)
+                    excursao.capacidade = modelo.total
+                    excursao.modelo_onibus = modelo
+                    excursao.save(update_fields=["capacidade", "modelo_onibus"])
                     messages.success(
                         request,
-                        f"Mapa criado com {excursao.capacidade} poltronas. A partir de "
-                        "agora, cada reserva escolhe a sua.",
+                        f"Ônibus definido: {modelo}. A capacidade do pacote passou a ser "
+                        f"{modelo.total} e cada reserva escolhe a sua poltrona.",
                     )
             elif acao == "remover":
-                if excursao.reservas.filter(assento__isnull=False).exists():
+                if (
+                    excursao.reservas.filter(assento__isnull=False).exists()
+                    or excursao.vendas_externas.filter(assento__isnull=False).exists()
+                ):
                     messages.error(
                         request,
-                        "Há reservas com assento escolhido. O mapa não pode ser removido.",
+                        "Há poltronas vendidas. O mapa não pode ser removido.",
                     )
                 else:
                     excursao.assentos.all().delete()
+                    excursao.modelo_onibus = None
+                    excursao.save(update_fields=["modelo_onibus"])
                     messages.success(request, "Mapa de assentos removido.")
         return redirect("sire:mapa_assentos", id=excursao.id)
     return render(
         request,
         "sire/mapa_assentos.html",
-        {"excursao": excursao, "fileiras": fileiras_onibus(excursao)},
+        {"excursao": excursao, "andares": fileiras_onibus(excursao), "form": form},
     )
+
+
+@login_required
+def vendas_externas(request, id, venda_id=None):
+    """EVO-RF-07: vagas vendidas fora da plataforma ocupam vaga e poltrona."""
+    perfil = exigir_perfil(request, TipoPerfil.AGENTE)
+    excursao = get_object_or_404(Excursao, pk=id, agencia=perfil.agencia)
+    if request.method == "POST" and request.POST.get("acao") == "liberar" and venda_id:
+        with transaction.atomic():
+            get_object_or_404(
+                VendaExterna, pk=venda_id, excursao__agencia=perfil.agencia, excursao=excursao
+            ).delete()
+        messages.success(request, "Venda externa removida. A vaga e a poltrona foram liberadas.")
+        return redirect("sire:vendas_externas", id=excursao.id)
+    form = VendaExternaForm((request.POST if request.method == "POST" else None), excursao=excursao)
+    if request.method == "POST" and form.is_valid():
+        try:
+            with transaction.atomic():
+                # Mesmo bloqueio da reserva online: venda externa e reserva disputam
+                # a mesma vaga/poltrona de forma serializada.
+                excursao = get_object_or_404(
+                    Excursao.objects.select_for_update(), pk=id, agencia=perfil.agencia
+                )
+                venda = form.save(commit=False)
+                venda.excursao = excursao
+                venda.registrada_por = request.user
+                venda.full_clean()
+                venda.save()
+            messages.success(request, "Venda externa registrada. A vaga ficou bloqueada no SIRE.")
+            return redirect("sire:vendas_externas", id=excursao.id)
+        except ValidationError as erro:
+            form.add_error(None, "; ".join(erro.messages))
+        except IntegrityError:
+            form.add_error(None, "Essa poltrona acabou de ser ocupada. Escolha outra.")
+    return render(request, "sire/vendas_externas.html", {
+        "excursao": excursao, "form": form, "andares": fileiras_onibus(excursao),
+        "vendas": excursao.vendas_externas.select_related("ponto_embarque", "assento"),
+    })
 
 
 @login_required
@@ -574,7 +718,8 @@ def reservas_excursao(request, id):
     return render(
         request,
         "sire/reservas_excursao.html",
-        {"excursao": excursao, "reservas": reservas},
+        {"excursao": excursao, "reservas": reservas,
+         "vendas": excursao.vendas_externas.select_related("ponto_embarque", "assento")},
     )
 
 
@@ -586,7 +731,8 @@ def passageiros_excursao(request, id):
     return render(
         request,
         "sire/passageiros_excursao.html",
-        {"excursao": excursao, "reservas": reservas},
+        {"excursao": excursao, "reservas": reservas,
+         "vendas": excursao.vendas_externas.select_related("ponto_embarque", "assento")},
     )
 
 

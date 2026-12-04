@@ -107,6 +107,11 @@ class Excursao(models.Model):
         max_length=20, choices=StatusExcursao.choices, default=StatusExcursao.RASCUNHO
     )
     agencia = models.ForeignKey(Agencia, on_delete=models.PROTECT)
+    # EVO-RF-04: modelo de ônibus escolhido no pacote (o mapa é copiado em Assento).
+    modelo_onibus = models.ForeignKey(
+        "ModeloOnibus", on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="excursoes", verbose_name="modelo de ônibus",
+    )
 
     class Meta:
         db_table = "sire_excursao"
@@ -139,7 +144,7 @@ class Excursao(models.Model):
         if (
             self.pk
             and self.capacidade is not None
-            and self.capacidade < self.reservas.count()
+            and self.capacidade < self.vagas_ocupadas()
         ):
             erros["capacidade"] = (
                 "Capacidade não pode ser menor que as reservas existentes."
@@ -156,8 +161,12 @@ class Excursao(models.Model):
         if erros:
             raise ValidationError(erros)
 
+    def vagas_ocupadas(self):
+        """Reservas da plataforma + vendas registradas fora dela (EVO-RF-07)."""
+        return self.reservas.count() + self.vendas_externas.count()
+
     def calcular_disponibilidade(self):
-        return self.capacidade - self.reservas.count()
+        return self.capacidade - self.vagas_ocupadas()
 
     def possui_vaga(self):
         return self.calcular_disponibilidade() > 0
@@ -171,6 +180,66 @@ class Excursao(models.Model):
 
     def __str__(self):
         return self.titulo
+
+
+class ModeloOnibus(models.Model):
+    """EVO-RF-04: cadastro de tipos de ônibus da agência (ex.: 46, 42, DD)."""
+
+    agencia = models.ForeignKey(Agencia, on_delete=models.CASCADE, related_name="modelos_onibus")
+    nome = models.CharField("nome do modelo", max_length=80)
+    poltronas_andar_1 = models.PositiveSmallIntegerField(
+        "poltronas no andar inferior (ou único)",
+        help_text="Ônibus comum: todas as poltronas ficam aqui.",
+    )
+    poltronas_andar_2 = models.PositiveSmallIntegerField(
+        "poltronas no andar superior", default=0,
+        help_text="Só para ônibus de dois andares (DD). Deixe 0 no ônibus comum.",
+    )
+
+    LIMITE = 80
+
+    class Meta:
+        db_table = "sire_modelo_onibus"
+        ordering = ("nome",)
+        constraints = [
+            models.UniqueConstraint(fields=("agencia", "nome"), name="modelo_onibus_unico"),
+        ]
+
+    @property
+    def total(self):
+        return (self.poltronas_andar_1 or 0) + (self.poltronas_andar_2 or 0)
+
+    @property
+    def dois_andares(self):
+        return bool(self.poltronas_andar_2)
+
+    def clean(self):
+        if not self.poltronas_andar_1:
+            raise ValidationError({"poltronas_andar_1": "Informe ao menos uma poltrona."})
+        if self.total > self.LIMITE:
+            raise ValidationError(f"O ônibus pode ter até {self.LIMITE} poltronas no total.")
+
+    def __str__(self):
+        andares = " · 2 andares" if self.dois_andares else ""
+        return f"{self.nome} ({self.total} lugares{andares})"
+
+
+class LocalEmbarque(models.Model):
+    """EVO-RF-05: cadastro de locais de embarque da agência (o horário fica no pacote)."""
+
+    agencia = models.ForeignKey(Agencia, on_delete=models.CASCADE, related_name="locais_embarque")
+    nome = models.CharField("local", max_length=200)
+    referencia = models.CharField("referência (opcional)", max_length=200, blank=True)
+
+    class Meta:
+        db_table = "sire_local_embarque"
+        ordering = ("nome",)
+        constraints = [
+            models.UniqueConstraint(fields=("agencia", "nome"), name="local_embarque_unico"),
+        ]
+
+    def __str__(self):
+        return self.nome
 
 
 class PontoEmbarque(models.Model):
@@ -200,6 +269,7 @@ class Assento(models.Model):
         Excursao, on_delete=models.CASCADE, related_name="assentos"
     )
     numero = models.PositiveSmallIntegerField("número da poltrona")
+    andar = models.PositiveSmallIntegerField(default=1)
 
     class Meta:
         db_table = "sire_assento"
@@ -215,7 +285,7 @@ class Assento(models.Model):
 
     @property
     def ocupado(self):
-        return hasattr(self, "reserva")
+        return hasattr(self, "reserva") or hasattr(self, "venda_externa")
 
     def __str__(self):
         return f"Poltrona {self.numero:02d}"
@@ -262,7 +332,7 @@ class Reserva(models.Model):
             if self.assento.excursao_id != self.excursao_id:
                 raise ValidationError({"assento": "Escolha um assento desta excursão."})
             ocupado = Reserva.objects.filter(assento_id=self.assento_id).exclude(pk=self.pk)
-            if ocupado.exists():
+            if ocupado.exists() or VendaExterna.objects.filter(assento_id=self.assento_id).exists():
                 raise ValidationError(
                     {"assento": f"A {self.assento} acabou de ser reservada. Escolha outra."}
                 )
@@ -271,6 +341,54 @@ class Reserva(models.Model):
 
     def __str__(self):
         return f"Reserva {self.pk} — {self.excursao}"
+
+
+class VendaExterna(models.Model):
+    """EVO-RF-07: vaga vendida fora da plataforma (balcão, WhatsApp, parceiro).
+
+    Ocupa uma vaga e, se houver mapa, trava uma poltrona — como um bloqueio de
+    calendário. Guarda só o necessário para a lista de passageiros (minimização).
+    """
+
+    excursao = models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name="vendas_externas")
+    nome_passageiro = models.CharField("nome do passageiro", max_length=120)
+    observacao = models.CharField(
+        "canal ou observação (opcional)", max_length=200, blank=True,
+        help_text="Ex.: venda no balcão, WhatsApp, parceiro. Não informe CPF nem pagamento.",
+    )
+    ponto_embarque = models.ForeignKey(
+        PontoEmbarque, on_delete=models.PROTECT, null=True, blank=True, verbose_name="embarque"
+    )
+    assento = models.OneToOneField(
+        Assento, on_delete=models.PROTECT, null=True, blank=True, related_name="venda_externa"
+    )
+    registrada_por = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    registrada_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "sire_venda_externa"
+        ordering = ("-registrada_em", "-id")
+
+    def clean(self):
+        if self.ponto_embarque_id and self.ponto_embarque.excursao_id != self.excursao_id:
+            raise ValidationError({"ponto_embarque": "Escolha um embarque desta excursão."})
+        if not self.pk and self.excursao_id and not self.excursao.possui_vaga():
+            raise ValidationError("Não há vagas disponíveis.")
+        if self.excursao_id and self.excursao.assentos.exists():
+            if not self.assento_id:
+                raise ValidationError({"assento": "Escolha a poltrona vendida."})
+            if self.assento.excursao_id != self.excursao_id:
+                raise ValidationError({"assento": "Escolha uma poltrona desta excursão."})
+            if (
+                Reserva.objects.filter(assento_id=self.assento_id).exists()
+                or VendaExterna.objects.filter(assento_id=self.assento_id).exclude(pk=self.pk).exists()
+            ):
+                raise ValidationError({"assento": f"A {self.assento} já está ocupada."})
+        elif self.assento_id:
+            raise ValidationError({"assento": "Esta excursão não tem mapa de assentos."})
+
+    def __str__(self):
+        return f"Venda externa — {self.nome_passageiro}"
 
 
 class FotoExcursao(models.Model):

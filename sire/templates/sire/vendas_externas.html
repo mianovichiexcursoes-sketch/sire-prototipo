@@ -1,0 +1,62 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ÁREA DO AGENTE</p>
+    <h1>Vendas externas — {{ excursao.titulo }}</h1>
+    <p>
+        Registre aqui as vagas vendidas fora do SIRE (balcão, WhatsApp, parceiro). Cada registro
+        ocupa uma vaga e, se o pacote tiver ônibus, trava a poltrona — assim a mesma vaga não é
+        vendida de novo pela plataforma. Disponibilidade agora: {{ excursao.calcular_disponibilidade }}
+        de {{ excursao.capacidade }}.
+    </p>
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr><th>Passageiro</th><th>Canal / observação</th><th>Embarque</th><th>Assento</th><th>Registro</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for venda in vendas %}
+                    <tr>
+                        <td>{{ venda.nome_passageiro }}</td>
+                        <td>{{ venda.observacao|default:'—' }}</td>
+                        <td>{{ venda.ponto_embarque|default:'—' }}</td>
+                        <td>{{ venda.assento|default:'—' }}</td>
+                        <td>{{ venda.registrada_em|date:'d/m/Y H:i' }}</td>
+                        <td>
+                            <form method="post" action="{% url 'sire:liberar_venda_externa' excursao.id venda.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="acao" value="liberar">
+                                <button class="secundario">Liberar vaga</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">Nenhuma venda externa registrada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if excursao.possui_vaga %}
+        <h2>Registrar venda externa</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for campo in form %}
+                {% if campo.name != 'assento' %}
+                    <p>{{ campo.label_tag }} {{ campo }} {{ campo.errors }}
+                        {% if campo.help_text %}<span class="helptext">{{ campo.help_text }}</span>{% endif %}</p>
+                {% endif %}
+            {% endfor %}
+            {% if form.assento %}
+                <fieldset class="mapa-onibus">
+                    <legend>Poltrona vendida</legend>
+                    {{ form.assento.errors }}
+                    {% include 'sire/_onibus.html' with selecionavel=True mostrar_reserva=True %}
+                </fieldset>
+            {% endif %}
+            <button>Registrar e bloquear a vaga</button>
+        </form>
+    {% else %}
+        <p role="status">Não há vagas disponíveis.</p>
+    {% endif %}
+    <p><a href="{% url 'sire:agente_excursoes' %}">Voltar aos pacotes</a></p>
+{% endblock %}

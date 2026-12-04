@@ -7,7 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import IntegrityError, connection, connections, transaction
 from django.test import Client, TransactionTestCase
 
-from sire.models import Assento, Reserva
+from sire.models import Assento, ModeloOnibus, Reserva, VendaExterna
 
 from .base import (
     AJUSTES,
@@ -35,37 +35,69 @@ class MapaDoAgente(CasoSire):
         self.excursao, self.ponto = criar_excursao(self.agencia, capacidade=8)
         self.url = f"/agente/excursoes/{self.excursao.pk}/assentos/"
 
-    def test_agente_cria_mapa_com_a_capacidade(self):
+    def modelo(self, nome):
+        return self.agencia.modelos_onibus.get(nome=nome)
+
+    def test_agente_escolhe_o_onibus_e_a_capacidade_acompanha(self):
         self.entrar("agente")
-        resposta = self.client.post(self.url, {"acao": "gerar"}, follow=True)
-        self.assertContains(resposta, "Mapa criado com 8 poltronas")
-        self.assertEqual(
-            list(self.excursao.assentos.values_list("numero", flat=True)), list(range(1, 9))
+        self.client.get(self.url)  # primeiro acesso deixa os três modelos prontos
+        modelo = self.modelo("Ônibus 42 lugares")
+        resposta = self.client.post(
+            self.url, {"acao": "gerar", "modelo": modelo.pk}, follow=True
         )
-        self.assertContains(resposta, 'class="poltrona livre"', count=8)
+        self.assertContains(resposta, "Ônibus definido")
+        self.excursao.refresh_from_db()
+        self.assertEqual(self.excursao.capacidade, 42)
+        self.assertEqual(self.excursao.modelo_onibus, modelo)
+        self.assertEqual(
+            list(self.excursao.assentos.values_list("numero", flat=True)), list(range(1, 43))
+        )
+        self.assertContains(resposta, 'class="poltrona livre"', count=42)
+
+    def test_double_deck_tem_dois_andares(self):
+        self.entrar("agente")
+        self.client.get(self.url)
+        dd = self.modelo("Double Deck (DD)")
+        resposta = self.client.post(self.url, {"acao": "gerar", "modelo": dd.pk}, follow=True)
+        self.assertContains(resposta, "Andar inferior")
+        self.assertContains(resposta, "Andar superior")
+        inferior = self.excursao.assentos.filter(andar=1).values_list("numero", flat=True)
+        superior = self.excursao.assentos.filter(andar=2).values_list("numero", flat=True)
+        self.assertEqual(list(inferior), list(range(1, 13)))
+        self.assertEqual(list(superior), list(range(13, 61)))
 
     def test_nao_cria_mapa_duas_vezes_nem_com_reservas(self):
         self.entrar("agente")
-        self.client.post(self.url, {"acao": "gerar"})
-        resposta = self.client.post(self.url, {"acao": "gerar"}, follow=True)
-        self.assertContains(resposta, "já tem mapa")
-        self.assertEqual(self.excursao.assentos.count(), 8)
+        self.client.get(self.url)
+        modelo = self.modelo("Ônibus 46 lugares")
+        self.client.post(self.url, {"acao": "gerar", "modelo": modelo.pk})
+        resposta = self.client.post(self.url, {"acao": "gerar", "modelo": modelo.pk}, follow=True)
+        self.assertContains(resposta, "já tem ônibus")
+        self.assertEqual(self.excursao.assentos.count(), 46)
 
         outra, ponto = criar_excursao(self.agencia, "Outra", capacidade=4)
         Reserva.objects.create(
             passageiro=criar_passageiro("p0"), excursao=outra, ponto_embarque=ponto
         )
         resposta = self.client.post(
-            f"/agente/excursoes/{outra.pk}/assentos/", {"acao": "gerar"}, follow=True
+            f"/agente/excursoes/{outra.pk}/assentos/",
+            {"acao": "gerar", "modelo": modelo.pk}, follow=True,
         )
-        self.assertContains(resposta, "já tem reservas sem assento")
+        self.assertContains(resposta, "já tem reservas ou vendas sem poltrona")
         self.assertFalse(outra.assentos.exists())
+
+    def test_modelo_de_outra_agencia_e_recusado(self):
+        outra = criar_agencia("Agência B")
+        alheio = ModeloOnibus.objects.create(agencia=outra, nome="Alheio", poltronas_andar_1=10)
+        self.entrar("agente")
+        self.client.post(self.url, {"acao": "gerar", "modelo": alheio.pk})
+        self.assertFalse(self.excursao.assentos.exists())
 
     def test_outra_agencia_e_passageiro_nao_acessam(self):
         criar_agente("agente_b", criar_agencia("Agência B"))
         criar_passageiro("passageiro")
         self.entrar("agente_b")
-        self.assertEqual(self.client.post(self.url, {"acao": "gerar"}).status_code, 404)
+        self.assertEqual(self.client.post(self.url, {"acao": "remover"}).status_code, 404)
         self.client.logout()
         self.entrar("passageiro")
         self.assertEqual(self.client.get(self.url).status_code, 403)
@@ -76,6 +108,17 @@ class MapaDoAgente(CasoSire):
         Reserva.objects.create(
             passageiro=criar_passageiro("p1"), excursao=self.excursao,
             ponto_embarque=self.ponto, assento=self.excursao.assentos.first(),
+        )
+        self.entrar("agente")
+        resposta = self.client.post(self.url, {"acao": "remover"}, follow=True)
+        self.assertContains(resposta, "não pode ser removido")
+        self.assertEqual(self.excursao.assentos.count(), 8)
+
+    def test_venda_externa_tambem_impede_remover_mapa(self):
+        gerar_mapa(self.excursao)
+        VendaExterna.objects.create(
+            excursao=self.excursao, nome_passageiro="Cliente fictício",
+            assento=self.excursao.assentos.first(),
         )
         self.entrar("agente")
         resposta = self.client.post(self.url, {"acao": "remover"}, follow=True)

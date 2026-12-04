@@ -12,7 +12,10 @@ from django.utils.safestring import mark_safe
 
 from . import recuperacao
 from .destinos import DESTINOS, padronizar_destino
-from .models import CategoriaViagem, Excursao, PerfilUsuario, PontoEmbarque, TipoPacote, TipoPerfil
+from .models import (
+    CategoriaViagem, Excursao, LocalEmbarque, ModeloOnibus, PerfilUsuario, PontoEmbarque,
+    TipoPacote, TipoPerfil, VendaExterna,
+)
 
 
 class LoginSireForm(AuthenticationForm):
@@ -305,10 +308,111 @@ class FotoExcursaoForm(forms.Form):
 
 
 class PontoEmbarqueForm(forms.ModelForm):
+    """Embarque do pacote: local do cadastro da agência (EVO-RF-05) + horário da viagem."""
+
+    local_salvo = forms.ModelChoiceField(
+        queryset=LocalEmbarque.objects.none(), required=False,
+        label="Local cadastrado", empty_label="Escolha um local do cadastro",
+    )
+    salvar_no_cadastro = forms.BooleanField(
+        required=False, initial=True,
+        label="Guardar este novo local no cadastro de embarques",
+    )
+
     class Meta:
         model = PontoEmbarque
-        fields = ("local", "horario")
+        fields = ("local_salvo", "local", "salvar_no_cadastro", "horario")
+        labels = {"local": "Ou digite outro local", "horario": "Horário nesta viagem"}
         widgets = {"horario": forms.TimeInput(format="%H:%M", attrs={"type": "time"})}
+
+    def __init__(self, *args, agencia=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.agencia = agencia
+        self.fields["local"].required = False
+        if agencia is not None:
+            self.fields["local_salvo"].queryset = agencia.locais_embarque.all()
+
+    def clean(self):
+        dados = super().clean()
+        salvo, digitado = dados.get("local_salvo"), (dados.get("local") or "").strip()
+        if salvo:
+            dados["local"] = f"{salvo.nome} — {salvo.referencia}" if salvo.referencia else salvo.nome
+        elif digitado:
+            dados["local"] = digitado
+        else:
+            self.add_error("local", "Escolha um local do cadastro ou digite outro.")
+        self.instance.local = dados.get("local", "")
+        return dados
+
+
+class ModeloOnibusForm(forms.ModelForm):
+    class Meta:
+        model = ModeloOnibus
+        fields = ("nome", "poltronas_andar_1", "poltronas_andar_2")
+
+    def __init__(self, *args, agencia, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.agencia = agencia
+
+    def clean_nome(self):
+        nome = self.cleaned_data["nome"].strip()
+        repetido = ModeloOnibus.objects.filter(agencia=self.instance.agencia, nome__iexact=nome)
+        if repetido.exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("Já existe um modelo com esse nome.")
+        return nome
+
+
+class LocalEmbarqueForm(forms.ModelForm):
+    class Meta:
+        model = LocalEmbarque
+        fields = ("nome", "referencia")
+
+    def __init__(self, *args, agencia, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.agencia = agencia
+
+    def clean_nome(self):
+        nome = self.cleaned_data["nome"].strip()
+        if LocalEmbarque.objects.filter(agencia=self.instance.agencia, nome__iexact=nome).exclude(
+            pk=self.instance.pk
+        ).exists():
+            raise forms.ValidationError("Esse local já está no cadastro.")
+        return nome
+
+
+class EscolherOnibusForm(forms.Form):
+    modelo = forms.ModelChoiceField(
+        queryset=ModeloOnibus.objects.none(), label="Ônibus deste pacote",
+        empty_label="Escolha o modelo de ônibus",
+    )
+
+    def __init__(self, *args, agencia, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["modelo"].queryset = agencia.modelos_onibus.all()
+
+
+class VendaExternaForm(forms.ModelForm):
+    class Meta:
+        model = VendaExterna
+        fields = ("nome_passageiro", "observacao", "ponto_embarque")
+
+    def __init__(self, *args, excursao, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.excursao = excursao
+        self.fields["ponto_embarque"].queryset = excursao.pontos_embarque.all()
+        self.fields["ponto_embarque"].empty_label = "Sem embarque definido"
+        if excursao.assentos.exists():
+            self.fields["assento"] = forms.ModelChoiceField(
+                queryset=excursao.assentos.filter(reserva__isnull=True, venda_externa__isnull=True),
+                label="Poltrona vendida", widget=forms.RadioSelect, empty_label=None,
+                error_messages={"required": "Escolha a poltrona vendida.",
+                                "invalid_choice": "Essa poltrona não está mais livre."},
+            )
+
+    def clean(self):
+        dados = super().clean()
+        self.instance.assento = dados.get("assento")
+        return dados
 
 
 class ReservaForm(forms.Form):

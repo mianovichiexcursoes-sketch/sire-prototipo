@@ -116,3 +116,18 @@ class AjustePelasArtes(TestCase):
         self.assertIn("ajuste não aplicado", texto)
         self.thome.refresh_from_db()
         self.assertEqual(self.thome.data_saida, date(2026, 12, 5))
+
+
+class PortfolioComOnibus(TestCase):
+    def test_pacotes_usam_o_onibus_de_46_e_mapas_antigos_sao_associados(self):
+        rodar()
+        for excursao in Excursao.objects.all():
+            with self.subTest(excursao.titulo):
+                self.assertEqual(excursao.modelo_onibus.nome, "Ônibus 46 lugares")
+                self.assertEqual(excursao.assentos.count(), excursao.capacidade)
+        # Simula a carga anterior (mapa sem modelo) e confere que a nova carga só associa.
+        Excursao.objects.update(modelo_onibus=None)
+        assentos = sum(e.assentos.count() for e in Excursao.objects.all())
+        self.assertIn("0 mapas de assentos criados", rodar())
+        self.assertFalse(Excursao.objects.filter(modelo_onibus=None).exists())
+        self.assertEqual(sum(e.assentos.count() for e in Excursao.objects.all()), assentos)

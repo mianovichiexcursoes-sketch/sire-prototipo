@@ -1,0 +1,30 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ÁREA DO AGENTE</p>
+    <h1>Embarques</h1>
+    {% include 'sire/_agente_menu.html' with aba='embarques' %}
+    <p>
+        Cadastre os locais onde a agência costuma embarcar passageiros. Em cada pacote, escolha os
+        locais e informe o horário daquela viagem em "Adicionar embarque".
+    </p>
+    <ul>
+        {% for local in locais %}
+            <li class="item-cadastro">
+                <span>{{ local.nome }}{% if local.referencia %} — {{ local.referencia }}{% endif %}</span>
+                <form method="post" action="{% url 'sire:excluir_local_embarque' local.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="acao" value="excluir">
+                    <button class="secundario">Excluir</button>
+                </form>
+            </li>
+        {% empty %}
+            <li>Nenhum local cadastrado.</li>
+        {% endfor %}
+    </ul>
+    <h2>Novo local de embarque</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Salvar local</button>
+    </form>
+{% endblock %}

@@ -112,5 +112,29 @@ monografia não foi alterada.
   CI em PostgreSQL ("Testes em PostgreSQL (com concorrência)").
 
 
+## Cadastros do agente: ônibus, embarques e vendas externas (03/12/2026)
+
+Extensão posterior à baseline, a pedido da autora. A monografia não foi alterada.
+Estudo de apoio: [ESTUDO_VENDAS_EXTERNAS.md](ESTUDO_VENDAS_EXTERNAS.md).
+
+| UC | Requisito | Função / componente | Template | Verificação |
+| --- | --- | --- | --- | --- |
+| UC15 Definir o ônibus do pacote (revisado) | EVO-RF-04 | `mapa_assentos`; `criar_assentos`; `EscolherOnibusForm` | `mapa_assentos.html`, `_onibus.html` | `test_assentos.MapaDoAgente` |
+| UC17 Cadastrar modelo de ônibus | EVO-RF-05 | `modelos_onibus`; `ModeloOnibus`; `garantir_modelos_padrao` | `modelos_onibus.html` | `test_cadastros_agente.ModelosDeOnibus` |
+| UC18 Cadastrar local de embarque | EVO-RF-06 | `locais_embarque`; `LocalEmbarque`; `PontoEmbarqueForm` | `locais_embarque.html`, `ponto_embarque_form.html` | `test_cadastros_agente.LocaisDeEmbarque` |
+| UC19 Registrar venda externa | EVO-RF-07 | `vendas_externas`; `VendaExterna`; `Excursao.vagas_ocupadas` | `vendas_externas.html` | `test_cadastros_agente.VendasExternas` |
+| Regra: agente só visualiza | RN de extensão | `realizar_reserva` (`exigir_perfil` PASSAGEIRO) | `detalhe_excursao.html` (aviso) | `test_cadastros_agente.AgenteSoVisualiza` |
+
+- Migration `0010_cadastros_agente`: tabelas `sire_modelo_onibus`,
+  `sire_local_embarque`, `sire_venda_externa`; campos `Excursao.modelo_onibus` e
+  `Assento.andar`.
+- Disponibilidade = capacidade − (reservas + vendas externas). Venda externa e
+  reserva disputam a vaga com a mesma trava (`select_for_update`) e a poltrona
+  com restrição OneToOne no banco.
+- Double Deck: poltronas do andar inferior numeradas primeiro; o superior
+  continua a numeração.
+- `carregar_portfolio` usa o modelo "Ônibus 46 lugares" e associa os mapas já
+  existentes ao modelo, sem recriar poltronas.
+
 ### EVO-RES-01 — Consulta de reservas recentes (03/12/2026)
 Extensão posterior à entrega da monografia, relacionada ao UC13, sem alteração da baseline. Requisito, critérios e roteiro: [EVOLUCAO_RESERVAS_RECENTES_20261203.md](EVOLUCAO_RESERVAS_RECENTES_20261203.md). Testes: `sire/tests/test_reservas_recentes.py`.

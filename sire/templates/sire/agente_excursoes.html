@@ -6,6 +6,7 @@
     <h1>
         Excursões — {{ agencia }}
     </h1>
+    {% include 'sire/_agente_menu.html' with aba='pacotes' %}
     <a class="botao" href="{% url 'sire:cadastrar_excursao' %}">
         Nova excursão
     </a>
@@ -23,6 +24,8 @@
             </p>
             <p>
                 {{ excursao.calcular_disponibilidade }} de {{ excursao.capacidade }} vagas disponíveis
+                {% if excursao.modelo_onibus %}· {{ excursao.modelo_onibus }}{% endif %}
+                {% with externas=excursao.vendas_externas.count %}{% if externas %}· {{ externas }} vendida{{ externas|pluralize }} fora do SIRE{% endif %}{% endwith %}
             </p>
             <div class="acoes">
                 <a href="{% url 'sire:editar_excursao' excursao.id %}">
@@ -38,7 +41,10 @@
                     Passageiros
                 </a>
                 <a href="{% url 'sire:mapa_assentos' excursao.id %}">
-                    Mapa de assentos
+                    Ônibus e assentos
+                </a>
+                <a href="{% url 'sire:vendas_externas' excursao.id %}">
+                    Vendas externas
                 </a>
                 {% if excursao.status == 'RASCUNHO' %}
                     <form method="post" action="{% url 'sire:publicar_excursao' excursao.id %}">

@@ -1,0 +1,45 @@
+{% extends 'sire/base.html' %}
+{% block conteudo %}
+    <p class="sobretitulo">ÁREA DO AGENTE</p>
+    <h1>Ônibus e assentos</h1>
+    {% include 'sire/_agente_menu.html' with aba='onibus' %}
+    <p>
+        Cadastre os tipos de ônibus da agência. Em cada pacote, escolha qual ônibus será usado:
+        o mapa de poltronas é copiado para o pacote.
+    </p>
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr><th>Modelo</th><th>Andar inferior (ou único)</th><th>Andar superior</th><th>Total</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {% for modelo in modelos %}
+                    <tr>
+                        <td>{{ modelo.nome }}</td>
+                        <td>{{ modelo.poltronas_andar_1 }}</td>
+                        <td>{% if modelo.dois_andares %}{{ modelo.poltronas_andar_2 }}{% else %}—{% endif %}</td>
+                        <td>{{ modelo.total }}</td>
+                        <td class="acoes">
+                            <a href="{% url 'sire:editar_modelo_onibus' modelo.id %}">Editar</a>
+                            <form method="post" action="{% url 'sire:editar_modelo_onibus' modelo.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="acao" value="excluir">
+                                <button class="secundario">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">Nenhum ônibus cadastrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <h2>{% if editando %}Editar {{ editando.nome }}{% else %}Novo modelo de ônibus{% endif %}</h2>
+    <form method="post" {% if editando %}action="{% url 'sire:editar_modelo_onibus' editando.id %}"{% endif %}>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p class="helptext">Alterar um modelo não muda os pacotes que já usam esse ônibus.</p>
+        <button>Salvar ônibus</button>
+        {% if editando %}<a href="{% url 'sire:modelos_onibus' %}">Cancelar</a>{% endif %}
+    </form>
+{% endblock %}

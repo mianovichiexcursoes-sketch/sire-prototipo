@@ -23,9 +23,9 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from sire import drive_fotos
+from sire.views import criar_assentos, garantir_modelos_padrao
 from sire.models import (
     Agencia,
-    Assento,
     Excursao,
     FotoExcursao,
     PerfilUsuario,
@@ -178,12 +178,28 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def _mapa(self, excursao):
-        """EVO-RF-04: cria o mapa de poltronas só se ainda não há mapa nem reservas."""
-        if excursao.assentos.exists() or excursao.reservas.exists() or excursao.capacidade > 80:
-            return 0
-        Assento.objects.bulk_create(
-            Assento(excursao=excursao, numero=n) for n in range(1, excursao.capacidade + 1)
+        """EVO-RF-04: usa o ônibus de 46 lugares da agência no pacote.
+
+        Cria o mapa só se ainda não há mapa nem vagas ocupadas. Pacotes que já
+        tinham mapa (carga anterior) apenas passam a apontar para o modelo.
+        """
+        garantir_modelos_padrao(excursao.agencia)
+        modelo = next(
+            (m for m in excursao.agencia.modelos_onibus.all() if m.total == excursao.capacidade),
+            None,
         )
+        if modelo is None:
+            return 0
+        if excursao.assentos.exists():
+            if excursao.modelo_onibus_id is None and excursao.assentos.count() == modelo.total:
+                excursao.modelo_onibus = modelo
+                excursao.save(update_fields=["modelo_onibus"])
+            return 0
+        if excursao.vagas_ocupadas():
+            return 0
+        criar_assentos(excursao, modelo)
+        excursao.modelo_onibus = modelo
+        excursao.save(update_fields=["modelo_onibus"])
         return 1
 
     def _fotos(self, excursao, nomes):

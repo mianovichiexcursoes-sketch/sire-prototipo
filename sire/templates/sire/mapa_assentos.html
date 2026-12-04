@@ -4,19 +4,22 @@
         ÁREA DO AGENTE
     </p>
     <h1>
-        Mapa de assentos — {{ excursao.titulo }}
+        Ônibus do pacote — {{ excursao.titulo }}
     </h1>
-    {% if fileiras %}
+    {% if andares %}
         <p>
-            {{ excursao.assentos.count }} poltronas ·
-            {{ excursao.calcular_disponibilidade }} livres.
-            Cada reserva escolhe e trava uma poltrona; a mesma poltrona não pode ser reservada duas vezes.
+            {% if excursao.modelo_onibus %}<strong>{{ excursao.modelo_onibus }}</strong> · {% endif %}
+            {{ excursao.assentos.count }} poltronas · {{ excursao.calcular_disponibilidade }} livres.
+            Cada reserva escolhe e trava uma poltrona; a mesma poltrona não pode ser vendida duas vezes.
         </p>
         <p class="legenda-onibus">
             <span class="poltrona-exemplo livre"></span> livre
-            <span class="poltrona-exemplo ocupada"></span> ocupada
+            <span class="poltrona-exemplo ocupada"></span> ocupada (reserva ou venda externa)
         </p>
         {% include 'sire/_onibus.html' with selecionavel=False mostrar_reserva=True %}
+        <p>
+            <a class="botao secundario" href="{% url 'sire:vendas_externas' excursao.id %}">Registrar venda externa</a>
+        </p>
         <form method="post">
             {% csrf_token %}
             <input type="hidden" name="acao" value="remover">
@@ -25,26 +28,27 @@
             </button>
         </form>
         <p class="helptext">
-            Só é possível remover o mapa enquanto nenhuma reserva tiver poltrona escolhida.
+            Só é possível remover o mapa enquanto nenhuma poltrona estiver vendida.
         </p>
     {% else %}
         <p>
-            Esta excursão ainda não tem mapa. Sem mapa, a reserva continua sendo por vaga, sem poltrona.
-        </p>
-        <p>
-            O mapa terá {{ excursao.capacidade }} poltronas (a capacidade da excursão),
-            numeradas de 01 a {{ excursao.capacidade|stringformat:"02d" }}, em fileiras de 2 + corredor + 2.
-            Ele só pode ser criado antes da primeira reserva.
+            Este pacote ainda não tem ônibus. Sem ônibus, a reserva continua sendo por vaga, sem poltrona.
+            Escolha um dos ônibus cadastrados pela agência: o mapa de poltronas é copiado para o pacote
+            e a capacidade passa a ser o número de lugares do ônibus. Isso só é possível antes da primeira venda.
         </p>
         <form method="post">
             {% csrf_token %}
             <input type="hidden" name="acao" value="gerar">
+            {{ form.as_p }}
             <button>
-                Criar mapa com {{ excursao.capacidade }} poltronas
+                Usar este ônibus no pacote
             </button>
         </form>
+        <p>
+            Precisa de outro tipo de ônibus? <a href="{% url 'sire:modelos_onibus' %}">Cadastrar ônibus e assentos</a>
+        </p>
     {% endif %}
     <p>
-        <a href="{% url 'sire:agente_excursoes' %}">Voltar às excursões</a>
+        <a href="{% url 'sire:agente_excursoes' %}">Voltar aos pacotes</a>
     </p>
 {% endblock %}

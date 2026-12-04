@@ -109,6 +109,12 @@
                 <a class="botao" href="{% url 'sire:realizar_reserva' excursao.id %}">
                     Selecionar embarque e reservar
                 </a>
+            {% elif user.perfil.tipo == 'AGENTE' %}
+                <p class="aviso-agente" role="note">
+                    Você está como agente: aqui só é possível visualizar o pacote. A reserva é feita
+                    pelo passageiro. Vendas feitas fora do SIRE são registradas em "Vendas externas",
+                    na área do agente.
+                </p>
             {% endif %}
         {% else %}
             <a class="botao" href="{% url 'sire:login' %}?next={% url 'sire:realizar_reserva' excursao.id %}">
