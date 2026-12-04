@@ -138,3 +138,8 @@ Estudo de apoio: [ESTUDO_VENDAS_EXTERNAS.md](ESTUDO_VENDAS_EXTERNAS.md).
 
 ### EVO-RES-01 — Consulta de reservas recentes (03/12/2026)
 Extensão posterior à entrega da monografia, relacionada ao UC13, sem alteração da baseline. Requisito, critérios e roteiro: [EVOLUCAO_RESERVAS_RECENTES_20261203.md](EVOLUCAO_RESERVAS_RECENTES_20261203.md). Testes: `sire/tests/test_reservas_recentes.py`.
+
+
+## Consolidação pós-entrega — fluxo de reserva e viajante
+
+Especificação complementar: [EVOLUCAO_FLUXO_RESERVAS_20261203.md](EVOLUCAO_FLUXO_RESERVAS_20261203.md). A versão acadêmica ER-SIRE 2.1 permanece histórica. UC10 revisado: pedido pendente, titular ou viajante adicional, aprovação posterior; UC12 revisado: próximas viagens e histórico; UC14 lista confirmados e vendas externas. UC20 consulta geral (EVO-RES-01); UC21 aprovação/recusa; UC22 cancelamento; UC23 alteração de embarque; UC24 decisão da solicitação. Migrations 0011 e 0012 dependem de 0010_cadastros_agente. Testes novos em test_fluxo_reserva.py e test_cenarios_vf.py. Situação: candidato à publicação, conferir CI e implantação antes de declarar entregue.
