@@ -27,7 +27,8 @@
   if (role === 'passageiro') {
     button('Selecionar embarque e reservar', 'Abra a seleção do embarque. Esta ação ainda não confirma a reserva.');
     field('#id_ponto_embarque', 'Escolha o embarque', 'Selecione o local e horário em que você vai embarcar nesta excursão.');
-    button('Confirmar reserva de uma vaga', 'Confira o embarque antes de clicar. Este botão registra uma vaga; não realiza pagamento. O tutorial nunca confirma por você.');
+    button('Continuar', 'Confira seus dados e avance para escolher o embarque.');
+    button('Enviar solicitação de reserva', 'Revise os dados e envie para análise da agência; não realiza pagamento.');
     button('Minhas reservas', 'Consulte aqui as reservas da sua conta e confira a excursão e o embarque escolhidos.');
   }
   if (role === 'agente') {

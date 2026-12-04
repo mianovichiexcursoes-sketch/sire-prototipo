@@ -82,6 +82,13 @@ class CategoriaViagem(models.TextChoices):
     EVENTO = "EVENTO", "Eventos e shows"
 
 
+class StatusReserva(models.TextChoices):
+    PENDENTE = "PENDENTE", "Aguardando aprovação"
+    CONFIRMADA = "CONFIRMADA", "Confirmada"
+    RECUSADA = "RECUSADA", "Recusada"
+    CANCELADA = "CANCELADA", "Cancelada"
+
+
 class Excursao(models.Model):
     titulo = models.CharField(max_length=200)
     destino = models.CharField(max_length=150)
@@ -139,7 +146,7 @@ class Excursao(models.Model):
         if (
             self.pk
             and self.capacidade is not None
-            and self.capacidade < self.reservas.count()
+            and self.capacidade < self.reservas_ativas().count()
         ):
             erros["capacidade"] = (
                 "Capacidade não pode ser menor que as reservas existentes."
@@ -156,8 +163,11 @@ class Excursao(models.Model):
         if erros:
             raise ValidationError(erros)
 
+    def reservas_ativas(self):
+        return self.reservas.filter(status__in=(StatusReserva.PENDENTE, StatusReserva.CONFIRMADA))
+
     def calcular_disponibilidade(self):
-        return self.capacidade - self.reservas.count()
+        return self.capacidade - self.reservas_ativas().count()
 
     def possui_vaga(self):
         return self.calcular_disponibilidade() > 0
@@ -222,6 +232,9 @@ class Assento(models.Model):
 
 
 class Reserva(models.Model):
+    status = models.CharField(max_length=12, choices=StatusReserva.choices, default=StatusReserva.CONFIRMADA)
+    motivo_decisao = models.CharField(max_length=500, blank=True, default="")
+    assento_liberado = models.PositiveSmallIntegerField(null=True, blank=True)
     data_reserva = models.DateTimeField(auto_now_add=True)
     passageiro = models.ForeignKey(
         User, on_delete=models.PROTECT, related_name="reservas_sire"
@@ -238,6 +251,15 @@ class Reserva(models.Model):
     class Meta:
         db_table = "sire_reserva"
         ordering = ("-data_reserva", "-id")
+        constraints = [
+            models.CheckConstraint(condition=models.Q(status__in=["PENDENTE", "CONFIRMADA", "RECUSADA", "CANCELADA"]), name="reserva_status_valido"),
+            models.CheckConstraint(condition=models.Q(status__in=["PENDENTE", "CONFIRMADA"]) | models.Q(assento__isnull=True), name="reserva_inativa_sem_assento"),
+        ]
+
+    def liberar_assento(self):
+        if self.assento_id:
+            self.assento_liberado = self.assento.numero
+            self.assento = None
 
     def clean(self):
         perfil = (
@@ -271,6 +293,35 @@ class Reserva(models.Model):
 
     def __str__(self):
         return f"Reserva {self.pk} — {self.excursao}"
+
+
+class SolicitacaoReserva(models.Model):
+    class Tipo(models.TextChoices):
+        CANCELAMENTO = "CANCELAMENTO", "Cancelamento"
+        ALTERACAO = "ALTERACAO", "Alteração de embarque"
+
+    class Estado(models.TextChoices):
+        PENDENTE = "PENDENTE", "Em análise"
+        ACEITA = "ACEITA", "Aceita"
+        RECUSADA = "RECUSADA", "Recusada"
+        RETIRADA = "RETIRADA", "Retirada pelo passageiro"
+
+    reserva = models.ForeignKey(Reserva, on_delete=models.PROTECT, related_name="solicitacoes")
+    tipo = models.CharField(max_length=12, choices=Tipo.choices)
+    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.PENDENTE)
+    motivo = models.CharField(max_length=500)
+    novo_embarque = models.ForeignKey(PontoEmbarque, null=True, blank=True, on_delete=models.PROTECT)
+    resposta = models.CharField(max_length=500, blank=True, default="")
+    criada_em = models.DateTimeField(auto_now_add=True)
+    decidida_em = models.DateTimeField(null=True, blank=True)
+    decidida_por = models.ForeignKey(User, null=True, blank=True, on_delete=models.PROTECT, related_name="decisoes_sire")
+
+    class Meta:
+        db_table = "sire_solicitacao_reserva"
+        ordering = ("-criada_em", "-id")
+        constraints = [
+            models.UniqueConstraint(fields=("reserva",), condition=models.Q(estado="PENDENTE"), name="uma_solicitacao_pendente"),
+        ]
 
 
 class FotoExcursao(models.Model):

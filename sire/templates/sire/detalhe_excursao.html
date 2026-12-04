@@ -77,11 +77,21 @@
     </article>
     {% if form %}
         <h2>
-            Confirmar reserva
+            Solicitar reserva
         </h2>
-        <form method="post">
+        <form method="post" id="reserva-etapas">
             {% csrf_token %}
             {{ form.non_field_errors }}
+            <div aria-live="polite" id="reserva-progresso"></div>
+            <section data-etapa="1">
+                <h3>1. Viagem e passageiro</h3>
+                <p>{{ excursao.titulo }} · Saída {{ excursao.data_saida|date:'d/m/Y' }}</p>
+                <p>Passageiro: {{ user.get_full_name|default:user.username }} · {{ user.perfil.data_nascimento|date:'d/m/Y'|default:'Nascimento não informado' }}</p>
+                <p>Uma vaga por pedido. Valor anunciado: R$ {{ excursao.valor|floatformat:2 }}. Nenhum pagamento nesta etapa.</p>
+                <button type="button" data-proximo hidden>Continuar</button>
+            </section>
+            <section data-etapa="2">
+            <h3>2. Embarque e assento</h3>
             <p>
                 {{ form.ponto_embarque.label_tag }}
                 {{ form.ponto_embarque }}
@@ -99,10 +109,18 @@
                     {% include 'sire/_onibus.html' with selecionavel=True %}
                 </fieldset>
             {% endif %}
-            <button>
-                {% if form.assento %}Confirmar reserva do assento{% else %}Confirmar reserva de uma vaga{% endif %}
-            </button>
+            <button type="button" data-voltar hidden>Voltar</button>
+            <button type="button" data-proximo hidden>Revisar pedido</button>
+            </section>
+            <section data-etapa="3">
+                <h3>3. Revisar e enviar</h3>
+                <p id="reserva-resumo"></p>
+                <p>O pedido ficará aguardando aprovação da agência. A vaga fica reservada enquanto estiver em análise. Não há cobrança neste protótipo.</p>
+                <button type="button" data-voltar hidden>Voltar</button>
+                <button type="submit">Enviar solicitação de reserva</button>
+            </section>
         </form>
+        {% load static %}<script src="{% static 'sire/js/reserva-etapas.js' %}" defer></script>
     {% elif excursao.possui_vaga %}
         {% if user.is_authenticated %}
             {% if user.perfil.tipo == 'PASSAGEIRO' %}
