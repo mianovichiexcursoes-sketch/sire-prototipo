@@ -16,7 +16,7 @@
             <thead>
                 <tr>
                     <th>Reserva</th><th>Registro</th><th>Passageiro</th>
-                    <th>Viagem / saída</th><th>Embarque</th><th>Assento</th>
+                    <th>Viagem / saída</th><th>Embarque</th><th>Assento</th><th>Situação</th><th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,9 +28,11 @@
                         <td><a href="{% url 'sire:reservas_excursao' reserva.excursao_id %}">{{ reserva.excursao.titulo }}</a><br>{{ reserva.excursao.data_saida|date:'d/m/Y' }}</td>
                         <td>{{ reserva.ponto_embarque }}</td>
                         <td>{{ reserva.assento|default:'—' }}</td>
+                        <td>{{ reserva.get_status_display }}{% if reserva.solicitacoes.all %}<br>Ver solicitações{% endif %}</td>
+                        <td><a href="{% url 'sire:analisar_reserva' reserva.id %}">Analisar / detalhes</a></td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="6">Nenhuma reserva encontrada.</td></tr>
+                    <tr><td colspan="8">Nenhuma reserva encontrada.</td></tr>
                 {% endfor %}
             </tbody>
         </table>

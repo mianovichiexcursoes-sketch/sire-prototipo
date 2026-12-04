@@ -28,6 +28,7 @@
                     <th>
                         Assento
                     </th>
+                    <th>Situação</th><th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -48,10 +49,12 @@
                         <td>
                             {{ reserva.assento|default:'—' }}
                         </td>
+                        <td>{{ reserva.get_status_display }}</td>
+                        <td><a href="{% url 'sire:analisar_reserva' reserva.id %}">Analisar / detalhes</a></td>
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="5">
+                        <td colspan="7">
                             Nenhuma reserva registrada.
                         </td>
                     </tr>

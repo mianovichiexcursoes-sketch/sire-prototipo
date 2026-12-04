@@ -1,0 +1,8 @@
+<article>
+    <span class="etiqueta">{{ reserva.get_status_display }}</span>
+    <h3>{{ reserva.excursao.titulo }}</h3>
+    <p>{{ reserva.excursao.agencia }} · {{ reserva.excursao.data_saida|date:'d/m/Y' }}</p>
+    <p>Reserva nº {{ reserva.id }} · Embarque: {{ reserva.ponto_embarque }}{% if reserva.assento %} · {{ reserva.assento }}{% endif %}</p>
+    {% if reserva.motivo_decisao %}<p>{{ reserva.motivo_decisao }}</p>{% endif %}
+    <a class="botao" href="{% url 'sire:detalhe_reserva' reserva.id %}">Ver viagem e solicitações</a>
+</article>
