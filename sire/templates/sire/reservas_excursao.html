@@ -28,7 +28,7 @@
                     </th>
                     <th>
                         Assento
-                    </th>
+                    </th><th>Situação</th><th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,14 +41,14 @@
                             {{ reserva.data_reserva|date:'d/m/Y H:i' }}
                         </td>
                         <td>
-                            {{ reserva.passageiro.get_full_name|default:reserva.passageiro.username }}
+                            {{ reserva.nome_viajante }}
                         </td>
                         <td>
                             {{ reserva.ponto_embarque }}
                         </td>
                         <td>
                             {{ reserva.assento|default:'—' }}
-                        </td>
+                        </td><td>{{ reserva.get_status_display }}</td><td><a href="{% url 'sire:analisar_reserva' reserva.id %}">Analisar / detalhes</a></td>
                     </tr>
                 {% endfor %}
                 {% for venda in vendas %}
@@ -57,12 +57,12 @@
                         <td>{{ venda.registrada_em|date:'d/m/Y H:i' }}</td>
                         <td>{{ venda.nome_passageiro }}</td>
                         <td>{{ venda.ponto_embarque|default:'—' }}</td>
-                        <td>{{ venda.assento|default:'—' }}</td>
+                        <td>{{ venda.assento|default:'—' }}</td><td>Externa</td><td>—</td>
                     </tr>
                 {% endfor %}
                 {% if not reservas and not vendas %}
                     <tr>
-                        <td colspan="5">
+                        <td colspan="7">
                             Nenhuma reserva registrada.
                         </td>
                     </tr>
