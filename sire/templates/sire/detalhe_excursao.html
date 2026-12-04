@@ -3,9 +3,12 @@
     <a href="{% url 'sire:catalogo' %}">
         Voltar ao catálogo
     </a>
-    <h1>
-        {{ excursao.titulo }}
-    </h1>
+    <div class="titulo-com-coracao">
+        <h1>
+            {{ excursao.titulo }}
+        </h1>
+        {% include 'sire/_coracao.html' %}
+    </div>
     <p>
         {{ excursao.destino }} · {{ excursao.agencia }}
     </p>
@@ -99,6 +102,33 @@
                     {% include 'sire/_onibus.html' with selecionavel=True %}
                 </fieldset>
             {% endif %}
+            <fieldset class="dados-viajante">
+                <legend>Quem vai viajar nesta vaga?</legend>
+                {% if ja_reservou %}
+                    <p class="aviso-agente" role="note">
+                        Você já tem vaga nesta excursão. Esta é mais uma vaga: informe os dados
+                        do acompanhante. Cada vaga é de uma pessoa.
+                    </p>
+                {% else %}
+                    <p class="helptext">Preenchemos com os dados da sua conta. Se a vaga for de outra pessoa, troque.</p>
+                {% endif %}
+                <div class="grade-viajante">
+                    <p class="campo-largo">{{ form.nome_viajante.label_tag }} {{ form.nome_viajante }} {{ form.nome_viajante.errors }}</p>
+                    <p>{{ form.nascimento_viajante.label_tag }} {{ form.nascimento_viajante }} {{ form.nascimento_viajante.errors }}</p>
+                    <p>{{ form.telefone_viajante.label_tag }} {{ form.telefone_viajante }} {{ form.telefone_viajante.errors }}</p>
+                    <div class="escolha-documento">
+                        <span class="rotulo">{{ form.documento_tipo.label }}</span>
+                        {% for opcao in form.documento_tipo %}<span class="opcao-documento">{{ opcao.tag }}<label for="{{ opcao.id_for_label }}">{{ opcao.choice_label }}</label></span>{% endfor %}
+                        {{ form.documento_tipo.errors }}
+                    </div>
+                    <p>{{ form.documento_numero.label_tag }} {{ form.documento_numero }} {{ form.documento_numero.errors }}
+                        <span class="helptext">{{ form.documento_numero.help_text }}</span></p>
+                </div>
+            </fieldset>
+            <p class="helptext">
+                Ao confirmar, você declara que tem autorização para informar os dados desta pessoa.
+                Veja o <a href="{% url 'sire:privacidade' %}">aviso de privacidade</a>.
+            </p>
             <button>
                 {% if form.assento %}Confirmar reserva do assento{% else %}Confirmar reserva de uma vaga{% endif %}
             </button>

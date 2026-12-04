@@ -10,6 +10,7 @@ from django.test import Client, TransactionTestCase
 from sire.models import Assento, ModeloOnibus, Reserva, VendaExterna
 
 from .base import (
+    viajante,
     AJUSTES,
     SENHA,
     CasoSire,
@@ -152,7 +153,7 @@ class EscolhaNaReserva(CasoSire):
         self.entrar("p1")
         pagina = self.client.get(f"/excursao/{sem_mapa.pk}/reservar/").content.decode()
         self.assertNotIn('name="assento"', pagina)
-        self.client.post(f"/excursao/{sem_mapa.pk}/reservar/", {"ponto_embarque": ponto.pk})
+        self.client.post(f"/excursao/{sem_mapa.pk}/reservar/", {**viajante(), "ponto_embarque": ponto.pk})
         self.assertIsNone(Reserva.objects.get(excursao=sem_mapa).assento)
 
     def test_passageiro_escolhe_e_trava_a_poltrona(self):
@@ -160,7 +161,7 @@ class EscolhaNaReserva(CasoSire):
         pagina = self.client.get(self.url)
         self.assertContains(pagina, 'name="assento"', count=4)
         resposta = self.client.post(
-            self.url, {"ponto_embarque": self.ponto.pk, "assento": self.poltrona3.pk}, follow=True
+            self.url, {**viajante(), "ponto_embarque": self.ponto.pk, "assento": self.poltrona3.pk}, follow=True
         )
         self.assertContains(resposta, "Poltrona 03")
         self.assertEqual(Reserva.objects.get(passageiro=self.p1).assento, self.poltrona3)
@@ -171,14 +172,14 @@ class EscolhaNaReserva(CasoSire):
         self.assertEqual(pagina.count('name="assento"'), 3)
         self.assertIn("poltrona ocupada", pagina)
         resposta = self.client.post(
-            self.url, {"ponto_embarque": self.ponto.pk, "assento": self.poltrona3.pk}
+            self.url, {**viajante(), "ponto_embarque": self.ponto.pk, "assento": self.poltrona3.pk}
         )
         self.assertContains(resposta, "não está mais livre")
         self.assertEqual(Reserva.objects.filter(excursao=self.excursao).count(), 1)
 
     def test_assento_obrigatorio_quando_ha_mapa(self):
         self.entrar("p1")
-        resposta = self.client.post(self.url, {"ponto_embarque": self.ponto.pk})
+        resposta = self.client.post(self.url, {**viajante(), "ponto_embarque": self.ponto.pk})
         self.assertContains(resposta, "Escolha um assento no mapa")
         self.assertFalse(Reserva.objects.exists())
 
@@ -188,7 +189,7 @@ class EscolhaNaReserva(CasoSire):
         alheia = outra.assentos.first()
         self.entrar("p1")
         resposta = self.client.post(
-            self.url, {"ponto_embarque": self.ponto.pk, "assento": alheia.pk}
+            self.url, {**viajante(), "ponto_embarque": self.ponto.pk, "assento": alheia.pk}
         )
         self.assertEqual(resposta.status_code, 200)
         self.assertFalse(Reserva.objects.exists())
@@ -239,7 +240,7 @@ class MesmaPoltronaAoMesmoTempo(TransactionTestCase):
                 barreira.wait()
                 respostas[indice] = cliente.post(
                     f"/excursao/{excursao.pk}/reservar/",
-                    {"ponto_embarque": ponto.pk, "assento": alvo.pk},
+                    {**viajante(), "ponto_embarque": ponto.pk, "assento": alvo.pk},
                 )
             finally:
                 connections.close_all()

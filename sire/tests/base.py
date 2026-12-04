@@ -1,5 +1,6 @@
 """Apoio comum aos testes: dados fictícios e configuração mais rápida."""
 
+import itertools
 from datetime import date, time, timedelta
 from decimal import Decimal
 
@@ -18,6 +19,22 @@ from sire.models import (
 )
 
 SENHA = "Senha-de-teste-123"
+
+_viajantes = itertools.count(1)
+
+
+def viajante(numero=None, **alteracoes):
+    """EVO-RF-08: dados fictícios de quem viaja (RG fictício diferente a cada chamada)."""
+    numero = numero or next(_viajantes)
+    dados = {
+        "nome_viajante": f"Viajante Fictício {numero}",
+        "nascimento_viajante": "1990-05-20",
+        "documento_tipo": "RG",
+        "documento_numero": f"99{numero:07d}",
+        "telefone_viajante": "(16) 90000-0000",
+    }
+    dados.update(alteracoes)
+    return dados
 
 # Hash rápido só durante os testes; a aplicação usa o padrão do Django.
 AJUSTES = override_settings(

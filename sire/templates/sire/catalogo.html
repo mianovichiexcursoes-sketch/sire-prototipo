@@ -55,7 +55,8 @@
         <p class="resultado-filtros" role="status">{{ excursoes|length }} resultado{{ excursoes|length|pluralize }}</p>
         <div class="grade">
             {% for excursao in excursoes %}
-                <article>
+                <article class="cartao-excursao">
+                    {% include 'sire/_coracao.html' %}
                     <p class="sobretitulo">
                         {{ excursao.agencia }}
                     </p>

@@ -136,5 +136,19 @@ Estudo de apoio: [ESTUDO_VENDAS_EXTERNAS.md](ESTUDO_VENDAS_EXTERNAS.md).
 - `carregar_portfolio` usa o modelo "Ônibus 46 lugares" e associa os mapas já
   existentes ao modelo, sem recriar poltronas.
 
+## Viajante por vaga, favoritos e Minha conta (03/12/2026)
+
+| UC | Requisito | Função / componente | Template | Verificação |
+| --- | --- | --- | --- | --- |
+| UC10 Realizar reserva (estendido) | EVO-RF-08 | `ReservaForm` (dados do viajante); `Reserva.clean`; restrição `viajante_unico_por_excursao` | `detalhe_excursao.html` | `test_viajantes_favoritos.DadosDoViajante`; `test_cenarios_vf` |
+| UC12 Consultar minhas reservas (em Minha conta) | EVO-RF-08 | `minhas_reservas`; `Reserva.documento_mascarado` | `minhas_reservas.html`, `_conta_menu.html` | `AbasDaConta`; `DadosDoViajante` |
+| UC14 Consultar passageiros (lista de embarque) | EVO-RF-08 | `passageiros_excursao` | `passageiros_excursao.html` | `DadosDoViajante.test_agente_ve_lista_de_embarque_completa` |
+| UC20 Favoritar excursão | EVO-RF-09 | `alternar_favorito`; `favoritos`; `Favorito`; `sire.contexto.favoritos` | `_coracao.html`, `favoritos.html` | `test_viajantes_favoritos.Favoritos` |
+
+- Migration `0011_viajantes_favoritos`.
+- Privacidade: o documento é guardado só com números; o passageiro vê o
+  documento mascarado; a agência vê completo na lista de embarque. O aviso de
+  privacidade foi atualizado. Na demonstração, usar somente dados fictícios.
+
 ### EVO-RES-01 — Consulta de reservas recentes (03/12/2026)
 Extensão posterior à entrega da monografia, relacionada ao UC13, sem alteração da baseline. Requisito, critérios e roteiro: [EVOLUCAO_RESERVAS_RECENTES_20261203.md](EVOLUCAO_RESERVAS_RECENTES_20261203.md). Testes: `sire/tests/test_reservas_recentes.py`.

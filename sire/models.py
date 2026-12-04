@@ -59,6 +59,44 @@ class PerfilUsuario(models.Model):
         return f"{self.usuario} — {self.get_tipo_display()}"
 
 
+class TipoDocumento(models.TextChoices):
+    RG = "RG", "RG"
+    CPF = "CPF", "CPF"
+
+
+def somente_digitos(valor):
+    return "".join(c for c in (valor or "") if c.isdigit())
+
+
+def normalizar_documento(tipo, numero):
+    """CPF: só dígitos. RG: dígitos e a letra X final (dígito verificador de alguns estados)."""
+    numero = (numero or "").strip().upper()
+    if tipo == TipoDocumento.CPF:
+        return somente_digitos(numero)
+    return "".join(c for c in numero if c.isdigit() or c == "X")
+
+
+def cpf_valido(cpf):
+    cpf = somente_digitos(cpf)
+    if len(cpf) != 11 or cpf == cpf[0] * 11:
+        return False
+    for tamanho in (9, 10):
+        soma = sum(int(cpf[i]) * (tamanho + 1 - i) for i in range(tamanho))
+        digito = (soma * 10) % 11 % 10
+        if digito != int(cpf[tamanho]):
+            return False
+    return True
+
+
+def mascarar_documento(tipo, numero):
+    """Mostra só o fim do documento (privacidade): CPF ***.***.789-01, RG ****5678."""
+    if not numero:
+        return ""
+    if tipo == TipoDocumento.CPF and len(numero) == 11:
+        return f"***.***.{numero[6:9]}-{numero[9:]}"
+    return "*" * max(len(numero) - 4, 0) + numero[-4:]
+
+
 class StatusExcursao(models.TextChoices):
     RASCUNHO = "RASCUNHO", "Rascunho"
     PUBLICADA = "PUBLICADA", "Publicada"
@@ -305,9 +343,35 @@ class Reserva(models.Model):
         Assento, on_delete=models.PROTECT, null=True, blank=True, related_name="reserva"
     )
 
+    # EVO-RF-08: dados de quem viaja nesta vaga. Uma conta pode reservar várias
+    # vagas (para acompanhantes), mas a mesma pessoa não ocupa duas vagas da
+    # mesma excursão. Em branco só nas reservas anteriores a esta extensão.
+    nome_viajante = models.CharField("nome completo do viajante", max_length=150, blank=True)
+    nascimento_viajante = models.DateField("data de nascimento", null=True, blank=True)
+    documento_tipo = models.CharField(
+        "documento", max_length=3, choices=TipoDocumento.choices, blank=True
+    )
+    documento_numero = models.CharField("número do documento", max_length=20, blank=True)
+    telefone_viajante = models.CharField("telefone (WhatsApp)", max_length=20, blank=True)
+
     class Meta:
         db_table = "sire_reserva"
         ordering = ("-data_reserva", "-id")
+        constraints = [
+            models.UniqueConstraint(
+                fields=("excursao", "documento_tipo", "documento_numero"),
+                condition=~models.Q(documento_numero=""),
+                name="viajante_unico_por_excursao",
+            )
+        ]
+
+    @property
+    def documento_mascarado(self):
+        return mascarar_documento(self.documento_tipo, self.documento_numero)
+
+    @property
+    def nome_exibicao(self):
+        return self.nome_viajante or self.passageiro.get_full_name() or self.passageiro.username
 
     def clean(self):
         perfil = (
@@ -338,6 +402,22 @@ class Reserva(models.Model):
                 )
         elif self.assento_id:
             raise ValidationError({"assento": "Esta excursão não tem mapa de assentos."})
+        if self.documento_numero:
+            self.documento_numero = normalizar_documento(self.documento_tipo, self.documento_numero)
+            if self.documento_tipo == TipoDocumento.CPF and not cpf_valido(self.documento_numero):
+                raise ValidationError({"documento_numero": "CPF inválido. Confira os números."})
+            if self.documento_tipo == TipoDocumento.RG and not 5 <= len(self.documento_numero) <= 14:
+                raise ValidationError({"documento_numero": "RG inválido. Confira os números."})
+            repetido = Reserva.objects.filter(
+                excursao_id=self.excursao_id,
+                documento_tipo=self.documento_tipo,
+                documento_numero=self.documento_numero,
+            ).exclude(pk=self.pk)
+            if repetido.exists():
+                raise ValidationError(
+                    "Esta pessoa já tem uma vaga nesta excursão. Para reservar outra vaga, "
+                    "informe os dados de outro viajante."
+                )
 
     def __str__(self):
         return f"Reserva {self.pk} — {self.excursao}"
@@ -406,3 +486,21 @@ class FotoExcursao(models.Model):
 
     def __str__(self):
         return f"Foto {self.pk} — {self.excursao}"
+
+
+class Favorito(models.Model):
+    """EVO-RF-09: lista de desejos do passageiro (coração no catálogo)."""
+
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name="favoritos")
+    excursao = models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name="favoritada_por")
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "sire_favorito"
+        ordering = ("-criado_em", "-id")
+        constraints = [
+            models.UniqueConstraint(fields=("usuario", "excursao"), name="favorito_unico")
+        ]
+
+    def __str__(self):
+        return f"{self.usuario} ♥ {self.excursao}"

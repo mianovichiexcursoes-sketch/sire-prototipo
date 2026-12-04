@@ -99,7 +99,11 @@ urlpatterns += [
     path("agente/excursoes/<int:id>/vendas-externas/", views.vendas_externas, name="vendas_externas"),
     path("agente/excursoes/<int:id>/vendas-externas/<int:venda_id>/liberar/", views.vendas_externas, name="liberar_venda_externa"),
 ]
-urlpatterns += [path("minhas-reservas/", views.minhas_reservas, name="minhas_reservas")]
+urlpatterns += [
+    path("minhas-reservas/", views.minhas_reservas, name="minhas_reservas"),
+    path("minha-conta/favoritos/", views.favoritos, name="favoritos"),
+    path("excursao/<int:id>/favorito/", views.alternar_favorito, name="alternar_favorito"),
+]
 urlpatterns += [
     path(
         "agente/excursoes/<int:id>/reservas/",

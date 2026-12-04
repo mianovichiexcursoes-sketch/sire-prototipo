@@ -14,7 +14,7 @@ from . import recuperacao
 from .destinos import DESTINOS, padronizar_destino
 from .models import (
     CategoriaViagem, Excursao, LocalEmbarque, ModeloOnibus, PerfilUsuario, PontoEmbarque,
-    TipoPacote, TipoPerfil, VendaExterna,
+    TipoDocumento, TipoPacote, TipoPerfil, VendaExterna, cpf_valido, normalizar_documento,
 )
 
 
@@ -428,7 +428,9 @@ class ReservaForm(forms.Form):
         # EVO-RF-04: só aparece quando a agência cadastrou o mapa do ônibus.
         if excursao.assentos.exists():
             self.fields["assento"] = forms.ModelChoiceField(
-                queryset=excursao.assentos.filter(reserva__isnull=True),
+                queryset=excursao.assentos.filter(
+                    reserva__isnull=True, venda_externa__isnull=True
+                ),
                 label="Assento",
                 widget=forms.RadioSelect,
                 empty_label=None,
@@ -437,3 +439,48 @@ class ReservaForm(forms.Form):
                     "invalid_choice": "Esse assento não está mais livre. Escolha outro.",
                 },
             )
+        # EVO-RF-08: quem viaja nesta vaga (cada vaga = uma pessoa).
+        self.fields["nome_viajante"] = forms.CharField(
+            label="Nome completo de quem vai viajar", max_length=150
+        )
+        self.fields["nascimento_viajante"] = forms.DateField(
+            label="Data de nascimento",
+            widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+        )
+        self.fields["documento_tipo"] = forms.ChoiceField(
+            label="Documento", choices=TipoDocumento.choices, initial=TipoDocumento.RG,
+            widget=forms.RadioSelect,
+        )
+        self.fields["documento_numero"] = forms.CharField(
+            label="Número do documento", max_length=20,
+            help_text="Usado só pela agência na lista de embarque. Não é exibido no catálogo.",
+            widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "off"}),
+        )
+        self.fields["telefone_viajante"] = forms.CharField(
+            label="Telefone (WhatsApp)", max_length=20,
+            widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
+        )
+
+    def clean_nascimento_viajante(self):
+        nascimento = self.cleaned_data["nascimento_viajante"]
+        if nascimento > date.today():
+            raise forms.ValidationError("A data de nascimento não pode estar no futuro.")
+        return nascimento
+
+    def clean_telefone_viajante(self):
+        telefone = self.cleaned_data["telefone_viajante"].strip()
+        if not 10 <= len("".join(c for c in telefone if c.isdigit())) <= 13:
+            raise forms.ValidationError("Informe o telefone com DDD.")
+        return telefone
+
+    def clean(self):
+        dados = super().clean()
+        tipo, numero = dados.get("documento_tipo"), dados.get("documento_numero")
+        if tipo and numero:
+            numero = normalizar_documento(tipo, numero)
+            if tipo == TipoDocumento.CPF and not cpf_valido(numero):
+                self.add_error("documento_numero", "CPF inválido. Confira os números.")
+            elif tipo == TipoDocumento.RG and not 5 <= len(numero) <= 14:
+                self.add_error("documento_numero", "RG inválido. Confira os números.")
+            dados["documento_numero"] = numero
+        return dados

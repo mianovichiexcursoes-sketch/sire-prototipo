@@ -1,0 +1,8 @@
+{# Minha conta: dados, reservas e favoritos no mesmo lugar. #}
+<nav class="menu-cadastros" aria-label="Minha conta">
+    <a href="{% url 'sire:minha_conta' %}" {% if aba == 'dados' %}aria-current="page"{% endif %}>Meus dados</a>
+    {% if user.perfil.tipo == 'PASSAGEIRO' %}
+        <a href="{% url 'sire:minhas_reservas' %}" {% if aba == 'reservas' %}aria-current="page"{% endif %}>Minhas reservas</a>
+        <a href="{% url 'sire:favoritos' %}" {% if aba == 'favoritos' %}aria-current="page"{% endif %}>Favoritos</a>
+    {% endif %}
+</nav>

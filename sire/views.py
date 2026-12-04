@@ -12,7 +12,8 @@ from django.db import IntegrityError, OperationalError, transaction
 from django.db.models import Max, Q
 from django.http import HttpResponse, HttpResponseRedirect, Http404
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from . import recuperacao, drive_fotos
@@ -31,7 +32,7 @@ from .forms import (
     VendaExternaForm,
 )
 from .models import (
-    Assento, Excursao, FotoExcursao, LocalEmbarque, ModeloOnibus, Reserva, StatusExcursao,
+    Assento, Excursao, Favorito, FotoExcursao, LocalEmbarque, ModeloOnibus, Reserva, StatusExcursao,
     TipoPerfil, VendaExterna,
 )
 
@@ -470,8 +471,18 @@ def realizar_reserva(request, id):
     if request.method == "GET" and not excursao.possui_vaga():
         messages.error(request, "Não há vagas disponíveis.")
         return render(request, "sire/detalhe_excursao.html", {"excursao": excursao})
+    ja_reservou = Reserva.objects.filter(passageiro=request.user, excursao=excursao).exists()
+    inicial = {}
+    if not ja_reservou:
+        # Primeira vaga: sugere os dados da própria conta; a pessoa pode trocar.
+        perfil = request.user.perfil
+        inicial = {
+            "nome_viajante": request.user.get_full_name(),
+            "nascimento_viajante": perfil.data_nascimento,
+        }
     form = ReservaForm(
-        (request.POST if request.method == "POST" else None), excursao=excursao
+        (request.POST if request.method == "POST" else None), excursao=excursao,
+        initial=inicial,
     )
     if request.method == "POST" and form.is_valid():
         try:
@@ -491,6 +502,11 @@ def realizar_reserva(request, id):
                     excursao=excursao,
                     ponto_embarque=form.cleaned_data["ponto_embarque"],
                     assento=form.cleaned_data.get("assento"),
+                    nome_viajante=form.cleaned_data["nome_viajante"].strip(),
+                    nascimento_viajante=form.cleaned_data["nascimento_viajante"],
+                    documento_tipo=form.cleaned_data["documento_tipo"],
+                    documento_numero=form.cleaned_data["documento_numero"],
+                    telefone_viajante=form.cleaned_data["telefone_viajante"].strip(),
                 )
                 reserva.full_clean()
                 reserva.save()
@@ -500,7 +516,11 @@ def realizar_reserva(request, id):
             form.add_error(None, "; ".join(erro.messages))
         except IntegrityError:
             # Última barreira: o banco recusa o mesmo assento em duas reservas.
-            form.add_error(None, "Esse assento acabou de ser reservado. Escolha outro.")
+            form.add_error(
+                None,
+                "Esse assento acabou de ser reservado ou esta pessoa já tem vaga nesta "
+                "excursão. Confira e tente de novo.",
+            )
         except OperationalError as erro:
             if "locked" not in str(erro).lower() and "busy" not in str(erro).lower():
                 raise
@@ -511,7 +531,10 @@ def realizar_reserva(request, id):
     return render(
         request,
         "sire/detalhe_excursao.html",
-        {"excursao": excursao, "form": form, "andares": fileiras_onibus(excursao)},
+        {
+            "excursao": excursao, "form": form, "andares": fileiras_onibus(excursao),
+            "ja_reservou": ja_reservou,
+        },
     )
 
 
@@ -699,6 +722,37 @@ def vendas_externas(request, id, venda_id=None):
         "excursao": excursao, "form": form, "andares": fileiras_onibus(excursao),
         "vendas": excursao.vendas_externas.select_related("ponto_embarque", "assento"),
     })
+
+
+@login_required
+def favoritos(request):
+    """EVO-RF-09: lista de favoritos do passageiro, dentro de Minha conta."""
+    exigir_perfil(request, TipoPerfil.PASSAGEIRO)
+    lista = request.user.favoritos.select_related("excursao", "excursao__agencia")
+    return render(request, "sire/favoritos.html", {"favoritos": lista})
+
+
+@login_required
+@require_POST
+def alternar_favorito(request, id):
+    """Coração: marca ou desmarca a excursão como favorita."""
+    exigir_perfil(request, TipoPerfil.PASSAGEIRO)
+    excursao = get_object_or_404(Excursao, pk=id)
+    favorito = Favorito.objects.filter(usuario=request.user, excursao=excursao).first()
+    if favorito:
+        favorito.delete()
+        messages.info(request, f"{excursao.titulo} saiu dos seus favoritos.")
+    elif excursao.status == StatusExcursao.PUBLICADA:
+        Favorito.objects.get_or_create(usuario=request.user, excursao=excursao)
+        messages.success(request, f"{excursao.titulo} foi salva nos seus favoritos.")
+    else:
+        raise Http404
+    destino = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(
+        destino, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        destino = reverse("sire:detalhe_excursao", args=[excursao.id])
+    return HttpResponseRedirect(destino)
 
 
 @login_required

@@ -56,6 +56,11 @@ with sync_playwright() as p:
         ok(f'{width}: tutorial destaca embarque',page.locator('#sire-guia-titulo').inner_text()=='Confira a viagem')
         page.get_by_role('button',name='Pular',exact=True).click()
         page.locator('#id_ponto_embarque').select_option(index=1)
+        # EVO-RF-08: dados fictícios de quem viaja (um documento diferente por largura de tela).
+        page.locator('#id_nome_viajante').fill(f'Viajante Ensaio {width}')
+        page.locator('#id_nascimento_viajante').fill('1990-05-20')
+        page.locator('#id_telefone_viajante').fill('(16) 90000-0000')
+        page.locator('#id_documento_numero').fill(f'99{width:07d}')
         page.get_by_role('button',name='Confirmar reserva de uma vaga',exact=True).click()
         page.goto('http://127.0.0.1:8765/minhas-reservas/')
         ok(f'{width}: reserva consultável',page.locator('main').inner_text().find('Viagem fictícia')>=0)

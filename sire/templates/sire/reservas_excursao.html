@@ -41,7 +41,7 @@
                             {{ reserva.data_reserva|date:'d/m/Y H:i' }}
                         </td>
                         <td>
-                            {{ reserva.passageiro.get_full_name|default:reserva.passageiro.username }}
+                            {{ reserva.nome_exibicao }}
                         </td>
                         <td>
                             {{ reserva.ponto_embarque }}

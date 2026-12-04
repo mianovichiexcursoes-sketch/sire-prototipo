@@ -1,0 +1,17 @@
+{# EVO-RF-09: coração de favoritos. Visitante vai para o login; agente não vê. #}
+{% if not user.is_authenticated %}
+    <a class="coracao" href="{% url 'sire:login' %}?next={{ request.get_full_path|urlencode }}"
+       title="Entre para salvar nos favoritos" aria-label="Entre para salvar {{ excursao.titulo }} nos favoritos">♡</a>
+{% elif user.perfil.tipo == 'PASSAGEIRO' %}
+    <form method="post" action="{% url 'sire:alternar_favorito' excursao.id %}" class="form-coracao">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if excursao.id in favoritos_ids %}
+            <button class="coracao ativo" aria-pressed="true" title="Remover dos favoritos"
+                    aria-label="Remover {{ excursao.titulo }} dos favoritos">♥</button>
+        {% else %}
+            <button class="coracao" aria-pressed="false" title="Salvar nos favoritos"
+                    aria-label="Salvar {{ excursao.titulo }} nos favoritos">♡</button>
+        {% endif %}
+    </form>
+{% endif %}

@@ -7,7 +7,7 @@ externas) e RN do agente que só visualiza. Somente dados fictícios.
 from sire.models import LocalEmbarque, ModeloOnibus, PontoEmbarque, Reserva, VendaExterna
 from sire.views import criar_assentos, garantir_modelos_padrao
 
-from .base import CasoSire, criar_agencia, criar_agente, criar_excursao, criar_passageiro
+from .base import CasoSire, criar_agencia, criar_agente, criar_excursao, criar_passageiro, viajante
 
 
 class ModelosDeOnibus(CasoSire):
@@ -167,7 +167,7 @@ class VendasExternas(CasoSire):
         criar_passageiro("p1")
         self.entrar("p1")
         resposta = self.client.post(
-            f"/excursao/{self.excursao.pk}/reservar/", {"ponto_embarque": self.ponto.pk}
+            f"/excursao/{self.excursao.pk}/reservar/", {**viajante(), "ponto_embarque": self.ponto.pk}
         )
         self.assertContains(resposta, "Não há vagas disponíveis")
         self.assertFalse(Reserva.objects.exists())
@@ -186,7 +186,7 @@ class VendasExternas(CasoSire):
         pagina = self.client.get(url).content.decode()
         self.assertEqual(pagina.count('name="assento"'), 3)
         self.assertNotIn("Cliente fictício", pagina)  # nome só aparece para o agente
-        resposta = self.client.post(url, {"ponto_embarque": self.ponto.pk, "assento": poltrona.pk})
+        resposta = self.client.post(url, {**viajante(), "ponto_embarque": self.ponto.pk, "assento": poltrona.pk})
         self.assertEqual(resposta.status_code, 200)
         self.assertFalse(Reserva.objects.exists())
 
@@ -223,7 +223,7 @@ class AgenteSoVisualiza(CasoSire):
         self.assertContains(pagina, "só é possível visualizar")
         self.assertNotContains(pagina, "Selecionar embarque e reservar")
         resposta = self.client.post(
-            f"/excursao/{excursao.pk}/reservar/", {"ponto_embarque": ponto.pk}
+            f"/excursao/{excursao.pk}/reservar/", {**viajante(), "ponto_embarque": ponto.pk}
         )
         self.assertEqual(resposta.status_code, 403)
         self.assertFalse(Reserva.objects.exists())

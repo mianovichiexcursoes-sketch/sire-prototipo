@@ -13,7 +13,7 @@ from django.test import Client, TransactionTestCase
 
 from sire.models import Reserva
 
-from .base import AJUSTES, SENHA, criar_agencia, criar_excursao, criar_passageiro
+from .base import AJUSTES, SENHA, criar_agencia, criar_excursao, criar_passageiro, viajante
 
 RODADAS = 5
 
@@ -36,7 +36,7 @@ class ReservasSimultaneas(TransactionTestCase):
             try:
                 barreira.wait()
                 respostas[indice] = cliente.post(
-                    f"/excursao/{excursao.pk}/reservar/", {"ponto_embarque": ponto.pk}
+                    f"/excursao/{excursao.pk}/reservar/", {**viajante(), "ponto_embarque": ponto.pk}
                 )
             finally:
                 connections.close_all()

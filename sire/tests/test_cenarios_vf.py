@@ -9,6 +9,7 @@ from django.contrib.auth.models import User
 from sire.models import Excursao, PerfilUsuario, PontoEmbarque, Reserva, StatusExcursao
 
 from .base import (
+    viajante,
     CasoSire,
     dados_cadastro,
     criar_agencia,
@@ -172,7 +173,7 @@ class Reservas(CasoSire):
         excursao = excursao or self.excursao
         ponto = ponto or self.ponto
         return self.client.post(
-            f"/excursao/{excursao.pk}/reservar/", {"ponto_embarque": ponto.pk}
+            f"/excursao/{excursao.pk}/reservar/", {**viajante(), "ponto_embarque": ponto.pk}
         )
 
     def test_vf11_reserva_com_embarque_valido(self):
@@ -221,9 +222,18 @@ class Reservas(CasoSire):
         self.assertEqual(self.reservar(rascunho, ponto).status_code, 404)
         self.assertEqual(reservas_de(rascunho), 0)
 
-    def test_baseline_nao_limita_reservas_por_passageiro(self):
-        # ER-SIRE 2.1: não há regra de uma reserva por passageiro por excursão.
-        self.reservar()
+    def test_mesma_conta_reserva_outra_vaga_so_com_outro_viajante(self):
+        # EVO-RF-08: a conta pode reservar vagas para acompanhantes, mas cada vaga é
+        # de uma pessoa: o mesmo documento não ocupa duas vagas da mesma excursão.
+        dados = viajante()
+        self.client.post(
+            f"/excursao/{self.excursao.pk}/reservar/", {**dados, "ponto_embarque": self.ponto.pk}
+        )
+        resposta = self.client.post(
+            f"/excursao/{self.excursao.pk}/reservar/", {**dados, "ponto_embarque": self.ponto.pk}
+        )
+        self.assertContains(resposta, "já tem uma vaga nesta excursão")
+        self.assertEqual(Reserva.objects.filter(passageiro=self.p1).count(), 1)
         self.reservar()
         self.assertEqual(Reserva.objects.filter(passageiro=self.p1).count(), 2)
 
