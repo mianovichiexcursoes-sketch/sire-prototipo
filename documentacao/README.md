@@ -1,0 +1,66 @@
+# Documentação do SIRE para consulta da banca
+
+Publicação de 07/12/2026. **Os documentos completos estão nesta pasta e podem ser abertos ou baixados sem acesso ao Drive.**
+
+## Situação desta publicação
+
+Este pacote disponibiliza os documentos existentes. **A monografia está em revisão após a banca:** propósito, coesão, citações, referências, apêndices e formatação ainda serão corrigidos. Os novos testes de segurança ainda não foram executados. Não se declara aprovação da banca ou conformidade ABNT nesta publicação.
+
+A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendos posteriores. As notas sobre propostas e PRs não integradas foram preservadas. Leia os adendos finais antes de tratar uma descrição como funcionalidade publicada. Há diferenças entre a monografia e os documentos técnicos de dezembro; a publicação não elimina essas pendências.
+
+## Ordem sugerida de leitura
+
+| Material completo | Função |
+| --- | --- |
+| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto acadêmico disponível; ainda não é a entrega corrigida pós-banca. |
+| [Documentação de desenvolvimento](02-documentacao-desenvolvimento.pdf) | Processo, modelos, verificações, apêndices técnicos e adendos. |
+| [Especificação de requisitos](03-requisitos.pdf) | Requisitos, prioridades, escopo original e extensões. |
+| [Especificação de casos de uso](04-casos-de-uso.pdf) | Casos completos: atores, condições, fluxos principais, alternativos e exceções; UC01–UC14 e extensões identificadas. |
+| [Regras de negócio](05-regras-negocio.pdf) | Condições e restrições do domínio, com adendos e regras candidatas identificadas. |
+| [Catálogo e ficha da excursão](06-especificacao-catalogo-ficha.pdf) | Especificação complementar e critérios de verificação. |
+| [Registro de implementação e verificação](07-registro-implementacao.pdf) | Versões, resultados históricos, alterações e limites da evidência. |
+| [Guia de implementação](08-guia-implementacao.pdf) | Roteiro original, PostgreSQL e notas de evolução; propostas não substituem o código publicado. |
+| [Definição da tecnologia](09-definicao-tecnologia.pdf) | Justificativas e decisões históricas de tecnologia. |
+
+## Diagramas em arquivos separados
+
+São extrações das páginas da documentação publicada acima, sem redesenho ou atualização de escopo. Os desenhos representam a baseline e não todo o esquema ampliado de dezembro.
+
+- [Casos de uso](10-diagrama-casos-de-uso.pdf): página 42 do PDF de desenvolvimento.
+- [Classes](11-diagrama-classes.pdf): página 44.
+- [Modelo relacional](12-modelo-relacional.pdf): página 45.
+
+Os diagramas completos e seus comentários continuam disponíveis no documento de desenvolvimento. A extração serve para facilitar a abertura individual.
+
+## Requisitos, código, teste e evidência
+
+Os registros abaixo são cópias dos arquivos existentes no código de referência e preservam suas datas. As contagens e aprovações pertencem às rodadas descritas, não a um novo teste em 07/12.
+
+- [Matriz de rastreabilidade](registros-tecnicos/RASTREABILIDADE.md).
+- [Verificação funcional original](registros-tecnicos/VERIFICACAO.md).
+- [PostgreSQL e concorrência](registros-tecnicos/POSTGRESQL_E_CONCORRENCIA.md).
+- [Histórico de autenticação e recuperação](registros-tecnicos/CICLO_LOGIN_E_RECUPERACAO.md).
+- [Rodada de aceite de 18/11](registros-tecnicos/ACEITE_FUNCIONAL_FINAL_20261118.md).
+- [Evolução dos filtros de 26/11](registros-tecnicos/EVOLUCAO_FILTROS_DESTINOS_20261126.md).
+- [Consulta de reservas de 03/12](registros-tecnicos/EVOLUCAO_RESERVAS_RECENTES_20261203.md).
+
+Alguns registros históricos conservam referências ao Drive. A leitura dos documentos acima não depende desses links. As evidências adicionais presentes no repositório podem ser consultadas na [árvore de evidências do código de referência](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/tree/720dc3e31bbf0db343ed66758dce565bcb1656d8/evidencias). A ausência de uma evidência nessa árvore deve ser tratada como pendência de acesso, não como teste aprovado.
+
+## Código e reprodução
+
+O código mais recente consultado nesta publicação está na branch `etapa/postgresql-windows`, no commit **720dc3e31bbf0db343ed66758dce565bcb1656d8**. A `main` contém uma versão de código diferente; publicar os documentos aqui **não integra nem substitui as branches de implementação**.
+
+- [Código de referência fixado](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/tree/720dc3e31bbf0db343ed66758dce565bcb1656d8).
+- [Roteiro local de execução](REPRODUZIR.md).
+- [Dependências dessa versão](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/blob/720dc3e31bbf0db343ed66758dce565bcb1656d8/requirements.txt).
+- [Scripts existentes](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/tree/720dc3e31bbf0db343ed66758dce565bcb1656d8/scripts).
+
+A demonstração no Render tem ciclo de vida próprio. O commit acima identifica a fonte consultada, não comprova por si só o commit atualmente servido pela hospedagem.
+
+## Proveniência e preservação
+
+[Manifesto de arquivos](manifesto.json): identificação das fontes, datas de alteração informadas e SHA-256 de cada PDF. As nove cópias foram exportadas dos documentos editáveis existentes em 07/12/2026. Não se utilizou o PDF com comentários da banca para substituir a monografia.
+
+A disponibilização no GitHub complementa a entrega. Na monografia revisada, documentos necessários serão incorporados como apêndices e chamados no texto; esta pasta não substitui esses apêndices. O depósito institucional será tratado separadamente, se aplicável.
+
+Pareceres internos, comentários da banca, declarações não verificadas, dados operacionais reais, bancos, arquivos .env e credenciais não integram esta publicação.

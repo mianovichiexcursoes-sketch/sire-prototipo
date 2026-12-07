@@ -1,3 +1,7 @@
+> **Documentos completos para a banca:** [abra o índice da documentação](documentacao/README.md). Requisitos, casos de uso, diagramas, monografia em revisão, registros e roteiro local estão no próprio GitHub, sem depender do Drive. Publicação de 07/12/2026; ainda não é a revisão pós-banca concluída.
+>
+> **Versões de código diferentes:** o pacote documental identifica o código de referência `720dc3e`; a publicação destes arquivos não atualiza a implementação da `main`. Consulte o índice antes de reproduzir o sistema.
+
 # SIRE — Sistema de Reserva de Excursões
 
 [![Testes](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/actions/workflows/testes.yml/badge.svg)](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/actions/workflows/testes.yml)
