@@ -1,0 +1,292 @@
+Creating test database for alias 'default' ('test_sire_verificacao')...
+Found 198 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, sire
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying sire.0001_initial... OK
+  Applying sire.0002_excursao... OK
+  Applying sire.0003_pontoembarque... OK
+  Applying sire.0004_reserva... OK
+  Applying sire.0005_perfil_data_nascimento... OK
+  Applying sire.0006_excursao_tipo_pacote... OK
+  Applying sire.0007_ficha_e_fotos_drive... OK
+  Applying sire.0008_excursao_categoria... OK
+  Applying sire.0009_assentos_onibus... OK
+  Applying sire.0010_cadastros_agente... OK
+  Applying sire.0011_viajantes_favoritos... OK
+  Applying sire.0012_documentos_viajante... OK
+  Applying sire.0013_aprovacao_agencias_e_lista_oficial...test_foto_01_visitante_ve_foto_publicada (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_01_visitante_ve_foto_publicada)
+CAT-RF-03: foto publicada pode ser consultada sem login. ... ok
+test_foto_02_visitante_nao_ve_rascunho (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_02_visitante_nao_ve_rascunho) ... ok
+test_foto_03_agente_alheio_nao_ve_rascunho (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_03_agente_alheio_nao_ve_rascunho) ... ok
+test_foto_04_agente_proprio_ve_rascunho_sem_cache (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_04_agente_proprio_ve_rascunho_sem_cache) ... ok
+test_foto_05_despublicacao_nao_deixa_cache_publico (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_05_despublicacao_nao_deixa_cache_publico)
+Imagem publicada não pode permanecer em cache após despublicação. ... ok
+test_foto_06_drive_nao_configurado_falha_fechado (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_06_drive_nao_configurado_falha_fechado)
+CAT-RF-03: ausência de credenciais não expõe bytes nem IDs remotos. ... ok
+test_foto_07_setima_foto_recusada_sem_upload (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_07_setima_foto_recusada_sem_upload) ... ok
+test_foto_09_agente_alheio_nao_remove_foto (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_09_agente_alheio_nao_remove_foto)
+RN-03: URL direta de exclusão não autoriza outra agência. ... ok
+test_foto_10_falha_drive_preserva_referencia (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_10_falha_drive_preserva_referencia)
+CAT-RF-03: erro de exclusão remota não pode apagar referência local. ... ok
+test_foto_11_exclusao_exige_post (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_11_exclusao_exige_post)
+Uma navegação GET não deve remover foto nem acionar o Drive. ... ok
+test_foto_12_referencia_excluida_nao_dispara_download (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_12_referencia_excluida_nao_dispara_download)
+Referência ausente não deve permitir acesso a bytes remotos. ... ok
+test_foto_13_upload_adquire_lock_antes_de_gravar (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_13_upload_adquire_lock_antes_de_gravar)
+Regressão estrutural: bloquear a excursão antes da contagem e gravação. ... ok
+test_foto_14_limite_recusado_antes_do_drive (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_14_limite_recusado_antes_do_drive) ... ok
+test_foto_15_upload_alheio_nega_antes_de_processar (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_15_upload_alheio_nega_antes_de_processar)
+RN-03: nem mesmo formulário inválido revela ou processa outra agência. ... ok
+test_foto_17_falha_ao_gravar_compensa_drive (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_17_falha_ao_gravar_compensa_drive)
+Falha na referência do banco deve tentar retirar o arquivo remoto. ... ok
+test_foto_18_drive_id_invalido_recusado_antes_de_chamada_autenticada (sire.test_fotos_regressao.FotoPermissoesRegressao.test_foto_18_drive_id_invalido_recusado_antes_de_chamada_autenticada)
+IDs de arquivos não podem virar URL, query string ou path traversal. ... ok
+test_agente_ve_a_poltrona_na_lista (sire.tests.test_assentos.EscolhaNaReserva.test_agente_ve_a_poltrona_na_lista) ... ok
+test_assento_de_outra_excursao_e_recusado (sire.tests.test_assentos.EscolhaNaReserva.test_assento_de_outra_excursao_e_recusado) ... ok
+test_assento_obrigatorio_quando_ha_mapa (sire.tests.test_assentos.EscolhaNaReserva.test_assento_obrigatorio_quando_ha_mapa) ... ok
+test_modelo_recusa_poltrona_ja_ocupada (sire.tests.test_assentos.EscolhaNaReserva.test_modelo_recusa_poltrona_ja_ocupada) ... ok
+test_passageiro_escolhe_e_trava_a_poltrona (sire.tests.test_assentos.EscolhaNaReserva.test_passageiro_escolhe_e_trava_a_poltrona) ... ok
+test_sem_mapa_a_reserva_continua_igual (sire.tests.test_assentos.EscolhaNaReserva.test_sem_mapa_a_reserva_continua_igual) ... ok
+test_agente_escolhe_o_onibus_e_a_capacidade_acompanha (sire.tests.test_assentos.MapaDoAgente.test_agente_escolhe_o_onibus_e_a_capacidade_acompanha) ... ok
+test_capacidade_nao_muda_com_mapa (sire.tests.test_assentos.MapaDoAgente.test_capacidade_nao_muda_com_mapa) ... ok
+test_double_deck_tem_dois_andares (sire.tests.test_assentos.MapaDoAgente.test_double_deck_tem_dois_andares) ... ok
+test_modelo_de_outra_agencia_e_recusado (sire.tests.test_assentos.MapaDoAgente.test_modelo_de_outra_agencia_e_recusado) ... ok
+test_nao_cria_mapa_duas_vezes_nem_com_reservas (sire.tests.test_assentos.MapaDoAgente.test_nao_cria_mapa_duas_vezes_nem_com_reservas) ... ok
+test_outra_agencia_e_passageiro_nao_acessam (sire.tests.test_assentos.MapaDoAgente.test_outra_agencia_e_passageiro_nao_acessam) ... ok
+test_remover_mapa_so_sem_assento_escolhido (sire.tests.test_assentos.MapaDoAgente.test_remover_mapa_so_sem_assento_escolhido) ... ok
+test_venda_externa_tambem_impede_remover_mapa (sire.tests.test_assentos.MapaDoAgente.test_venda_externa_tambem_impede_remover_mapa) ... ok
+test_agente_ve_o_pacote_mas_nao_reserva (sire.tests.test_cadastros_agente.AgenteSoVisualiza.test_agente_ve_o_pacote_mas_nao_reserva) ... ok
+test_cadastro_e_exclusao_de_local (sire.tests.test_cadastros_agente.LocaisDeEmbarque.test_cadastro_e_exclusao_de_local) ... ok
+test_local_de_outra_agencia_nao_aparece_nem_e_excluido (sire.tests.test_cadastros_agente.LocaisDeEmbarque.test_local_de_outra_agencia_nao_aparece_nem_e_excluido) ... ok
+test_local_digitado_pode_ir_para_o_cadastro (sire.tests.test_cadastros_agente.LocaisDeEmbarque.test_local_digitado_pode_ir_para_o_cadastro) ... ok
+test_local_do_cadastro_com_horario_no_pacote (sire.tests.test_cadastros_agente.LocaisDeEmbarque.test_local_do_cadastro_com_horario_no_pacote) ... ok
+test_sem_local_e_recusado (sire.tests.test_cadastros_agente.LocaisDeEmbarque.test_sem_local_e_recusado) ... ok
+test_alterar_modelo_nao_muda_pacote_que_ja_usa (sire.tests.test_cadastros_agente.ModelosDeOnibus.test_alterar_modelo_nao_muda_pacote_que_ja_usa) ... ok
+test_cada_agencia_ve_so_os_seus (sire.tests.test_cadastros_agente.ModelosDeOnibus.test_cada_agencia_ve_so_os_seus) ... ok
+test_cadastra_modelo_novo_e_recusa_nome_repetido_e_excesso (sire.tests.test_cadastros_agente.ModelosDeOnibus.test_cadastra_modelo_novo_e_recusa_nome_repetido_e_excesso) ... ok
+test_primeiro_acesso_traz_tres_modelos_editaveis (sire.tests.test_cadastros_agente.ModelosDeOnibus.test_primeiro_acesso_traz_tres_modelos_editaveis) ... ok
+test_com_mapa_a_poltrona_e_obrigatoria_e_nao_repete (sire.tests.test_cadastros_agente.VendasExternas.test_com_mapa_a_poltrona_e_obrigatoria_e_nao_repete) ... ok
+test_outra_agencia_e_passageiro_nao_registram (sire.tests.test_cadastros_agente.VendasExternas.test_outra_agencia_e_passageiro_nao_registram) ... ok
+test_poltrona_vendida_fora_fica_travada_para_o_passageiro (sire.tests.test_cadastros_agente.VendasExternas.test_poltrona_vendida_fora_fica_travada_para_o_passageiro) ... ok
+test_vagas_externas_esgotam_a_reserva_online (sire.tests.test_cadastros_agente.VendasExternas.test_vagas_externas_esgotam_a_reserva_online) ... ok
+test_venda_externa_ocupa_vaga_e_libera_ao_remover (sire.tests.test_cadastros_agente.VendasExternas.test_venda_externa_ocupa_vaga_e_libera_ao_remover) ... ok
+test_ajusta_uma_vez_e_depois_nao_muda (sire.tests.test_carregar_portfolio.AjustePelasArtes.test_ajusta_uma_vez_e_depois_nao_muda) ... ok
+test_nao_ajusta_excursao_com_reserva (sire.tests.test_carregar_portfolio.AjustePelasArtes.test_nao_ajusta_excursao_com_reserva) ... ok
+test_troca_fotos_pela_arte_na_ordem_do_arquivo (sire.tests.test_carregar_portfolio.AjustePelasArtes.test_troca_fotos_pela_arte_na_ordem_do_arquivo) ... ok
+test_envia_fotos_uma_vez_quando_drive_configurado (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_envia_fotos_uma_vez_quando_drive_configurado) ... ok
+test_fotos_existem_no_repositorio (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_fotos_existem_no_repositorio) ... ok
+test_segunda_execucao_nao_duplica_nem_altera (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_segunda_execucao_nao_duplica_nem_altera) ... FAIL
+test_sem_drive_carrega_sem_fotos (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_sem_drive_carrega_sem_fotos) ... ok
+test_tres_agencias_com_agente_e_excursoes_publicadas (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_tres_agencias_com_agente_e_excursoes_publicadas) ... ok
+test_pacotes_usam_o_onibus_de_46_e_mapas_antigos_sao_associados (sire.tests.test_carregar_portfolio.PortfolioComOnibus.test_pacotes_usam_o_onibus_de_46_e_mapas_antigos_sao_associados) ... ok
+test_vf01_cadastro_publico_cria_passageiro_sem_agencia (sire.tests.test_cenarios_vf.CadastroEAutenticacao.test_vf01_cadastro_publico_cria_passageiro_sem_agencia) ... ok
+test_vf02_identificador_repetido_e_recusado (sire.tests.test_cenarios_vf.CadastroEAutenticacao.test_vf02_identificador_repetido_e_recusado) ... ok
+test_vf03_login_e_acesso_por_perfil (sire.tests.test_cenarios_vf.CadastroEAutenticacao.test_vf03_login_e_acesso_por_perfil) ... ok
+test_vf03_paginas_privadas_exigem_login (sire.tests.test_cenarios_vf.CadastroEAutenticacao.test_vf03_paginas_privadas_exigem_login) ... ok
+test_vf09_catalogo_mostra_so_publicadas (sire.tests.test_cenarios_vf.CatalogoEDetalhes.test_vf09_catalogo_mostra_so_publicadas) ... ok
+test_vf09_detalhe_de_rascunho_nao_existe_para_o_publico (sire.tests.test_cenarios_vf.CatalogoEDetalhes.test_vf09_detalhe_de_rascunho_nao_existe_para_o_publico) ... ok
+test_vf09_pesquisa_por_destino (sire.tests.test_cenarios_vf.CatalogoEDetalhes.test_vf09_pesquisa_por_destino) ... ok
+test_vf10_detalhe_mostra_disponibilidade_calculada (sire.tests.test_cenarios_vf.CatalogoEDetalhes.test_vf10_detalhe_mostra_disponibilidade_calculada) ... ok
+test_agente_lista_so_excursoes_da_propria_agencia (sire.tests.test_cenarios_vf.ConsultasDoAgente.test_agente_lista_so_excursoes_da_propria_agencia) ... ok
+test_vf15_reservas_da_propria_agencia_e_bloqueio_da_alheia (sire.tests.test_cenarios_vf.ConsultasDoAgente.test_vf15_reservas_da_propria_agencia_e_bloqueio_da_alheia) ... ok
+test_vf16_passageiros_da_excursao (sire.tests.test_cenarios_vf.ConsultasDoAgente.test_vf16_passageiros_da_excursao) ... ok
+test_passageiro_nao_publica_excursao (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_passageiro_nao_publica_excursao) ... ok
+test_uc07_e3_capacidade_nao_fica_abaixo_das_reservas (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_uc07_e3_capacidade_nao_fica_abaixo_das_reservas) ... ok
+test_vf04_excursao_nasce_rascunho_na_agencia_do_agente (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_vf04_excursao_nasce_rascunho_na_agencia_do_agente) ... ok
+test_vf05_nao_edita_excursao_de_outra_agencia (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_vf05_nao_edita_excursao_de_outra_agencia) ... ok
+test_vf06_cadastra_ponto_de_embarque_na_excursao_da_url (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_vf06_cadastra_ponto_de_embarque_na_excursao_da_url) ... ok
+test_vf07_nao_publica_sem_ponto_de_embarque (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_vf07_nao_publica_sem_ponto_de_embarque) ... ok
+test_vf08_publica_excursao_valida (sire.tests.test_cenarios_vf.GestaoDeExcursoes.test_vf08_publica_excursao_valida) ... ok
+test_agente_nao_reserva (sire.tests.test_cenarios_vf.Reservas.test_agente_nao_reserva) ... ok
+test_excursao_em_rascunho_nao_aceita_reserva (sire.tests.test_cenarios_vf.Reservas.test_excursao_em_rascunho_nao_aceita_reserva) ... ok
+test_mesma_conta_reserva_outra_vaga_so_com_outro_viajante (sire.tests.test_cenarios_vf.Reservas.test_mesma_conta_reserva_outra_vaga_so_com_outro_viajante) ... ok
+test_vf11_reserva_com_embarque_valido (sire.tests.test_cenarios_vf.Reservas.test_vf11_reserva_com_embarque_valido) ... ok
+test_vf12_embarque_de_outra_excursao_e_recusado (sire.tests.test_cenarios_vf.Reservas.test_vf12_embarque_de_outra_excursao_e_recusado) ... ok
+test_vf13_excursao_lotada_recusa_sem_erro_500 (sire.tests.test_cenarios_vf.Reservas.test_vf13_excursao_lotada_recusa_sem_erro_500) ... ok
+test_vf14_passageiro_ve_so_as_proprias_reservas (sire.tests.test_cenarios_vf.Reservas.test_vf14_passageiro_ve_so_as_proprias_reservas) ... ok
+test_data_de_nascimento_e_gravada_no_perfil (sire.tests.test_conta.CadastroComNascimentoEAceite.test_data_de_nascimento_e_gravada_no_perfil) ... ok
+test_data_de_nascimento_e_obrigatoria (sire.tests.test_conta.CadastroComNascimentoEAceite.test_data_de_nascimento_e_obrigatoria) ... ok
+test_data_implausivel_e_recusada (sire.tests.test_conta.CadastroComNascimentoEAceite.test_data_implausivel_e_recusada) ... ok
+test_data_no_futuro_e_recusada (sire.tests.test_conta.CadastroComNascimentoEAceite.test_data_no_futuro_e_recusada) ... ok
+test_formulario_aponta_para_o_aviso_de_privacidade (sire.tests.test_conta.CadastroComNascimentoEAceite.test_formulario_aponta_para_o_aviso_de_privacidade) ... ok
+test_sem_aceite_do_aviso_de_privacidade_nao_cadastra (sire.tests.test_conta.CadastroComNascimentoEAceite.test_sem_aceite_do_aviso_de_privacidade_nao_cadastra) ... ok
+test_conta_compartilhada_nao_troca_senha (sire.tests.test_conta.MinhaContaETrocaDeSenha.test_conta_compartilhada_nao_troca_senha) ... ok
+test_minha_conta_exige_login (sire.tests.test_conta.MinhaContaETrocaDeSenha.test_minha_conta_exige_login) ... ok
+test_minha_conta_mostra_os_proprios_dados (sire.tests.test_conta.MinhaContaETrocaDeSenha.test_minha_conta_mostra_os_proprios_dados) ... ok
+test_senha_fraca_e_recusada (sire.tests.test_conta.MinhaContaETrocaDeSenha.test_senha_fraca_e_recusada) ... ok
+test_troca_de_senha_exige_a_senha_atual (sire.tests.test_conta.MinhaContaETrocaDeSenha.test_troca_de_senha_exige_a_senha_atual) ... ok
+test_troca_de_senha_muda_a_senha_e_o_codigo (sire.tests.test_conta.MinhaContaETrocaDeSenha.test_troca_de_senha_muda_a_senha_e_o_codigo) ... ok
+test_paginas_com_senha_carregam_o_script (sire.tests.test_conta.MostrarSenha.test_paginas_com_senha_carregam_o_script) ... ok
+test_script_existe_e_nao_envia_o_formulario (sire.tests.test_conta.MostrarSenha.test_script_existe_e_nao_envia_o_formulario) ... ok
+test_agente_ve_nascimento_dos_passageiros_da_propria_excursao (sire.tests.test_conta.NascimentoNaListaDoAgente.test_agente_ve_nascimento_dos_passageiros_da_propria_excursao) ... ok
+test_aviso_e_publico_e_descreve_os_dados (sire.tests.test_conta.Privacidade.test_aviso_e_publico_e_descreve_os_dados) ... ok
+test_rodape_leva_ao_aviso (sire.tests.test_conta.Privacidade.test_rodape_leva_ao_aviso) ... ok
+test_agente_define_categoria (sire.tests.test_filtros_destinos.FiltrosDestinos.test_agente_define_categoria) ... ok
+test_busca_livre_antiga (sire.tests.test_filtros_destinos.FiltrosDestinos.test_busca_livre_antiga) ... ok
+test_categoria_e_preco_combinados (sire.tests.test_filtros_destinos.FiltrosDestinos.test_categoria_e_preco_combinados) ... ok
+test_categoria_opcional_e_sem_expor_rascunhos (sire.tests.test_filtros_destinos.FiltrosDestinos.test_categoria_opcional_e_sem_expor_rascunhos) ... ok
+test_destino_padronizado_filtra_grafia_legada (sire.tests.test_filtros_destinos.FiltrosDestinos.test_destino_padronizado_filtra_grafia_legada) ... ok
+test_destino_sem_viagens (sire.tests.test_filtros_destinos.FiltrosDestinos.test_destino_sem_viagens) ... ok
+test_filtro_invalido_nao_expoe_dados (sire.tests.test_filtros_destinos.FiltrosDestinos.test_filtro_invalido_nao_expoe_dados) ... ok
+test_filtros_combinados (sire.tests.test_filtros_destinos.FiltrosDestinos.test_filtros_combinados) ... ok
+test_lista_preserva_legado_e_oculta_rascunhos (sire.tests.test_filtros_destinos.FiltrosDestinos.test_lista_preserva_legado_e_oculta_rascunhos) ... ok
+test_ordena_preco (sire.tests.test_filtros_destinos.FiltrosDestinos.test_ordena_preco) ... ok
+test_padronizacao_sem_perder_destino_personalizado (sire.tests.test_filtros_destinos.FiltrosDestinos.test_padronizacao_sem_perder_destino_personalizado) ... ok
+test_preco_invalido_e_categoria_invalida (sire.tests.test_filtros_destinos.FiltrosDestinos.test_preco_invalido_e_categoria_invalida) ... ok
+test_tipo_bate_volta_ou_hospedagem (sire.tests.test_filtros_destinos.FiltrosDestinos.test_tipo_bate_volta_ou_hospedagem) ... ok
+test_arquivo_grande_e_recusado_pelo_tamanho (sire.tests.test_fotos_arquivo_recusado.ArquivoRecusado.test_arquivo_grande_e_recusado_pelo_tamanho) ... ok
+test_campo_so_oferece_imagens_e_carrega_o_aviso (sire.tests.test_fotos_arquivo_recusado.ArquivoRecusado.test_campo_so_oferece_imagens_e_carrega_o_aviso) ... ok
+test_script_avisa_video_e_tamanho_antes_de_enviar (sire.tests.test_fotos_arquivo_recusado.ArquivoRecusado.test_script_avisa_video_e_tamanho_antes_de_enviar) ... ok
+test_video_pequeno_e_recusado_sem_chamar_o_drive (sire.tests.test_fotos_arquivo_recusado.ArquivoRecusado.test_video_pequeno_e_recusado_sem_chamar_o_drive) ... ok
+test_agencias_existentes_continuam_aprovadas (sire.tests.test_lista_e_aprovacao.CadastroEAprovacaoDeAgencia.test_agencias_existentes_continuam_aprovadas) ... ok
+test_catalogo_esconde_agencia_nao_aprovada (sire.tests.test_lista_e_aprovacao.CadastroEAprovacaoDeAgencia.test_catalogo_esconde_agencia_nao_aprovada) ... ok
+test_cnpj_invalido_ou_repetido (sire.tests.test_lista_e_aprovacao.CadastroEAprovacaoDeAgencia.test_cnpj_invalido_ou_repetido) ... ok
+test_fluxo_completo_cadastro_analise_correcao_e_aprovacao (sire.tests.test_lista_e_aprovacao.CadastroEAprovacaoDeAgencia.test_fluxo_completo_cadastro_analise_correcao_e_aprovacao) ... ok
+test_gerar_cpf_de_teste_tem_digitos_validos (sire.tests.test_lista_e_aprovacao.CadastroEAprovacaoDeAgencia.test_gerar_cpf_de_teste_tem_digitos_validos) ... ok
+test_so_administrador_analisa_e_cada_agencia_baixa_os_seus (sire.tests.test_lista_e_aprovacao.CadastroEAprovacaoDeAgencia.test_so_administrador_analisa_e_cada_agencia_baixa_os_seus) ... ok
+test_nao_repete_documento_de_outra_vaga (sire.tests.test_lista_e_aprovacao.CompletarDadosDoViajante.test_nao_repete_documento_de_outra_vaga) ... ok
+test_reserva_antiga_mostra_aviso_e_e_completada (sire.tests.test_lista_e_aprovacao.CompletarDadosDoViajante.test_reserva_antiga_mostra_aviso_e_e_completada) ... ok
+test_so_o_dono_e_so_antes_da_viagem (sire.tests.test_lista_e_aprovacao.CompletarDadosDoViajante.test_so_o_dono_e_so_antes_da_viagem) ... ok
+test_arquivo_que_nao_e_pdf_ou_imagem_e_recusado (sire.tests.test_lista_e_aprovacao.ListaOficial.test_arquivo_que_nao_e_pdf_ou_imagem_e_recusado) ... ok
+test_comprovacao_fica_desatualizada_quando_a_lista_muda (sire.tests.test_lista_e_aprovacao.ListaOficial.test_comprovacao_fica_desatualizada_quando_a_lista_muda) ... ok
+test_csv_abre_no_excel (sire.tests.test_lista_e_aprovacao.ListaOficial.test_csv_abre_no_excel) ... ok
+test_lista_mostra_documentos_e_marca_pendencias (sire.tests.test_lista_e_aprovacao.ListaOficial.test_lista_mostra_documentos_e_marca_pendencias) ... ok
+test_outra_agencia_nao_ve_a_lista (sire.tests.test_lista_e_aprovacao.ListaOficial.test_outra_agencia_nao_ve_a_lista) ... ok
+test_nomes_iguais_em_grafias_diferentes_exigem_grafia_exata (sire.tests.test_login.LoginSemDistincaoDeMaiusculas.test_nomes_iguais_em_grafias_diferentes_exigem_grafia_exata) ... ok
+test_senha_continua_distinguindo_maiusculas (sire.tests.test_login.LoginSemDistincaoDeMaiusculas.test_senha_continua_distinguindo_maiusculas) ... ok
+test_senha_errada_e_recusada_com_mensagem_unica (sire.tests.test_login.LoginSemDistincaoDeMaiusculas.test_senha_errada_e_recusada_com_mensagem_unica) ... ok
+test_tres_grafias_entram_na_mesma_conta (sire.tests.test_login.LoginSemDistincaoDeMaiusculas.test_tres_grafias_entram_na_mesma_conta) ... ok
+test_usuario_inexistente_recebe_a_mesma_mensagem (sire.tests.test_login.LoginSemDistincaoDeMaiusculas.test_usuario_inexistente_recebe_a_mesma_mensagem) ... ok
+test_aviso_explica_o_armazenamento_das_fotos (sire.tests.test_privacidade_fotos.AvisoDasFotos.test_aviso_explica_o_armazenamento_das_fotos) ... ok
+test_jpeg_enviado_ao_drive_nao_tem_exif_nem_localizacao (sire.tests.test_privacidade_fotos.MetadadosRemovidos.test_jpeg_enviado_ao_drive_nao_tem_exif_nem_localizacao) ... ok
+test_original_tem_localizacao (sire.tests.test_privacidade_fotos.MetadadosRemovidos.test_original_tem_localizacao) ... ok
+test_email_e_gravado_em_minusculas_e_nao_se_repete (sire.tests.test_recuperacao.CadastroComEmail.test_email_e_gravado_em_minusculas_e_nao_se_repete) ... ok
+test_email_e_obrigatorio (sire.tests.test_recuperacao.CadastroComEmail.test_email_e_obrigatorio) ... ok
+test_cadastro_mostra_o_codigo_da_conta (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_cadastro_mostra_o_codigo_da_conta) ... ok
+test_codigo_de_uma_conta_nao_abre_outra (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_codigo_de_uma_conta_nao_abre_outra) ... [sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+ok
+test_codigo_nao_e_gravado_no_banco_nem_na_sessao (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_codigo_nao_e_gravado_no_banco_nem_na_sessao) ... ok
+test_conta_autenticada_consulta_o_proprio_codigo (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_conta_autenticada_consulta_o_proprio_codigo) ... ok
+test_contas_compartilhadas_da_banca_ficam_fora (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_contas_compartilhadas_da_banca_ficam_fora) ... [sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+ok
+test_limite_de_tentativas_bloqueia_ate_o_codigo_certo (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_limite_de_tentativas_bloqueia_ate_o_codigo_certo) ... [sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] WARNING Recuperação por código: limite de tentativas atingido.
+ok
+test_mensagem_nao_revela_se_o_usuario_existe (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_mensagem_nao_revela_se_o_usuario_existe) ... [sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+ok
+test_recuperacao_valida_troca_a_senha_e_o_codigo (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_recuperacao_valida_troca_a_senha_e_o_codigo) ... [sire.recuperacao] INFO Recuperação por código: senha redefinida.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+ok
+test_tentativas_invalidas_nao_trocam_a_senha (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_tentativas_invalidas_nao_trocam_a_senha) ... [sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+ok
+test_troca_de_senha_encerra_sessoes_abertas (sire.tests.test_recuperacao.CodigoDeRecuperacao.test_troca_de_senha_encerra_sessoes_abertas) ... [sire.recuperacao] INFO Recuperação por código: senha redefinida.
+ok
+test_contas_compartilhadas_nao_recebem_link (sire.tests.test_recuperacao.RecuperacaoPorEmail.test_contas_compartilhadas_nao_recebem_link) ... [sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 0.
+ok
+test_limite_de_pedidos_por_email (sire.tests.test_recuperacao.RecuperacaoPorEmail.test_limite_de_pedidos_por_email) ... [sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] WARNING Recuperação de senha: limite de pedidos atingido.
+[sire.recuperacao] WARNING Recuperação de senha: limite de pedidos atingido.
+[sire.recuperacao] WARNING Recuperação de senha: limite de pedidos atingido.
+ok
+test_link_redefine_a_senha_e_nao_pode_ser_reutilizado (sire.tests.test_recuperacao.RecuperacaoPorEmail.test_link_redefine_a_senha_e_nao_pode_ser_reutilizado) ... [sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+ok
+test_resposta_e_a_mesma_para_email_inexistente (sire.tests.test_recuperacao.RecuperacaoPorEmail.test_resposta_e_a_mesma_para_email_inexistente) ... [sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 0.
+ok
+test_esqueci_minha_senha_leva_ao_codigo (sire.tests.test_recuperacao.RecuperacaoPorEmailDesativada.test_esqueci_minha_senha_leva_ao_codigo) ... ok
+test_sem_provedor_configurado_o_envio_fica_indisponivel (sire.tests.test_recuperacao.RecuperacaoPorEmailDesativada.test_sem_provedor_configurado_o_envio_fica_indisponivel) ... ok
+test_estado_vazio (sire.tests.test_reservas_recentes.TestReservasRecentes.test_estado_vazio) ... ok
+test_filtro_alheio_ou_invalido (sire.tests.test_reservas_recentes.TestReservasRecentes.test_filtro_alheio_ou_invalido) ... ok
+test_filtro_por_viagem (sire.tests.test_reservas_recentes.TestReservasRecentes.test_filtro_por_viagem) ... ok
+test_links_na_conta_e_area_agente (sire.tests.test_reservas_recentes.TestReservasRecentes.test_links_na_conta_e_area_agente) ... ok
+test_ordem_e_isolamento (sire.tests.test_reservas_recentes.TestReservasRecentes.test_ordem_e_isolamento) ... ok
+test_paginacao_preserva_filtro (sire.tests.test_reservas_recentes.TestReservasRecentes.test_paginacao_preserva_filtro) ... ok
+test_passageiro_nao_autorizado (sire.tests.test_reservas_recentes.TestReservasRecentes.test_passageiro_nao_autorizado) ... ok
+test_visitante_precisa_login (sire.tests.test_reservas_recentes.TestReservasRecentes.test_visitante_precisa_login) ... ok
+test_agente_nao_tem_abas_de_passageiro (sire.tests.test_viajantes_favoritos.AbasDaConta.test_agente_nao_tem_abas_de_passageiro) ... ok
+test_reservas_e_favoritos_ficam_dentro_de_minha_conta (sire.tests.test_viajantes_favoritos.AbasDaConta.test_reservas_e_favoritos_ficam_dentro_de_minha_conta) ... ok
+test_acompanhante_pode_ter_so_rg_ou_so_cpf (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_acompanhante_pode_ter_so_rg_ou_so_cpf) ... ok
+test_agente_ve_lista_de_embarque_completa (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_agente_ve_lista_de_embarque_completa) ... ok
+test_campos_obrigatorios_e_data_futura (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_campos_obrigatorios_e_data_futura) ... ok
+test_comprador_precisa_de_rg_com_orgao_e_cpf (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_comprador_precisa_de_rg_com_orgao_e_cpf) ... ok
+test_cpf_validado_e_guardado_sem_pontuacao (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_cpf_validado_e_guardado_sem_pontuacao) ... ok
+test_mesmo_documento_em_outra_excursao_e_permitido (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_mesmo_documento_em_outra_excursao_e_permitido) ... ok
+test_mesmo_rg_ou_mesmo_cpf_nao_ocupa_duas_vagas (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_mesmo_rg_ou_mesmo_cpf_nao_ocupa_duas_vagas) ... ok
+test_minhas_reservas_mostra_documentos_mascarados (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_minhas_reservas_mostra_documentos_mascarados) ... ok
+test_primeira_vaga_sugere_dados_da_conta_e_segunda_pede_acompanhante (sire.tests.test_viajantes_favoritos.DadosDoViajante.test_primeira_vaga_sugere_dados_da_conta_e_segunda_pede_acompanhante) ... ok
+test_cada_um_ve_so_os_seus (sire.tests.test_viajantes_favoritos.Favoritos.test_cada_um_ve_so_os_seus) ... ok
+test_coracao_salva_e_remove (sire.tests.test_viajantes_favoritos.Favoritos.test_coracao_salva_e_remove) ... ok
+test_next_externo_e_ignorado (sire.tests.test_viajantes_favoritos.Favoritos.test_next_externo_e_ignorado) ... ok
+test_rascunho_nao_pode_ser_favoritado (sire.tests.test_viajantes_favoritos.Favoritos.test_rascunho_nao_pode_ser_favoritado) ... ok
+test_so_aceita_post_e_passageiro (sire.tests.test_viajantes_favoritos.Favoritos.test_so_aceita_post_e_passageiro) ... ok
+test_visitante_ve_coracao_que_leva_ao_login (sire.tests.test_viajantes_favoritos.Favoritos.test_visitante_ve_coracao_que_leva_ao_login) ... ok
+test_foto_16_dois_uploads_mesma_vaga_nao_criam_setima (sire.test_fotos_regressao.FotoConcorrenciaPostgreSQL.test_foto_16_dois_uploads_mesma_vaga_nao_criam_setima) ... ok
+test_so_um_de_cinco_leva_a_mesma_poltrona (sire.tests.test_assentos.MesmaPoltronaAoMesmoTempo.test_so_um_de_cinco_leva_a_mesma_poltrona) ... ok
+test_a_dois_passageiros_disputam_a_ultima_vaga (sire.tests.test_concorrencia.ReservasSimultaneas.test_a_dois_passageiros_disputam_a_ultima_vaga) ... ok
+test_b_dez_passageiros_disputam_tres_vagas (sire.tests.test_concorrencia.ReservasSimultaneas.test_b_dez_passageiros_disputam_tres_vagas) ... ok
+test_conferir_grupo_recusa_vinculo_chave_extra_ou_vazia (sire.tests.test_oauth_drive.OAuthDriveTests.test_conferir_grupo_recusa_vinculo_chave_extra_ou_vazia) ... ok
+test_conferir_grupo_sem_expor_valores (sire.tests.test_oauth_drive.OAuthDriveTests.test_conferir_grupo_sem_expor_valores) ... ok
+test_demo_protegida (sire.tests.test_oauth_drive.OAuthDriveTests.test_demo_protegida) ... ok
+test_env_individual_sem_saida (sire.tests.test_oauth_drive.OAuthDriveTests.test_env_individual_sem_saida) ... ok
+test_formato_recusa_valor_trocado_sem_exibir (sire.tests.test_oauth_drive.OAuthDriveTests.test_formato_recusa_valor_trocado_sem_exibir) ... ok
+test_grupo_rejeita_segredos_extras_antes_da_rede (sire.tests.test_oauth_drive.OAuthDriveTests.test_grupo_rejeita_segredos_extras_antes_da_rede) ... ok
+test_grupo_sem_vinculo_nem_credenciais_extras (sire.tests.test_oauth_drive.OAuthDriveTests.test_grupo_sem_vinculo_nem_credenciais_extras) ... ok
+test_id_invalido_nao_faz_rede (sire.tests.test_oauth_drive.OAuthDriveTests.test_id_invalido_nao_faz_rede) ... ok
+test_lista_somente_grupos_do_drive (sire.tests.test_oauth_drive.OAuthDriveTests.test_lista_somente_grupos_do_drive) ... ok
+test_renovacao_le_cliente_do_grupo_sem_exibir (sire.tests.test_oauth_drive.OAuthDriveTests.test_renovacao_le_cliente_do_grupo_sem_exibir) ... ok
+test_renovacao_recusa_grupo_vinculado_ou_ambiguo (sire.tests.test_oauth_drive.OAuthDriveTests.test_renovacao_recusa_grupo_vinculado_ou_ambiguo) ... ok
+test_renovacao_troca_somente_o_refresh_token (sire.tests.test_oauth_drive.OAuthDriveTests.test_renovacao_troca_somente_o_refresh_token) ... ok
+test_scope_exato (sire.tests.test_oauth_drive.OAuthDriveTests.test_scope_exato) ... ok
+test_sem_refresh_token (sire.tests.test_oauth_drive.OAuthDriveTests.test_sem_refresh_token) ... ok
+test_sem_terminal_seguro_interrompe (sire.tests.test_oauth_drive.OAuthDriveTests.test_sem_terminal_seguro_interrompe) ... ok
+test_workspace_errado_impede_gravacao (sire.tests.test_oauth_drive.OAuthDriveTests.test_workspace_errado_impede_gravacao) ... ok
+
+======================================================================
+FAIL: test_segunda_execucao_nao_duplica_nem_altera (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_segunda_execucao_nao_duplica_nem_altera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7d5b70c9f5e0/sire-documentacao/sire/tests/test_carregar_portfolio.py", line 51, in test_segunda_execucao_nao_duplica_nem_altera
+    self.assertEqual(primeira.valor, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('419.90') != 1
+
+----------------------------------------------------------------------
+Ran 198 tests in 9.207s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('test_sire_verificacao')...
+ OK
+System check identified no issues (0 silenced).

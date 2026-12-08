@@ -1,0 +1,317 @@
+{
+  "nota": "Registro das substituições textuais desta revisão; há alterações sucessivas sobre o mesmo trecho. A posição no documento não é usada como identificador estável. Acréscimos de apêndices, estilos e paginação estão descritos em REVISAO_ETAPA3.md.",
+  "alteracoes": [
+    {
+      "antes": "A organização de excursões rodoviárias envolve o cadastro das viagens, a divulgação, o atendimento e o controle das reservas e dos embarques. A autora administra uma agência de excursões na região de Sertãozinho (SP), experiência que motivou a proposta de uma plataforma própria para integrar parte desse fluxo. A digitalização do turismo pode apoiar esses processos, mas sua adoção envolve decisões de escopo, integração e gestão (Milojković; Milojković; Milojković, 2024). Neste trabalho, apresenta-se o projeto de Engenharia de Software do Sistema de Reserva de Excursões (SIRE) e a implementação de um recorte funcional.",
+      "depois": "A organização de uma excursão exige manter relacionadas as informações da viagem, as vagas disponíveis, os passageiros e os pontos de embarque. Na experiência profissional da autora, que administra uma agência na região de Sertãozinho (SP), essas atividades utilizam sistemas especializados, planilhas e ferramentas de comunicação. Esse contexto motivou a proposta do Sistema de Reserva de Excursões (SIRE), destinado a reunir parte desse fluxo em uma aplicação web."
+    },
+    {
+      "antes": "A organização de informações sobre excursões, embarques e reservas constitui o problema operacional delimitado neste estudo. O SIRE propõe uma plataforma multiagência em que o agente cadastra a excursão e os embarques e publica a oferta; o passageiro consulta o catálogo, escolhe uma viagem e um embarque, confirma a reserva e consulta seus registros. O agente acompanha as reservas de sua agência. O objetivo acadêmico é desenvolver e verificar esse recorte da visão de produto; não foram medidas perdas financeiras ou taxas de overbooking na agência.",
+      "depois": "No SIRE, diferentes agências podem divulgar excursões em um catálogo comum. O agente cadastra a viagem e seus embarques e acompanha as reservas da agência à qual pertence. O passageiro consulta as opções, seleciona o embarque e registra sua reserva. Para representar esse funcionamento, foi necessário definir tanto as ações disponíveis quanto suas restrições: quem pode acessar cada informação, em quais condições uma excursão pode ser publicada e como a capacidade deve ser respeitada."
+    },
+    {
+      "antes": "A Engenharia de Requisitos orientou o levantamento das necessidades, a definição das regras de negócio e a distinção entre requisitos funcionais e não funcionais. Esses registros fundamentaram os modelos e os critérios de verificação do protótipo.",
+      "depois": "Essas definições também orientaram o desenvolvimento assistido por inteligência artificial. ChatGPT, Codex e Claude Code participaram da elaboração e revisão de documentos, do código e de verificações técnicas. A participação dessas ferramentas levou o trabalho a examinar, além do funcionamento do protótipo, como relacionar o que foi especificado às alterações produzidas e aos resultados observados."
+    },
+    {
+      "antes": "A modelagem comportamental foi registrada por meio de diagrama e especificações de casos de uso, com atores, fluxos principais, alternativas e exceções. A notação UML permitiu relacionar as interações previstas com o recorte funcional.",
+      "depois": "Para acompanhar essa relação, o projeto reuniu requisitos, regras de negócio, especificações de casos de uso, modelos de dados e registros de implementação. O histórico de versões permite localizar mudanças no código, enquanto os procedimentos de teste confrontam o comportamento esperado com o obtido. Neste trabalho, rastreabilidade significa manter identificáveis essas relações entre necessidade, especificação, alteração e verificação."
+    },
+    {
+      "antes": "O diagrama de classes e o modelo relacional documentam as entidades, os atributos e os relacionamentos do domínio. Sua materialização foi realizada no Django por modelos, ORM e migrations, sem geração automática de código a partir dos diagramas.",
+      "depois": "O desenvolvimento foi organizado em iterações inspiradas no Modelo Espiral. A referência original, denominada ER-SIRE 2.1, delimitou 14 casos de uso, três atores e seis entidades de domínio. Nesse recorte, a reserva corresponde a uma vaga da excursão e a um ponto de embarque; a proposta inicial de escolher poltronas foi retirada durante o refinamento. Incrementos posteriores acrescentaram outras funções e são identificados separadamente para preservar a compreensão da entrega original."
+    },
+    {
+      "antes": "Na proposta parcial, a reserva previa o controle de poltronas específicas. No refinamento de escopo, a ER-SIRE 2.1 passou a tratar a reserva como uma vaga vinculada à capacidade da excursão e ao ponto de embarque selecionado. A implementação inicial materializou os modelos em um protótipo web em Python e Django com SQLite. A demonstração posterior passou a utilizar PostgreSQL e hospedagem no Render. A primeira iteração concentrou-se na compreensão do domínio, na especificação e na modelagem; a segunda reuniu o refinamento do escopo, a programação e a verificação funcional. O recorte implementado contempla catálogo, gestão de excursões e embarques, reserva por passageiro e consultas da agência. A disponibilidade é calculada a partir da capacidade e das reservas; não há escolha de poltrona.",
+      "depois": "O propósito do trabalho é desenvolver o protótipo e analisar esse processo assistido por IA a partir dos registros preservados. A contribuição consiste em apresentar uma sequência examinável de decisões, alterações e verificações aplicada a um problema de excursões rodoviárias. A análise utiliza episódios documentados do projeto e explicita lacunas e limites; seus resultados não constituem uma comparação experimental de ferramentas de IA."
+    },
+    {
+      "antes": "O texto apresenta o problema e os objetivos, a fundamentação teórica, a metodologia de desenvolvimento, os resultados funcionais e suas limitações, seguidos das considerações finais.",
+      "depois": "A monografia apresenta o problema e os objetivos, os fundamentos utilizados, os procedimentos de desenvolvimento e análise, os resultados e as conclusões. Os apêndices reúnem a documentação técnica necessária à consulta das especificações e ao entendimento dos procedimentos, permitindo acompanhar o encadeamento descrito no texto."
+    },
+    {
+      "antes": "Na operação que motivou o SIRE, o cadastro das excursões, a divulgação em redes sociais, o atendimento e o controle dos passageiros utilizam sistemas especializados, planilhas e ferramentas de comunicação. A análise documental identificou informações como destino, datas, valor, capacidade, embarques e passageiros em diferentes registros. A necessidade de manter esses dados coerentes motivou o fluxo integrado do protótipo. A literatura contextualiza a transformação digital do setor (Tang, 2023; Silva et al., 2023; Milojković; Milojković; Milojković, 2024).",
+      "depois": "O problema operacional que motivou o SIRE foi delimitado pela necessidade de manter coerentes as informações de excursões, embarques e reservas e de separar os dados acessíveis a cada passageiro e agência. A experiência da autora e os documentos do domínio serviram à definição desse recorte. A aplicação foi construída para materializar suas regras em um protótipo verificável."
+    },
+    {
+      "antes": "No recorte estudado, o desafio consiste em manter coerência entre informações da excursão, pontos de embarque, capacidade e reservas, respeitando os papéis de Passageiro e Agente e a vinculação de cada agência aos seus dados. A pesquisa investiga como representar essas regras em requisitos e modelos e verificar sua implementação em cenários funcionais. Não se parte da premissa de inexistência de sistemas comerciais, nem se pretende comprovar redução de erros ou custos sem uma medição comparativa.",
+      "depois": "Durante o desenvolvimento assistido por IA, o desafio de análise passou a incluir a relação entre especificação e mudança: identificar qual necessidade originou uma alteração, quais documentos a orientaram, o que foi modificado e quais evidências permitem conferir o resultado. O histórico disponível permite estudar episódios do SIRE, respeitando as diferenças de data, versão e ambiente e reconhecendo os registros que não foram preservados."
+    },
+    {
+      "antes": "O problema de pesquisa é: como especificar, modelar e implementar um protótipo de reserva de excursões rodoviárias que mantenha rastreabilidade entre requisitos, estrutura de dados e comportamentos funcionais observáveis?",
+      "depois": "A questão central é: como requisitos, casos de uso, controle de versões e testes foram articulados no desenvolvimento assistido por IA do SIRE, e quais evidências permitem verificar a correspondência entre o comportamento especificado e o observado?"
+    },
+    {
+      "antes": "A partir da delimitação do problema técnico central, formulam-se as seguintes indagações específicas que norteiam a execução das etapas de engenharia deste estudo:",
+      "depois": "A questão central é desdobrada em quatro perguntas, que relacionam a especificação do sistema à análise de seu desenvolvimento:"
+    },
+    {
+      "antes": "QP1: Quais requisitos e regras de negócio delimitam o catálogo, a gestão de excursões e a reserva no recorte ER-SIRE 2.1?",
+      "depois": "QP1: Quais necessidades e regras definem o recorte original do SIRE e como foram representadas em requisitos, casos de uso e modelos?"
+    },
+    {
+      "antes": "QP2: Como representar as interações dos atores Visitante, Passageiro e Agente em casos de uso e suas especificações?",
+      "depois": "QP2: Como a documentação, as solicitações disponíveis e o histórico de versões permitem acompanhar a participação da IA nas alterações selecionadas?"
+    },
+    {
+      "antes": "QP3: Como organizar as seis entidades e seus relacionamentos para persistir excursões, embarques e reservas e separar os dados consultados pelos usuários?",
+      "depois": "QP3: Quais verificações permitem confrontar essas alterações com as regras especificadas, incluindo disponibilidade e autorização de acesso?"
+    },
+    {
+      "antes": "QP4: Quais evidências funcionais permitem confrontar o protótipo com os requisitos selecionados e quais limitações permanecem após essa verificação?",
+      "depois": "QP4: Quais relações e lacunas são identificadas entre especificação, implementação e evidências, e quais limites elas impõem à reprodução e às conclusões?"
+    },
+    {
+      "antes": "A justificativa operacional decorre da necessidade de organizar catálogo, embarques e reservas em um fluxo definido. Os beneficiários previstos são passageiros que pesquisam excursões e agentes responsáveis pela organização das viagens. A experiência regional da autora orientou a definição desse recorte, sem demonstrar que as mesmas condições se repetem em todas as agências (Tang, 2023; Milojković; Milojković; Milojković, 2024).",
+      "depois": "A motivação operacional do trabalho decorre da experiência da autora na organização de excursões. Esse conhecimento permitiu selecionar um fluxo concreto de cadastro, publicação, embarque e reserva e estabelecer exemplos verificáveis. O estudo permanece situado nesse contexto, sem presumir que ele represente todas as agências de turismo."
+    },
+    {
+      "antes": "A justificativa científica está na aplicação articulada da Engenharia de Requisitos, da modelagem e da verificação de software a um problema de domínio. A explicitação de regras e fluxos permite comparar o comportamento pretendido com o comportamento observado, reduzindo ambiguidades na análise do resultado (Pressman, 2011; Sommerville, 2011).",
+      "depois": "A relevância acadêmica da proposta está em examinar conjuntamente a especificação, o desenvolvimento assistido por IA e a verificação de um sistema executável. A documentação tem função de referência para a análise: permite comparar as regras declaradas, as mudanças registradas e os resultados dos testes. Seu valor é discutido com base nos episódios preservados do SIRE."
+    },
+    {
+      "antes": "A justificativa tecnológica está na materialização dessa especificação em uma aplicação web executável e na manutenção de vínculos entre os artefatos. O resultado inclui documentação, modelos, código e registros funcionais. A utilidade operacional demonstrada restringe-se aos fluxos executados com dados fictícios; não foi realizada implantação comercial nem estudo comparativo de produtividade.",
+      "depois": "A implementação fornece a aplicação na qual essas relações podem ser examinadas. Modelos, código, versões e procedimentos formam um conjunto que pode ser consultado e parcialmente reexecutado com dados fictícios. A análise distingue a reprodução dos testes da geração de novas respostas de IA e explicita as dependências e os registros ausentes."
+    },
+    {
+      "antes": "Os objetivos delimitam a especificação, a construção e a verificação de um protótipo acadêmico.",
+      "depois": "Os objetivos abrangem a construção do protótipo e a análise documentada de seu desenvolvimento assistido por IA."
+    },
+    {
+      "antes": "Desenvolver o projeto de engenharia de software, a especificação técnica e um protótipo funcional do Sistema de Reserva de Excursões (SIRE), compreendendo desde a análise de requisitos e modelagem estrutural até a implementação de suas regras de negócio fundamentais.",
+      "depois": "Desenvolver o protótipo SIRE e analisar seu processo de desenvolvimento assistido por inteligência artificial, relacionando requisitos, casos de uso, alterações de código e evidências de verificação."
+    },
+    {
+      "antes": "Elicitar, classificar e documentar os requisitos funcionais e não funcionais do sistema, estabelecendo a visão geral do produto;",
+      "depois": "Identificar e documentar as necessidades, os requisitos e as regras de negócio que delimitam o recorte original do SIRE;"
+    },
+    {
+      "antes": "Elaborar o Diagrama de Casos de Uso para delimitar as fronteiras da aplicação e os papéis dos atores envolvidos;",
+      "depois": "Representar as interações e a estrutura do sistema por meio de casos de uso, suas especificações e modelos de dados;"
+    },
+    {
+      "antes": "Construir a Especificação de Casos de Uso, detalhando os fluxos principais, alternativos e de exceção das funcionalidades mapeadas;",
+      "depois": "Implementar e manter um protótipo executável a partir dessas especificações, identificando os incrementos posteriores à entrega original;"
+    },
+    {
+      "antes": "Desenvolver o Diagrama de Classes para estabelecer a organização estática, os atributos, os métodos e os relacionamentos lógicos das entidades do sistema;",
+      "depois": "Selecionar episódios documentados do desenvolvimento assistido por IA e relacionar as solicitações disponíveis, as alterações e as revisões registradas;"
+    },
+    {
+      "antes": "Projetar o modelo físico do banco de dados relacional para viabilizar a persistência e a integridade dos dados operacionais da aplicação;",
+      "depois": "Verificar os comportamentos selecionados por procedimentos funcionais, de concorrência e de segurança delimitados, registrando versão, ambiente e evidências;"
+    },
+    {
+      "antes": "Codificar e construir o protótipo funcional da aplicação com base nos artefatos lógicos e estruturais previamente especificados;",
+      "depois": "Organizar as especificações, os registros de versões e os procedimentos necessários à consulta e à reprodução das verificações;"
+    },
+    {
+      "antes": "Verificar o protótipo por meio dos cenários funcionais VF01–VF16, registrando resultados esperados, observados, evidências e limites da cobertura.",
+      "depois": "Analisar a correspondência entre especificação, código e resultados, explicitando as lacunas do histórico e os limites das conclusões."
+    },
+    {
+      "antes": "O capítulo descreve a classificação da pesquisa, os ciclos de desenvolvimento inspirados no Modelo Espiral, as fontes de elicitação, as tecnologias e a implementação do SIRE. Cada procedimento é relacionado aos artefatos e evidências disponíveis.",
+      "depois": "Este capítulo descreve as fontes do domínio, os ciclos de desenvolvimento do SIRE e os procedimentos empregados para relacionar especificação, alterações assistidas por IA e verificações. A análise diferencia os registros produzidos durante o desenvolvimento das interpretações documentais posteriores."
+    },
+    {
+      "antes": "Quanto à abordagem, a pesquisa é predominantemente qualitativa, pois interpreta necessidades, regras e fluxos do domínio. Os resultados funcionais são apresentados por cenário e por contagem de conformidades, sem inferência estatística. A execução com dados fictícios não constitui avaliação populacional de usuários.",
+      "depois": "A abordagem é predominantemente qualitativa: as necessidades, decisões e alterações são examinadas nos documentos e no histórico do SIRE. As contagens dos testes descrevem cenários e condições particulares. Não se utiliza inferência estatística para generalizar os resultados a outros sistemas ou estabelecer superioridade de uma ferramenta de IA."
+    },
+    {
+      "antes": "Quanto aos procedimentos, o trabalho examina o domínio operacional de uma agência conhecido pela autora e desenvolve um protótipo aplicado a esse contexto. As fontes de elicitação incluem experiência profissional, entrevista e análise documental. A posição da autora como participante do domínio facilita o levantamento, mas também limita a independência da avaliação e a generalização para outras agências.",
+      "depois": "Quanto aos procedimentos, o trabalho desenvolve uma aplicação situada no domínio profissional da autora e realiza análise documental de seu processo. A elicitação utiliza a experiência profissional, documentos e um registro de entrevista. A análise da participação de IA utiliza episódios selecionados por relevância e disponibilidade de registro. A atuação da autora no domínio facilita a interpretação das necessidades, mas limita a independência da avaliação e a generalização das conclusões."
+    },
+    {
+      "antes": "Este trabalho apresenta o desenvolvimento do projeto de Engenharia de Software do Sistema de Reserva de Excursões (SIRE), uma plataforma web multiagência voltada ao turismo rodoviário. A partir da experiência da autora na gestão de uma agência de excursões, da análise documental e de um registro de entrevista, foram definidos requisitos, regras de negócio e modelos do sistema. O desenvolvimento foi organizado em iterações inspiradas no Modelo Espiral. O protótipo contempla 14 casos de uso, três atores e seis entidades de domínio na baseline ER-SIRE 2.1. Utilizou-se Python, Django e SQLite na implementação inicial, com posterior adoção de PostgreSQL e disponibilização de uma demonstração no Render. Foram verificados 16 cenários funcionais por HTTP, complementados por capturas de tela e testes automatizados. Os ensaios controlados de concorrência no PostgreSQL confirmaram o respeito à capacidade das excursões nos cenários executados. Também foram incorporadas melhorias no catálogo, na ficha da excursão e na orientação de uso. A contribuição do trabalho é a documentação rastreável entre requisitos, modelos, código e evidências de um recorte funcional da plataforma, sem pretensão de homologação comercial.\n",
+      "depois": "Este trabalho desenvolve o Sistema de Reserva de Excursões (SIRE) e analisa seu processo de desenvolvimento assistido por inteligência artificial, orientado por requisitos, casos de uso e registros de mudanças. A necessidade parte da experiência profissional da autora com a divulgação de excursões, a escolha de embarque e o controle de reservas. O recorte original foi consolidado na ER-SIRE 2.1, com 14 casos de uso, três atores e seis entidades de domínio; as ampliações posteriores são identificadas separadamente. Adota-se uma abordagem aplicada e predominantemente qualitativa, com análise documental dos artefatos e do histórico do projeto, organizada segundo objetivos, riscos, desenvolvimento e avaliação do Modelo Espiral. Python e Django foram utilizados na implementação, inicialmente com SQLite e depois com PostgreSQL. Os resultados reúnem a especificação do recorte, sua implementação e verificações funcionais e de concorrência, sempre vinculadas às versões examinadas. A revisão complementar executou a suíte existente e testes de segurança em bancos descartáveis, registrando tanto os resultados conformes quanto as falhas e os limites da execução. Os apêndices apresentam os requisitos, os casos de uso, as regras e os registros necessários à leitura do processo. A contribuição é um percurso de desenvolvimento documentado que permite examinar a correspondência entre o comportamento especificado, as alterações assistidas por IA e as evidências obtidas. Não se realizou experimento comparativo de produtividade ou de qualidade entre ferramentas de IA, nem homologação para uso comercial.\n"
+    },
+    {
+      "antes": "Palavras-chave: Engenharia de Software; Engenharia de Requisitos; Modelagem de Dados; Sistema de Reserva de Excursões (SIRE); Turismo Rodoviário.\n",
+      "depois": "Palavras-chave: engenharia de software; engenharia de requisitos; inteligência artificial; rastreabilidade; turismo rodoviário.\n"
+    },
+    {
+      "antes": "This study presents the software engineering project of SIRE, a multi-agency web platform for road excursions. Requirements, business rules and system models were defined based on the author's experience managing a travel agency, document analysis and an interview record. Development was organized into iterations inspired by the Spiral Model. The prototype covers 14 use cases, three actors and six domain entities in the ER-SIRE 2.1 baseline. Python, Django and SQLite were used initially, followed by PostgreSQL and a demonstration hosted on Render. Sixteen functional scenarios were verified through HTTP requests, complemented by screenshots and automated tests. Controlled concurrency tests on PostgreSQL confirmed that excursion capacity was respected in the tested scenarios. Further improvements included catalogue filters, excursion details and contextual user guidance. The contribution is traceable documentation linking requirements, models, code and evidence for a functional subset of the proposed platform, without claiming readiness for commercial deployment.\n",
+      "depois": "This study develops the Tour Reservation System (SIRE) and examines its AI-assisted development process, guided by requirements, use cases and change records. The project originates from the author's professional experience with tour information, boarding points and reservations. Its original scope is recorded in ER-SIRE 2.1, with fourteen use cases, three actors and six domain entities; subsequent extensions are identified separately. The study follows an applied, predominantly qualitative approach based on documentary analysis of project artifacts and version history. Development is organized around objectives, risks, implementation and evaluation, following the Spiral Model. The application uses Python and Django, initially with SQLite and subsequently with PostgreSQL. Results connect the specification and implementation to functional and concurrency checks for identified versions. Complementary verification runs the existing suite and security scenarios against disposable databases, reporting successful checks, failures and execution limits. Appendices contain the requirements, use cases, business rules and technical records needed to understand the process. The contribution is a documented development path that enables examination of the relationship between specified behavior, AI-assisted changes and observed evidence. The study does not provide a comparative experiment on AI productivity or quality, nor certification for commercial deployment.\n"
+    },
+    {
+      "antes": "Keywords: Software Engineering; Requirements Engineering; Data Modeling; Tour Reservation System (SIRE); Road Tourism.\n",
+      "depois": "Keywords: software engineering; requirements engineering; artificial intelligence; traceability; road tourism.\n"
+    },
+    {
+      "antes": "Os arquivos de implementação, o README, as migrations, o histórico Git e as evidências estão organizados no repositório do SIRE e na documentação complementar. As versões e os commits usados nos testes encontram-se no registro técnico, evitando replicar aqui identificadores sujeitos a atualização: https://github.com/mianovichiexcursoes-sketch/sire-prototipo .\n",
+      "depois": "O Apêndice D reúne o registro de implementação e rastreabilidade, preservando as datas dos acontecimentos e os identificadores das versões. O Apêndice F acrescenta o protocolo reproduzível e os resultados da verificação complementar. As cópias dos arquivos no repositório público facilitam a execução dos roteiros, mas não substituem o conteúdo necessário à compreensão do trabalho apresentado nos apêndices.\n"
+    },
+    {
+      "antes": "Os resultados relacionam a documentação da baseline ER-SIRE 2.1 às implementações e verificações realizadas de outubro a novembro de 2026 (Mianovichi, 2026a; 2026b; 2026d). As evidências são identificadas por versão e ambiente, distinguindo o que foi observado das limitações remanescentes.\n",
+      "depois": "Os resultados relacionam o recorte original da ER-SIRE 2.1 às implementações e verificações realizadas de outubro a dezembro de 2026. Os registros históricos são distinguidos da execução complementar sobre o commit 720dc3e31bbf0db343ed66758dce565bcb1656d8. Essa identificação evita atribuir a versões posteriores os resultados de testes executados sobre versões anteriores.\n"
+    },
+    {
+      "antes": "Modelagem: o conjunto contém casos de uso, especificações textuais, classes e modelo relacional. Mantêm-se três atores, 14 casos de uso e seis entidades, com as correções de generalização e multiplicidade descritas na metodologia.\n",
+      "depois": "Modelagem: os três atores, os 14 casos de uso e as seis entidades caracterizam o recorte original. A especificação atual preserva essa referência e identifica separadamente as extensões, inclusive o ator Administrador e os casos UC15–UC20 e UC25–UC30. Os números reservados a propostas não integradas não representam funcionalidades verificadas. O conteúdo e as notas de versão estão nos Apêndices A e B.\n"
+    },
+    {
+      "antes": "Dados: User, PerfilUsuario, Agencia, Excursao, PontoEmbarque e Reserva representam o domínio. O SQLite foi materializado por migrations Django. Não existem entidades de veículo, assento ou pagamento no recorte.\n",
+      "depois": "Dados: User, PerfilUsuario, Agencia, Excursao, PontoEmbarque e Reserva compõem a estrutura inicial. As migrações posteriores acrescentam informações e entidades para fotos, assentos, cadastros auxiliares, viajantes e aprovação de agências. Essa evolução não altera retroativamente o modelo da baseline. A existência de um campo ou de uma migração, isoladamente, não comprova atendimento de um requisito.\n"
+    },
+    {
+      "antes": "O protótipo web foi executado no Work e no Windows da autora e publicado posteriormente no Render. A baseline corresponde aos casos UC01–UC14, complementados por incrementos posteriores de interface, ficha e fotos. As funções principais incluem:\n",
+      "depois": "A aplicação foi executada localmente e disponibilizada em uma demonstração no Render. O recorte inicial corresponde a UC01–UC14. Os incrementos posteriores abrangem recuperação de acesso, filtros e ficha da excursão, fotos, escolha de assento, vendas externas, favoritos e análise de agências. A situação de cada extensão deve ser lida com sua data e sua versão nos Apêndices A, B e D. As funções do recorte inicial incluem:\n"
+    },
+    {
+      "antes": "Consultas e disponibilidade: Minhas reservas para o passageiro e consultas de reservas e passageiros para o agente da agência responsável. A disponibilidade resulta da capacidade menos as reservas e não é armazenada em campo próprio.\n",
+      "depois": "Consultas e disponibilidade: Minhas reservas para o passageiro e consultas de reservas e passageiros para o agente da agência responsável. Na baseline, a disponibilidade resulta da capacidade menos as reservas. A extensão de vendas externas acrescenta outra forma de ocupação; por isso, a regra da versão ampliada não pode ser descrita apenas pela fórmula original.\n"
+    },
+    {
+      "antes": "A aplicação articula models, formulários, views, rotas e templates Django. O passageiro se cadastra pela interface; as contas de agência e agente são preparadas administrativamente. O protótipo não inclui pagamento, escolha de poltrona, cancelamento, gestão de acomodações ou emissão de voucher.\n",
+      "depois": "A aplicação articula modelos, formulários, controladores, rotas e modelos de apresentação do Django. No recorte inicial, as contas de agência e agente eram preparadas administrativamente e não havia escolha de poltrona. As extensões de dezembro acrescentam assentos e cadastro de agências sujeito a análise. Não foi implementada integração com pagamentos. Essas diferenças exigem identificar a versão antes de interpretar uma tela ou um resultado.\n"
+    },
+    {
+      "antes": "Pasta de vídeos no Google Drive | Índice de vídeos no GitHub\n",
+      "depois": "A relação dos sete vídeos e sua correspondência com UC01–UC14 está transcrita no Apêndice B. Os arquivos audiovisuais são materiais complementares; a interpretação dos casos de uso não depende de abrir essa pasta.\n"
+    },
+    {
+      "antes": "A Figura 3 apresenta o diagrama de classes da baseline ER-SIRE 2.1. As extensões posteriores são documentadas separadamente no modelo relacional atualizado do Apêndice A.\n",
+      "depois": "A Figura 3 apresenta o diagrama de classes da baseline ER-SIRE 2.1. As extensões posteriores são identificadas nas especificações e no registro técnico dos Apêndices A, B e D; a figura histórica não representa o banco ampliado de dezembro.\n"
+    },
+    {
+      "antes": "A Figura 4 representa os vínculos das seis entidades da baseline ER-SIRE 2.1, com agência opcional no perfil. A entidade técnica FotoExcursao (migração 0007) e o atributo categoria de Excursao (migração 0008) são extensões posteriores, representadas no modelo relacional atualizado referenciado no Apêndice A.\n",
+      "depois": "A Figura 4 representa os vínculos das seis entidades da baseline ER-SIRE 2.1, com agência opcional no perfil. Ela documenta o recorte original, anterior às migrações de fotos, assentos e aprovação de agências, identificadas separadamente nos Apêndices A e D.\n"
+    },
+    {
+      "antes": "Os objetivos específicos foram atendidos no recorte verificado: a elicitação originou a baseline ER-SIRE 2.1; os 14 casos de uso delimitaram comportamentos; os diagramas documentaram a estrutura; e o protótipo executável materializou as regras essenciais. Os 16 cenários VF01–VF16 e a rodada complementar de novembro ligam especificação e comportamento observado, conforme a matriz UC × VF do relatório de aceite. A assistência de IA apoiou a implementação e sua verificação, sem experimento de produtividade ou alegação de superioridade sobre outras soluções.\n",
+      "depois": "A contribuição examinada é a relação entre especificação, implementação e verificação no percurso do SIRE. Os requisitos e os casos de uso fornecem comportamentos esperados; os registros de mudanças e o histórico de versões permitem localizar intervenções; os testes confrontam parte dessas intervenções com os critérios disponíveis. Esses elementos tornam decisões e lacunas examináveis, mas não demonstram, por si, que a IA aumentou a produtividade ou produziu código superior.\n"
+    },
+    {
+      "antes": "A QP1 foi respondida pela especificação de requisitos e regras de negócio; a QP2, pela descrição dos três atores e dos 14 casos de uso; a QP3, pela modelagem das seis entidades e sua materialização por migrations; e a QP4, pelos cenários funcionais, testes de concorrência e evidências complementares. A matriz de objetivos e resultados no Apêndice A relaciona essas entregas aos critérios de verificação. Os testes de acesso por perfil demonstram o isolamento nas situações exercitadas, sem constituir uma auditoria abrangente de segurança.\n",
+      "depois": "Para a QP1, os Apêndices A, B e C explicitam necessidades, comportamentos e regras, distinguindo o recorte original de suas extensões. Para a QP2, o Apêndice D permite localizar episódios de alteração, versões e registros disponíveis da assistência de IA; a falta de uma solicitação original limita o que pode ser concluído sobre a interação. Para a QP3, os registros históricos e o Apêndice F confrontam comportamentos esperados com verificações funcionais, concorrentes e de segurança. Para a QP4, a comparação entre fontes mostra avanços e lacunas, incluindo diferenças entre versões, casos não repetidos e falhas observadas. Não se considera uma cadeia de rastreabilidade completa quando falta um de seus elos.\n"
+    },
+    {
+      "antes": "As evidências foram produzidas em momentos e ambientes distintos. Em outubro, a execução HTTP e as capturas do Windows verificaram fluxos funcionais selecionados. Em 12/11/2026, reservas concorrentes do SIRE foram exercitadas por HTTP no PostgreSQL 18.6 do Windows: em cinco rodadas por cenário, dois passageiros disputando uma vaga produziram uma reserva e uma recusa; dez passageiros disputando três vagas produziram três reservas e sete recusas. Duas sessões do mesmo passageiro puderam criar duas reservas, comportamento não proibido pela baseline. Não houve excesso de capacidade nesses testes controlados; os VF01–VF09 e VF14–VF16 não foram repetidos no PostgreSQL. Em 18/11, a rodada Chromium gerou 11 capturas do Render como Visitante e 21 locais com Agente e Passageiro. Login autenticado no Render e novo envio de fotos nessa demonstração não foram comprovados. A suíte automatizada da rodada indicou 107 testes aprovados e três ignorados em SQLite; não foi realizado ensaio de carga ou avaliação formal de usabilidade. Os procedimentos, ambientes e arquivos estão no relatório de aceite e na evidência de concorrência: https://drive.google.com/file/d/1Lzr1Mrt1ONgqU6nldcYk491v58S3mS0J/view . Frente aos trabalhos correlatos, a contribuição identificada é a rastreabilidade do recorte, não uma superioridade experimental.\n",
+      "depois": "Os ensaios históricos foram realizados em datas e ambientes distintos, conforme o Apêndice D. Por exemplo, as disputas de vagas executadas no PostgreSQL do Windows em 12/11/2026 não podem ser confundidas com a rodada de navegação de 18/11, que utilizou outros ambientes. A verificação complementar desta revisão usa o código do commit 720dc3e e bancos descartáveis. Uma aprovação limita-se às condições exercitadas, e uma falha permanece registrada até existir correção e nova execução. Os testes de resposta HTML, isoladamente, não demonstram a ausência de execução de scripts em todos os navegadores.\n"
+    },
+    {
+      "antes": "O SIRE resultou em um projeto de Engenharia de Software acompanhado de um protótipo web funcional. Foram produzidos requisitos, regras de negócio, modelos e código rastreável. Os 16 cenários HTTP da baseline apresentaram resultados conformes; os ensaios de concorrência em PostgreSQL respeitaram a capacidade nas situações controladas. A rodada complementar de navegador de 18/11/2026 reuniu 32 capturas, com 13 itens aprovados, três com ressalvas e um bloqueado. Assim, o objetivo geral foi atendido no recorte verificado, sem caracterizar homologação comercial.\n",
+      "depois": "O SIRE resultou em uma aplicação acompanhada de requisitos, casos de uso, regras, versões e registros de verificação. O desenvolvimento assistido por IA foi analisado por meio desses materiais, relacionando comportamentos esperados às alterações e às evidências disponíveis. A contribuição consiste nesse percurso documentado e examinável, situado no domínio das excursões rodoviárias. Os resultados sustentam conclusões sobre os cenários executados, mas as falhas e as lacunas identificadas impedem apresentar a versão como integralmente aprovada ou homologada para uso comercial.\n"
+    },
+    {
+      "antes": "O protótipo foi demonstrado em ambiente local e, na terceira iteração técnica, em uma demonstração publicada em plano gratuito de hospedagem, sempre com dados fictícios. Não foi homologado para produção comercial ou cumprimento de exigências regulatórias, e não inclui integração financeira nem infraestrutura de produção.\n",
+      "depois": "A aplicação foi demonstrada em ambiente local e em hospedagem de demonstração, com dados fictícios nos testes registrados. A existência de um endereço público não caracteriza homologação comercial. O uso de subdomínio próprio não foi comprovado nesta revisão e não é condição para interpretar os resultados técnicos.\n"
+    },
+    {
+      "antes": "As extensões realizadas em novembro incluíram recuperação de senha por código, troca de senha, campo opcional de nascimento, aviso de privacidade, filtros de catálogo e ficha de excursão com fotos, roteiro, descrição e inclusos. Essas alterações foram documentadas separadamente da baseline ER-SIRE 2.1, conservando os 14 casos de uso e identificando a migração 0007 para a entidade técnica FotoExcursao. O envio e a remoção de imagens sintéticas no Google Drive foram verificados em PostgreSQL local; novo upload e persistência após redeploy no Render continuam sem comprovação nesta rodada. Cadastro autônomo de Agência/Agente, CPF, pagamentos, poltronas e recursos comerciais ampliados permanecem fora do escopo original. A evolução dos filtros de 26/11/2026 está registrada na PR nº 81 e na especificação complementar, com seleção de destinos, embarque, tipo de pacote, período, busca e ordenação; não altera o recorte histórico nem introduz filtro de duração. A PR nº 82 inclui categorias temáticas, faixa de preço e painel de filtros adicionais, mantendo datas na busca principal. \n",
+      "depois": "As extensões posteriores ao recorte inicial incluem recuperação de acesso, filtros e ficha da excursão, fotos e, em dezembro, assentos, vendas externas, favoritos, dados de viajantes e análise de agências. Os Apêndices A, B e D discriminam especificação e implementação. Propostas ainda não integradas permanecem como propostas; não se deduz atendimento apenas da presença de um caso de uso no documento. Integração com pagamentos e homologação comercial não foram realizadas.\n"
+    },
+    {
+      "antes": "A rastreabilidade das versões, os arquivos de código, as migrations e os resultados de testes estão documentados no GitHub (https://github.com/mianovichiexcursoes-sketch/sire-prototipo) e no registro técnico do projeto (https://docs.google.com/document/d/1g3MnJfhbMFsDE-x42HemvypzXbAOh0wi3GPK7rwMqaM/edit). A demonstração acadêmica está em https://sire-demo.onrender.com. Os commits, PRs e ambientes exatos de cada execução permanecem identificados nesses materiais para auditoria, sem sobrecarregar as considerações finais.\n",
+      "depois": "O protocolo, a identificação do código, os procedimentos e os resultados necessários à compreensão da verificação constam dos apêndices. O repositório público mantém cópias versionadas dos roteiros e das evidências para execução complementar. A demonstração online oferece acesso ao protótipo, mas não substitui a documentação nem comprova que todos os cenários foram repetidos no ambiente publicado.\n"
+    },
+    {
+      "antes": "A conclusão acadêmica requer revisão bibliográfica e formal, conferência com o orientador, apresentação e avaliação institucional. A assistência de IA/Codex deve ser descrita de forma transparente, sem atribuir à autora execuções realizadas por ferramentas ou apresentar saídas não verificadas como resultados científicos.\n",
+      "depois": "A análise não mede ganho de produtividade ou superioridade de ferramentas de IA. A autora responde pelas decisões e pela interpretação do trabalho; as execuções assistidas por ferramentas são identificadas nos registros. O principal limite permanece a abrangência dos procedimentos realizados: rastreabilidade e testes selecionados permitem examinar o desenvolvimento, sem garantir ausência de falhas em situações não exercitadas.\n"
+    },
+    {
+      "antes": "A Figura 1 representa as duas iterações acadêmicas iniciais. O incremento de concorrência e a evolução de usabilidade, ficha e catálogo foram realizados posteriormente. A sequência de entregas e datas efetivamente registradas é sintetizada no Apêndice A.\n",
+      "depois": "A Figura 1 representa as duas iterações acadêmicas iniciais. O incremento de concorrência e a evolução de usabilidade, ficha e catálogo foram realizados posteriormente. A sequência de entregas e datas efetivamente registradas é sintetizada no Apêndice D.\n"
+    },
+    {
+      "antes": "A etapa de avaliação permanece aberta. Após as verificações técnicas, o orientador deverá poder realizar tarefas de consulta, reserva e gestão com apoio da interface; serão registrados os resultados observados e as dificuldades remanescentes. Não se afirma melhoria de usabilidade comprovada ou aprovação do orientador. A consolidação das especificações UC01–UC14 no Apêndice A do documento de desenvolvimento atende à organização solicitada, preservando os documentos-fonte e o modelo relacional histórico. A versão com tutorial e ficha foi publicada em 18/11/2026; sua avaliação pelo orientador e os testes de fotos na demo permanecem pendentes.\n",
+      "depois": "A avaliação formal de uso permanece aberta. Os registros do incremento de novembro não demonstram aprovação do orientador nem melhoria de usabilidade mensurada. Nesta monografia, as especificações textuais dos casos de uso estão integralmente reunidas no Apêndice B, e o Apêndice D preserva as datas e os limites das verificações daquele período.\n"
+    },
+    {
+      "antes": "O incremento de ficha, fotografias, autorização e orientação contextual foi consolidado na PR #18 (commit cd93a81d), sem modificar a referência histórica ER-SIRE 2.1. No GitHub Actions, os fluxos Testes, regressão de fotos (SQLite e PostgreSQL) e Tutorial no navegador tiveram resultados de sucesso para esse commit. Os dados completos da execução real no Drive estão registrados no repositório (Mianovichi, 2026d), em docs/OAUTH_EXECUCAO_REAL_2026-11-18.md e evidencias/2026-11-18_1032_drive_real/resultados.json. Os resultados permitem afirmar execução e conformidade nos cenários descritos, mas não demonstram escalabilidade, usabilidade formal ou aprovação do orientador.\n",
+      "depois": "O incremento de ficha, fotografias, autorização e orientação contextual foi consolidado na PR #18 (commit cd93a81d), sem modificar a referência histórica ER-SIRE 2.1. No GitHub Actions, os fluxos Testes, regressão de fotos (SQLite e PostgreSQL) e Tutorial no navegador tiveram resultados de sucesso para esse commit. Os dados completos da execução real no Drive estão registrados no registro técnico (Apêndice D), em docs/OAUTH_EXECUCAO_REAL_2026-11-18.md e evidencias/2026-11-18_1032_drive_real/resultados.json. Os resultados permitem afirmar execução e conformidade nos cenários descritos, mas não demonstram escalabilidade, usabilidade formal ou aprovação do orientador.\n"
+    },
+    {
+      "antes": "A implementação materializa os requisitos e modelos em componentes executáveis. O pacote de outubro registra a versão inicial; a evolução publicada e os testes complementares estão no repositório e no registro de rastreabilidade (Mianovichi, 2026b; 2026c; 2026d). Os nomes dos arquivos, classes e funções permitem localizar as regras descritas no código.\n",
+      "depois": "A implementação materializa os requisitos e modelos em componentes executáveis. O pacote de outubro registra a versão inicial; a evolução publicada e os testes complementares estão no repositório e no registro de rastreabilidade (Apêndice D). Os nomes dos arquivos, classes e funções permitem localizar as regras descritas no código.\n"
+    },
+    {
+      "antes": "A revisão do catálogo de 26/11/2026 manteve destino, período de saída e tipo de pacote na busca principal, acrescentando categoria e faixa de preço aos filtros adicionais. O agente pode classificar a excursão em uma das dez categorias; registros anteriores permanecem sem categoria até edição. Os limites de preço são inclusivos e validados no formulário. A versão foi publicada no Render em 26/11/2026 (PR nº 82). A integração contínua registrou 120 testes aprovados em PostgreSQL, 117 aprovados e três ignorados em SQLite, além de 61 verificações de navegador local. Os testes específicos de fotos registraram 17 aprovações em PostgreSQL e 16 aprovações e um teste ignorado em SQLite. Os commits, a implantação e os critérios estão no registro técnico (Mianovichi, 2026b). Os vídeos anteriores não demonstram os filtros novos, e os fluxos autenticados não foram repetidos diretamente no Render nessa rodada.\n",
+      "depois": "A revisão do catálogo de 26/11/2026 manteve destino, período de saída e tipo de pacote na busca principal, acrescentando categoria e faixa de preço aos filtros adicionais. O agente pode classificar a excursão em uma das dez categorias; registros anteriores permanecem sem categoria até edição. Os limites de preço são inclusivos e validados no formulário. A versão foi publicada no Render em 26/11/2026 (PR nº 82). A integração contínua registrou 120 testes aprovados em PostgreSQL, 117 aprovados e três ignorados em SQLite, além de 61 verificações de navegador local. Os testes específicos de fotos registraram 17 aprovações em PostgreSQL e 16 aprovações e um teste ignorado em SQLite. Os commits, a implantação e os critérios estão no registro técnico (Apêndice D). Os vídeos anteriores não demonstram os filtros novos, e os fluxos autenticados não foram repetidos diretamente no Render nessa rodada.\n"
+    },
+    {
+      "antes": "Fonte: código-fonte do SIRE (Mianovichi, 2026c).\n",
+      "depois": "Fonte: código-fonte do SIRE (Apêndice D).\n"
+    },
+    {
+      "antes": "Fonte: código-fonte do SIRE (Mianovichi, 2026c); extrato da view realizar_reserva, branch etapa/postgresql-windows, commit 7b1bf71.\n",
+      "depois": "Fonte: código-fonte do SIRE (Apêndice D); extrato da view realizar_reserva, branch etapa/postgresql-windows, commit 7b1bf71.\n"
+    },
+    {
+      "antes": "Na demonstração publicada no Render (commit 7b048a3), foi executado um cenário adicional de ponta a ponta em 16/11/2026. O agente cadastrou uma excursão fictícia com quatro vagas, adicionou o Terminal de Teste como ponto de embarque às 07h30 e publicou a excursão. O passageiro reservou uma vaga e consultou a reserva nº 2 em Minhas reservas. A consulta do agente mostrou a mesma reserva e o mesmo embarque, com três das quatro vagas ainda disponíveis. O resultado foi conforme para o cenário executado. O percurso e o endereço da evidência estão registrados no Registro de implementação, rastreabilidade e verificação (Mianovichi, 2026b). O ensaio foi funcional e sequencial; a concorrência foi verificada separadamente no PostgreSQL do Windows.\n",
+      "depois": "Na demonstração publicada no Render (commit 7b048a3), foi executado um cenário adicional de ponta a ponta em 16/11/2026. O agente cadastrou uma excursão fictícia com quatro vagas, adicionou o Terminal de Teste como ponto de embarque às 07h30 e publicou a excursão. O passageiro reservou uma vaga e consultou a reserva nº 2 em Minhas reservas. A consulta do agente mostrou a mesma reserva e o mesmo embarque, com três das quatro vagas ainda disponíveis. O resultado foi conforme para o cenário executado. O percurso e o endereço da evidência estão registrados no Registro de implementação, rastreabilidade e verificação (Apêndice D). O ensaio foi funcional e sequencial; a concorrência foi verificada separadamente no PostgreSQL do Windows.\n"
+    },
+    {
+      "antes": "Em 18 de novembro de 2026, houve uma rodada complementar de aceite funcional em Chromium, com 32 capturas originais registradas na PR #24 do repositório (Mianovichi, 2026d). Foram executados 17 itens de verificação: 13 aprovados, três aprovados com ressalvas e um bloqueado, sem falha funcional registrada nessa rodada. Onze capturas identificadas com o prefixo R documentam o Render público como Visitante; 21 capturas identificadas com L documentam agente e passageiro em ambiente local isolado com SQLite e dados fictícios. Entre os comportamentos observados estão catálogo e busca, publicação após cadastro de embarque, reserva sequencial, lotação, consultas por perfil e agência e orientação interativa “Como usar” com navegação, fechamento e reabertura. A suíte automática do mesmo commit e220974 registrou 107 testes aprovados e três ignorados.\n",
+      "depois": "Em 18 de novembro de 2026, houve uma rodada complementar de aceite funcional em Chromium, com 32 capturas originais registradas na PR #24 do registro técnico (Apêndice D). Foram executados 17 itens de verificação: 13 aprovados, três aprovados com ressalvas e um bloqueado, sem falha funcional registrada nessa rodada. Onze capturas identificadas com o prefixo R documentam o Render público como Visitante; 21 capturas identificadas com L documentam agente e passageiro em ambiente local isolado com SQLite e dados fictícios. Entre os comportamentos observados estão catálogo e busca, publicação após cadastro de embarque, reserva sequencial, lotação, consultas por perfil e agência e orientação interativa “Como usar” com navegação, fechamento e reabertura. A suíte automática do mesmo commit e220974 registrou 107 testes aprovados e três ignorados.\n"
+    },
+    {
+      "antes": "Fonte: Mianovichi (2026a); dados fictícios de verificação.\n",
+      "depois": "Fonte: Elaborado pela autora (2026), com dados fictícios.\n"
+    },
+    {
+      "antes": "Fonte: Mianovichi (2026a); dados fictícios de verificação.\n",
+      "depois": "Fonte: Elaborado pela autora (2026), com dados fictícios.\n"
+    },
+    {
+      "antes": "Fonte: Mianovichi (2026a); dados fictícios de verificação.\n",
+      "depois": "Fonte: Elaborado pela autora (2026), com dados fictícios.\n"
+    },
+    {
+      "antes": "Fonte: Mianovichi (2026a); dados fictícios de verificação.\n",
+      "depois": "Fonte: Elaborado pela autora (2026), com dados fictícios.\n"
+    },
+    {
+      "antes": "MIANOVICHI, Julia. Documentação de desenvolvimento de software: SIRE. Versão documental 2.5; baseline ER-SIRE 2.1. Sertãozinho, 22 out. 2026a. Documento técnico do projeto. Disponível em: https://docs.google.com/document/d/19U5JhTHfk8IbvWfdAAUg8Z81fwQ8wsji6m4vxTN9Ed8.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "MIANOVICHI, Julia. Registro de implementação, rastreabilidade e verificação: SIRE. Sertãozinho, 2026b. Registro técnico do projeto. Disponível em: https://docs.google.com/document/d/1g3MnJfhbMFsDE-x42HemvypzXbAOh0wi3GPK7rwMqaM/edit?usp=drivesdk.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "MIANOVICHI, Julia. SIRE: código-fonte do protótipo. Versão de entrega dd010f3; revisão adced98. Sertãozinho, 2026c. Pacote sire-prototipo-completo.zip, com migrations e histórico de desenvolvimento. Disponível em: https://drive.google.com/file/d/1hJUKt00jgT5MTUvG2V7c3CM9WYCAALiZ/view?usp=drivesdk. Acesso em: 22 out. 2026.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "MIANOVICHI, Julia. SIRE: repositório do protótipo e documentação da versão publicada. Sertãozinho, 2026d. Código-fonte, migrations, histórico de versões e evidências da demonstração. Disponível em: https://github.com/mianovichiexcursoes-sketch/sire-prototipo. Acesso em: 18 nov. 2026.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "Requisitos Funcionais (RF): Declarações de serviços, funções ou comportamentos específicos que o software deve executar quando acionado por um elemento externo (Sommerville, 2011). Conforme os padrões de documentação técnica, cada requisito funcional deve ser individualizado por um identificador alfanumérico único e redigido em linguagem natural formal, iniciando-se obrigatoriamente pela expressão \"O sistema deve...\" para delimitar a obrigatoriedade da ação (Turine; Masiero, 1996).\n",
+      "depois": "Requisitos funcionais descrevem os serviços e os comportamentos esperados do sistema (Sommerville, 2011). No SIRE, cada requisito recebe um identificador e uma descrição em linguagem natural. A expressão O sistema deve é uma convenção adotada na especificação do projeto, cuja finalidade é distinguir o comportamento exigido de uma sugestão de evolução.\n"
+    },
+    {
+      "antes": "Padrões arquiteturais organizam responsabilidades entre componentes (Pressman, 2011; Sommerville, 2011). O MVC distingue modelo de dados, apresentação e controle. O Django adota a nomenclatura Model–Template–View (MTV), cuja correspondência conceitual com MVC exige cuidado na interpretação dos papéis.\n",
+      "depois": "Padrões arquiteturais organizam responsabilidades entre componentes (Pressman, 2011; Sommerville, 2011). O MVC distingue modelo de dados, apresentação e controle. O Django adota a nomenclatura Model–Template–View (MTV), cuja correspondência conceitual com MVC exige cuidado na interpretação dos papéis (Django Software Foundation, 2026b).\n"
+    },
+    {
+      "antes": "No SIRE, os models e o ORM tratam dados e relacionamentos; os templates apresentam as telas; e as views, com as URLs, processam requisições e aplicam regras. Essa organização foi testada localmente e publicada no Render com PostgreSQL, sem representar uma operação comercial SaaS (Django Software Foundation, 2026b).\n",
+      "depois": "No SIRE, os models e o ORM tratam dados e relacionamentos; os templates apresentam as telas; e as views, com as URLs, processam requisições e aplicam regras. Essa organização foi testada localmente e publicada no Render com PostgreSQL, sem representar uma operação comercial SaaS.\n"
+    },
+    {
+      "antes": "DJANGO SOFTWARE FOUNDATION. FAQ: General. Django documentation. 2026b. Disponível em: https://docs.djangoproject.com/en/6.1/faq/general/. Acesso em: 22 out. 2026.\n",
+      "depois": "DJANGO SOFTWARE FOUNDATION. Database transactions. Django documentation, versão 6.1, 2026a. Disponível em: https://docs.djangoproject.com/en/6.1/topics/db/transactions/. Acesso em: 27 nov. 2026.\n"
+    },
+    {
+      "antes": "DJANGO SOFTWARE FOUNDATION. Database transactions. Django documentation, versão 6.1, 2026a. Disponível em: https://docs.djangoproject.com/en/6.1/topics/db/transactions/. Acesso em: 27 nov. 2026.\n",
+      "depois": "DJANGO SOFTWARE FOUNDATION. FAQ: General. Django documentation, versão 6.1, 2026b. Disponível em: https://docs.djangoproject.com/en/6.1/faq/general/. Acesso em: 22 out. 2026.\n"
+    },
+    {
+      "antes": "ISO/IEC/IEEE. ISO/IEC/IEEE 29148:2018 : Systems and software engineering - Life cycle processes - Requirements engineering. Genebra: ISO, 2018. 104 p.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "MILOJKOVIĆ, Hristina; MILOJKOVIĆ, Danka; MILOJKOVIĆ, Nikola. Strategic Management of Digitalization in Travel Agencies. Review of Socio-Economic Perspectives, v. 9, n. 1, p. 19-28, 2024. DOI: 10.19275/RSEP171.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "SILVA, Raianne Raimundo da; VIOLIN, Fábio Luciano; SANTANA, Ana Beatriz Aragão; RAIMUNDO, Glória Geovana de Oliveira. Tourism rebound in the post-pandemic era: an analysis of consumer behavior. Applied Tourism, v. 8, n. 2, p. 24-29, 2023. DOI: 10.14210/at.v8i2.19641.\n",
+      "depois": "\n"
+    },
+    {
+      "antes": "TANG, Lu. Development strategies of travel agencies in the digital age: An analysis. International Journal of Multidisciplinary Research and Growth Evaluation , v. 4, n. 3, p. 311-314, 2023.\n",
+      "depois": "\n"
+    }
+  ]
+}

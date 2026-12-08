@@ -1,6 +1,6 @@
 # Roteiro de execução local — versão documental de 07/12/2026
 
-Este roteiro usa o código fixado em `720dc3e31bbf0db343ed66758dce565bcb1656d8`. Foi conferido contra os arquivos do projeto; **não foi reexecutado em ambiente limpo nesta publicação**. Uma nova reprodução com registro de resultados permanece no plano de revisão.
+A execução complementar examinou o código `720dc3e31bbf0db343ed66758dce565bcb1656d8` e verificou a correção em `5f2a5292a9c870bcca651f6d17924d961832ab12`. A suíte e os testes complementares foram executados em ambiente isolado Linux com Python 3.14.10, Django 6.1.2, SQLite e PostgreSQL 18.6. A instalação interativa e a navegação real deste roteiro não foram repetidas em outro computador; distinguem-se execução dos testes e reprodução integral da demonstração.
 
 ## Preparação
 
@@ -9,7 +9,7 @@ Use Git e Python compatível com o projeto (a CI especifica Python 3.14), em uma
 ```bash
 git clone https://github.com/mianovichiexcursoes-sketch/sire-prototipo.git sire-reproducao
 cd sire-reproducao
-git checkout 720dc3e31bbf0db343ed66758dce565bcb1656d8
+git checkout 5f2a5292a9c870bcca651f6d17924d961832ab12
 python -m venv .venv
 ```
 
@@ -49,4 +49,23 @@ Para concorrência, configure **PostgreSQL local de teste** conforme `.env.examp
 
 ## Limites
 
-Este pacote não instala serviços externos automaticamente, não fornece credenciais e não certifica segurança, escalabilidade ou ABNT. Os novos ensaios de segurança solicitados após a banca ainda precisam de protocolo e execução próprios. A reconstrução exata de respostas de IA não é garantida; os registros permitem examinar as alterações e executar as verificações disponíveis.
+Este pacote não instala serviços externos automaticamente, não fornece credenciais e não certifica segurança, escalabilidade ou ABNT. Os ensaios complementares de segurança têm protocolo, falhas iniciais e repetição em `verificacao-2026-12-07`; não constituem auditoria abrangente. A reconstrução exata de respostas de IA não é garantida; os registros permitem examinar as alterações e executar as verificações disponíveis.
+
+## Protocolo complementar de segurança
+
+Na raiz do código da revisão, configure o caminho de módulos para incluir `documentacao/verificacao-2026-12-07`.
+
+Linux/macOS:
+
+```bash
+PYTHONPATH=documentacao/verificacao-2026-12-07 .venv/bin/python manage.py test test_seguranca_revisao --verbosity 2
+```
+
+Windows PowerShell:
+
+```powershell
+$env:PYTHONPATH = "documentacao/verificacao-2026-12-07"
+.\.venv\Scripts\python.exe manage.py test test_seguranca_revisao --verbosity 2
+```
+
+Depois de configurar as variáveis do PostgreSQL de teste, repita a suíte e esse comando. As variáveis de senha são preenchidas localmente, sem registrar seus valores nas evidências. O relatório explica as limitações de CSRF, simulação do Drive e inspeção de HTML.

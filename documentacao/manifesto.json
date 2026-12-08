@@ -1,42 +1,42 @@
 {
   "data_publicacao": "2026-12-07",
-  "estado": "Documentos existentes, anteriores à revisão pós-banca; não homologados",
+  "estado": "Revisão estrutural e verificação complementar executadas; auditoria bibliográfica e institucional pendente",
   "codigo_referencia": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
   "documentos": [
     {
       "arquivo": "01-monografia-em-revisao.pdf",
-      "sha256": "3241c325981d43864ad368553800dc361c6140c2793070d8220f6c1ff7e1bf45",
-      "bytes": 1113459,
+      "sha256": "37e25d39d23285bf3e098e336af2bd616a17aae68b3a33fb75c7b42eff6c55a2",
+      "bytes": 2030236,
       "origem": {
         "documento_id": "1SPpcP6bf2Whsq3cCwjYRRDGqV45jsANOofaifG4b6jg",
-        "ultima_alteracao_informada": "2026-12-04T12:56:22.767Z"
+        "ultima_alteracao_informada": "2026-12-08T01:48:13.631Z"
       }
     },
     {
       "arquivo": "02-documentacao-desenvolvimento.pdf",
-      "sha256": "80daf5b29c537b87e7940ea9fb2085b34403ee57eb11020f6d4bbba740e246cd",
-      "bytes": 1857902,
+      "sha256": "71dc69733affaf20f567e5c1da70544d22b85705a990c0f8838067302227837f",
+      "bytes": 1864551,
       "origem": {
         "documento_id": "19U5JhTHfk8IbvWfdAAUg8Z81fwQ8wsji6m4vxTN9Ed8",
-        "ultima_alteracao_informada": "2026-12-04T04:09:17.532Z"
+        "ultima_alteracao_informada": "2026-12-08T01:41:21.549Z"
       }
     },
     {
       "arquivo": "03-requisitos.pdf",
-      "sha256": "6d5a7e4be7e7e073df415d543b74298595a1fa385dcde8f44c1aa674aa7ecc19",
-      "bytes": 271140,
+      "sha256": "1d2fb55ff84d12fb6eecfb727c20b4712cfeeb331570f3141b110653e750c638",
+      "bytes": 275679,
       "origem": {
         "documento_id": "1RTgG9fDY71_8hsncRQKWNd2cQGwRTQfo72xLAitwBaM",
-        "ultima_alteracao_informada": "2026-12-04T00:30:43.392Z"
+        "ultima_alteracao_informada": "2026-12-08T01:39:21.121Z"
       }
     },
     {
       "arquivo": "04-casos-de-uso.pdf",
-      "sha256": "cad91ef7bd89ce39219674e60ff90ca99c9ef85832c123660f8a9b25c510640e",
-      "bytes": 321752,
+      "sha256": "cb86d2f1b33882ed217366f1f481cdc0d38ed07928568bca77679c668831dd89",
+      "bytes": 324934,
       "origem": {
         "documento_id": "1h5T8l9PPBGralJYaTqjG0K-czRBrGok6tzWRCHenWOY",
-        "ultima_alteracao_informada": "2026-12-04T04:07:45.962Z"
+        "ultima_alteracao_informada": "2026-12-08T01:39:22.252Z"
       }
     },
     {
@@ -59,11 +59,11 @@
     },
     {
       "arquivo": "07-registro-implementacao.pdf",
-      "sha256": "3f3d90b82dfb4dbb66ffcbc7510aeb8bbfc0cb8cbc3f668c749897abb2be7c22",
-      "bytes": 334372,
+      "sha256": "4b7027585337f4dabb24260d7e95293acc063bb2da0c890292a883aa03663b53",
+      "bytes": 343746,
       "origem": {
         "documento_id": "1g3MnJfhbMFsDE-x42HemvypzXbAOh0wi3GPK7rwMqaM",
-        "ultima_alteracao_informada": "2026-12-04T04:12:38.866Z"
+        "ultima_alteracao_informada": "2026-12-08T01:39:23.193Z"
       }
     },
     {
@@ -117,5 +117,13 @@
         ]
       }
     }
-  ]
+  ],
+  "codigo_revisao": "5f2a5292a9c870bcca651f6d17924d961832ab12",
+  "revisao_etapa3": {
+    "codigo_corrigido": "5f2a5292a9c870bcca651f6d17924d961832ab12",
+    "pdf_paginas": 172,
+    "status_abnt": "conferencia_integral_pendente",
+    "implantado": false,
+    "instante_conferencia_utc": "2026-12-08T01:53:04.138137+00:00"
+  }
 }

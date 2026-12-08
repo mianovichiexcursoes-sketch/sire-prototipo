@@ -4,15 +4,15 @@ Publicação de 07/12/2026. **Os documentos completos estão nesta pasta e podem
 
 ## Situação desta publicação
 
-Este pacote disponibiliza os documentos existentes. **A monografia está em revisão após a banca:** propósito, coesão, citações, referências, apêndices e formatação ainda serão corrigidos. Os novos testes de segurança ainda não foram executados. Não se declara aprovação da banca ou conformidade ABNT nesta publicação.
+**A etapa de desenvolvimento e verificação foi executada:** a monografia recebeu revisão estrutural, seis apêndices e protocolo com evidências antes e depois das correções. A suíte foi repetida em SQLite e PostgreSQL 18.6; nove testes complementares passaram após correção da exportação CSV. A auditoria bibliográfica e institucional integral continua pendente. Não se declara aprovação da banca ou conformidade ABNT integral. Veja o [registro desta revisão](REVISAO_ETAPA3.md).
 
-A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendos posteriores. As notas sobre propostas e PRs não integradas foram preservadas. Leia os adendos finais antes de tratar uma descrição como funcionalidade publicada. Há diferenças entre a monografia e os documentos técnicos de dezembro; a publicação não elimina essas pendências.
+A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendos posteriores. As notas sobre propostas e PRs não integradas foram preservadas. Leia os adendos finais antes de tratar uma descrição como funcionalidade publicada. A monografia distingue o recorte original das extensões de dezembro; as fontes históricas e propostas não integradas foram preservadas como registros datados.
 
 ## Ordem sugerida de leitura
 
 | Material completo | Função |
 | --- | --- |
-| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto acadêmico disponível; ainda não é a entrega corrigida pós-banca. |
+| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 172 páginas, incluindo os apêndices A–F; auditoria bibliográfica e institucional ainda pendente. |
 | [Documentação de desenvolvimento](02-documentacao-desenvolvimento.pdf) | Processo, modelos, verificações, apêndices técnicos e adendos. |
 | [Especificação de requisitos](03-requisitos.pdf) | Requisitos, prioridades, escopo original e extensões. |
 | [Especificação de casos de uso](04-casos-de-uso.pdf) | Casos completos: atores, condições, fluxos principais, alternativos e exceções; UC01–UC14 e extensões identificadas. |
@@ -34,7 +34,7 @@ Os diagramas completos e seus comentários continuam disponíveis no documento d
 
 ## Requisitos, código, teste e evidência
 
-Os registros abaixo são cópias dos arquivos existentes no código de referência e preservam suas datas. As contagens e aprovações pertencem às rodadas descritas, não a um novo teste em 07/12.
+Os registros abaixo preservam suas datas. Para a execução de 07/12, consulte o [protocolo e os resultados](verificacao-2026-12-07/RELATORIO.md), as [decisões](verificacao-2026-12-07/DECISOES.md) e as saídas integrais em antes/depois. As contagens históricas continuam vinculadas às respectivas versões.
 
 - [Matriz de rastreabilidade](registros-tecnicos/RASTREABILIDADE.md).
 - [Verificação funcional original](registros-tecnicos/VERIFICACAO.md).
@@ -48,7 +48,7 @@ Alguns registros históricos conservam referências ao Drive. A leitura dos docu
 
 ## Código e reprodução
 
-O código mais recente consultado nesta publicação está na branch `etapa/postgresql-windows`, no commit **720dc3e31bbf0db343ed66758dce565bcb1656d8**. A `main` contém uma versão de código diferente; publicar os documentos aqui **não integra nem substitui as branches de implementação**.
+O código inicial examinado está em **720dc3e31bbf0db343ed66758dce565bcb1656d8**. A correção local e suas evidências estão na branch `revisao/desenvolvimento-verificacao-2026-12-07`, commit **5f2a5292a9c870bcca651f6d17924d961832ab12**. Essa correção não foi implantada no Render. A `main` contém uma versão de código diferente; publicar os documentos aqui **não integra nem substitui as branches de implementação**.
 
 - [Código de referência fixado](https://github.com/mianovichiexcursoes-sketch/sire-prototipo/tree/720dc3e31bbf0db343ed66758dce565bcb1656d8).
 - [Roteiro local de execução](REPRODUZIR.md).
@@ -61,6 +61,6 @@ A demonstração no Render tem ciclo de vida próprio. O commit acima identifica
 
 [Manifesto de arquivos](manifesto.json): identificação das fontes, datas de alteração informadas e SHA-256 de cada PDF. As nove cópias foram exportadas dos documentos editáveis existentes em 07/12/2026. Não se utilizou o PDF com comentários da banca para substituir a monografia.
 
-A disponibilização no GitHub complementa a entrega. Na monografia revisada, documentos necessários serão incorporados como apêndices e chamados no texto; esta pasta não substitui esses apêndices. O depósito institucional será tratado separadamente, se aplicável.
+A disponibilização no GitHub complementa a entrega. A monografia revisada já reúne os documentos essenciais como apêndices chamados no texto; esta pasta oferece cópias para consulta e não substitui esses apêndices. O depósito institucional será tratado separadamente, se aplicável.
 
 Pareceres internos, comentários da banca, declarações não verificadas, dados operacionais reais, bancos, arquivos .env e credenciais não integram esta publicação.

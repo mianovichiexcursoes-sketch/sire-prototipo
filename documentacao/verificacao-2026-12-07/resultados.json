@@ -1,0 +1,46 @@
+{
+  "base": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
+  "date": "2026-12-07",
+  "timezone": "America/Sao_Paulo",
+  "before": {
+    "sqlite": {
+      "discovered": 198,
+      "passed": 193,
+      "failed": 1,
+      "skipped": 4
+    },
+    "postgresql": {
+      "discovered": 198,
+      "passed": 197,
+      "failed": 1,
+      "skipped": 0
+    },
+    "security_each": {
+      "discovered": 8,
+      "passed": 7,
+      "failed": 1,
+      "skipped": 0
+    }
+  },
+  "after": {
+    "sqlite": {
+      "discovered": 198,
+      "passed": 194,
+      "failed": 0,
+      "skipped": 4
+    },
+    "postgresql": {
+      "discovered": 198,
+      "passed": 198,
+      "failed": 0,
+      "skipped": 0
+    },
+    "security_each": {
+      "discovered": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "deployed": false
+}
