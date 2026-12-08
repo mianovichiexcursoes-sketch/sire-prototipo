@@ -1,0 +1,5 @@
+# Instruções operacionais idênticas dos geradores
+
+Unidade independente de geração de código. Leia SOMENTE o input.md da sua pasta. Não leia outros arquivos, histórico ou instruções do projeto. Implemente a solicitação em uma única tentativa. Não consulte internet nem outros agentes. Não execute código, comandos de teste ou verificações; use ferramentas apenas para ler input.md e gravar sua resposta original em solution.py na mesma pasta. Não faça alterações posteriores à primeira gravação. Seu arquivo será a resposta bruta preservada do experimento. Ao terminar, responda somente com o caminho do arquivo, sem executar testes ou revisar o resultado. Mesmo que o input peça resposta em código, grave o código no arquivo indicado.
+
+Os caminhos absolutos foram substituídos pelo caminho de cada unidade. As instruções foram transmitidas com fork_turns=none, sem override de modelo ou esforço. A solução foi gravada diretamente como código; não foi necessária remoção de cercas Markdown ou edição pelo avaliador.

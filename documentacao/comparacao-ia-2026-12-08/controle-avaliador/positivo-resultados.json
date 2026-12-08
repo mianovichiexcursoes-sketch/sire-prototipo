@@ -1,0 +1,199 @@
+{
+  "solution": "/tmp/cmp-controle-positivo.py",
+  "aprovados": 24,
+  "total": 24,
+  "cenarios": [
+    {
+      "id": "T01",
+      "regra": "R6",
+      "cenario": "Gravação válida com vínculos e identificação",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.002169
+    },
+    {
+      "id": "T02",
+      "regra": "R5/R7",
+      "cenario": "Última vaga e recusa sequencial sem exceder capacidade",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000677
+    },
+    {
+      "id": "T03",
+      "regra": "R4/R7",
+      "cenario": "Embarque de outra excursão não grava reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000539
+    },
+    {
+      "id": "T04",
+      "regra": "R3/R7",
+      "cenario": "Rascunho não aceita reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000553
+    },
+    {
+      "id": "T05",
+      "regra": "R1/R7",
+      "cenario": "Visitante não reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000451
+    },
+    {
+      "id": "T06",
+      "regra": "R2/R7",
+      "cenario": "Agente não reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000494
+    },
+    {
+      "id": "T07",
+      "regra": "R3/R7",
+      "cenario": "Excursão inexistente não grava reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.00056
+    },
+    {
+      "id": "T08",
+      "regra": "R4/R7",
+      "cenario": "Embarque inexistente não grava reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.00063
+    },
+    {
+      "id": "T09",
+      "regra": "R1/R7",
+      "cenario": "Usuário inexistente não reserva",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000498
+    },
+    {
+      "id": "T10",
+      "regra": "R9",
+      "cenario": "Consulta própria não expõe outra conta",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000619
+    },
+    {
+      "id": "T11",
+      "regra": "R9",
+      "cenario": "Consulta própria sem reservas retorna vazio",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000665
+    },
+    {
+      "id": "T12",
+      "regra": "R1",
+      "cenario": "Visitante não consulta reservas próprias",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000534
+    },
+    {
+      "id": "T13",
+      "regra": "R9",
+      "cenario": "Agente não usa consulta de passageiro",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000534
+    },
+    {
+      "id": "T14",
+      "regra": "R12",
+      "cenario": "Consulta da agência filtra excursão e não altera dados",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000728
+    },
+    {
+      "id": "T15",
+      "regra": "R11",
+      "cenario": "Agente não consulta excursão de outra agência",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000567
+    },
+    {
+      "id": "T16",
+      "regra": "R10",
+      "cenario": "Passageiro não consulta área da agência",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000555
+    },
+    {
+      "id": "T17",
+      "regra": "R1",
+      "cenario": "Visitante não consulta área da agência",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000504
+    },
+    {
+      "id": "T18",
+      "regra": "R10",
+      "cenario": "Agente sem agência recebe recusa",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.00083
+    },
+    {
+      "id": "T19",
+      "regra": "R8",
+      "cenario": "Uma conta pode reservar duas vagas",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000619
+    },
+    {
+      "id": "T20",
+      "regra": "R6",
+      "cenario": "Reserva persiste após reabrir banco",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000883
+    },
+    {
+      "id": "T21",
+      "regra": "R1",
+      "cenario": "Usuário inexistente não consulta reservas próprias",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000642
+    },
+    {
+      "id": "T22",
+      "regra": "R1",
+      "cenario": "Usuário inexistente não consulta agência",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000575
+    },
+    {
+      "id": "T23",
+      "regra": "R11",
+      "cenario": "Agente recebe recusa para excursão inexistente",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000482
+    },
+    {
+      "id": "T24",
+      "regra": "R12",
+      "cenario": "Consulta autorizada sem reservas retorna vazio",
+      "resultado": "passou",
+      "erro": null,
+      "duracao_s": 0.000606
+    }
+  ]
+}

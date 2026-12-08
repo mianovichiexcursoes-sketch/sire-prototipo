@@ -1,0 +1,1 @@
+{"solution": "E02", "aprovados": 24, "total": 24}

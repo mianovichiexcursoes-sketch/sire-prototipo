@@ -1,0 +1,18 @@
+[
+  {
+    "autores": "Arora; Grundy; Abdelrazek",
+    "ano": 2023,
+    "versao": "arXiv v2, 01/11/2023, preprint; não confundir com capítulo de 2024",
+    "url": "https://arxiv.org/pdf/2310.13976",
+    "trechos_utilizados": "resumo e discussão das atividades de requisitos",
+    "acesso": "2026-12-08"
+  },
+  {
+    "autores": "Han et al.",
+    "ano": 2024,
+    "url": "https://aclanthology.org/2024.acl-long.730.pdf",
+    "doi": "10.18653/v1/2024.acl-long.730",
+    "trechos_utilizados": "resumo, introdução e vínculo requisitos-código-testes",
+    "acesso": "2026-12-08"
+  }
+]

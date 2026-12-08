@@ -1,0 +1,20 @@
+{
+  "mon": {
+    "paginas": 212,
+    "vazias": [],
+    "texto_fora_da_pagina": [],
+    "titulos_fora_da_pagina_do_sumario": []
+  },
+  "principal": {
+    "paginas": 136,
+    "vazias": [],
+    "texto_fora_da_pagina": [],
+    "titulos_fora_da_pagina_do_sumario": []
+  },
+  "registro": {
+    "paginas": 30,
+    "vazias": [],
+    "texto_fora_da_pagina": [],
+    "titulos_fora_da_pagina_do_sumario": []
+  }
+}

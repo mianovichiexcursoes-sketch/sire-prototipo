@@ -1,24 +1,24 @@
 {
   "data_publicacao": "2026-12-08",
-  "estado": "Especificação e modelagem das extensões consolidadas; pendências institucionais e bibliográficas mantidas",
+  "estado": "Ensaio exploratório de comparação executado e documentado; revisão institucional e bibliográfica integral pendente",
   "codigo_referencia": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
   "documentos": [
     {
       "arquivo": "01-monografia-em-revisao.pdf",
-      "sha256": "a25740a51e40a5a645d495c583db96ce73d4e0595a86f99f5052fa2780e79ebd",
-      "bytes": 4159366,
+      "sha256": "f06e3b48ee765c1e6d322b78d0ebf1535467caaea795d6bff9a93d06c10ec8b4",
+      "bytes": 4251449,
       "origem": {
         "documento_id": "1SPpcP6bf2Whsq3cCwjYRRDGqV45jsANOofaifG4b6jg",
-        "ultima_alteracao_informada": "2026-12-08T11:53:38.368Z"
+        "ultima_alteracao_informada": "2026-12-08T12:39:17.886Z"
       }
     },
     {
       "arquivo": "02-documentacao-desenvolvimento.pdf",
-      "sha256": "2028fa84d64941aee82750b7734bd9c1ea419a10275d49fea5fa0fb2ef47f5ff",
-      "bytes": 3749249,
+      "sha256": "f9558beec7d542a3b0f13f7508e258a4bc4a0147108a8c67aaf60d8b2af73efa",
+      "bytes": 3797893,
       "origem": {
         "documento_id": "19U5JhTHfk8IbvWfdAAUg8Z81fwQ8wsji6m4vxTN9Ed8",
-        "ultima_alteracao_informada": "2026-12-08T11:53:39.404Z"
+        "ultima_alteracao_informada": "2026-12-08T12:40:23.045Z"
       }
     },
     {
@@ -59,11 +59,11 @@
     },
     {
       "arquivo": "07-registro-implementacao.pdf",
-      "sha256": "238b8cf107d6250d4f414f5875df2982af178f4f7eadb499781a788a3e2ef9d0",
-      "bytes": 361762,
+      "sha256": "2af39b70bb6eef45b9ce0187773c139ef0cc8b6ff3e1960c24c72b5f6cbe47a2",
+      "bytes": 367416,
       "origem": {
         "documento_id": "1g3MnJfhbMFsDE-x42HemvypzXbAOh0wi3GPK7rwMqaM",
-        "ultima_alteracao_informada": "2026-12-08T11:50:50.817Z"
+        "ultima_alteracao_informada": "2026-12-08T12:34:58.503Z"
       }
     },
     {
@@ -197,5 +197,38 @@
     "novo_teste_funcional_executado": false,
     "implantacao_realizada": false,
     "instante_conferencia_utc": "2026-12-08T11:58:59.276394+00:00"
+  },
+  "comparacao_ia_20261208": {
+    "protocolo_commit": "ccf6f48411b704b091ba135be5a8b121e419efa2",
+    "implementacoes_por_condicao": 3,
+    "cenarios_por_implementacao": 24,
+    "resultados_por_condicao": {
+      "A": [
+        24,
+        24,
+        24
+      ],
+      "B": [
+        24,
+        24,
+        24
+      ]
+    },
+    "diferenca_media": 0,
+    "conclusao": "sem vantagem observada neste recorte; teto do avaliador",
+    "paginas_monografia": 212,
+    "apendices_monografia": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I"
+    ],
+    "paginas_desenvolvimento": 136,
+    "site_alterado": false
   }
 }

@@ -4,7 +4,9 @@ Publicação atualizada em 08/12/2026. **Os documentos completos estão nesta pa
 
 ## Situação desta publicação
 
-**Desenvolvimento, verificação e avaliação executados:** a monografia recebeu revisão estrutural, oito apêndices e evidências antes e depois das correções. A avaliação acrescentou reprodução por HTTP em uma cópia limpa, conferência bibliográfica parcial, diagramas do processo e da arquitetura e folha de aprovação com a composição informada pela autora. Data de aprovação, ficha catalográfica e conferência bibliográfica e institucional integral continuam pendentes. Consulte a [avaliação e continuidade](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md), a [matriz bibliográfica](avaliacao-etapa4/CONFERENCIA_BIBLIOGRAFICA.md) e o [registro histórico da etapa anterior](REVISAO_ETAPA3.md). Não se declara aprovação da banca ou conformidade ABNT integral.
+**Ensaio final da espiral — 08/12/2026:** seis implementações de um recorte do SIRE foram geradas em contextos separados. Texto corrido e requisitos/casos de uso estruturados tiveram 24/24 cenários atendidos em cada uma das três gerações de cada condição. Não foi observada vantagem entre condições. O protocolo foi publicado antes das respostas; consulte [método, códigos e resultados](comparacao-ia-2026-12-08/RESULTADOS.md). O ensaio está no Apêndice I da monografia, sem alteração do site.
+
+**Desenvolvimento, verificação e avaliação executados:** a monografia recebeu revisão estrutural, nove apêndices e evidências antes e depois das correções. A avaliação acrescentou reprodução por HTTP em uma cópia limpa, conferência bibliográfica parcial, diagramas do processo e da arquitetura e folha de aprovação com a composição informada pela autora. Data de aprovação, ficha catalográfica e conferência bibliográfica e institucional integral continuam pendentes. Consulte a [avaliação e continuidade](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md), a [matriz bibliográfica](avaliacao-etapa4/CONFERENCIA_BIBLIOGRAFICA.md) e o [registro histórico da etapa anterior](REVISAO_ETAPA3.md). Não se declara aprovação da banca ou conformidade ABNT integral.
 
 A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendos posteriores. As notas sobre propostas e PRs não integradas foram preservadas. Leia os adendos finais antes de tratar uma descrição como funcionalidade publicada. A monografia distingue o recorte original das extensões de dezembro; as fontes históricas e propostas não integradas foram preservadas como registros datados.
 
@@ -16,7 +18,7 @@ A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendo
 
 | Material completo | Função |
 | --- | --- |
-| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 202 páginas, incluindo os apêndices A–H; referências e elementos institucionais ainda têm pendências explicitadas na avaliação. |
+| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 212 páginas, incluindo os apêndices A–I; referências e elementos institucionais ainda têm pendências explicitadas na avaliação. |
 | [Documentação de desenvolvimento](02-documentacao-desenvolvimento.pdf) | Processo, modelos, verificações, apêndices técnicos e adendos. |
 | [Especificação de requisitos](03-requisitos.pdf) | Requisitos, prioridades, escopo original e extensões. |
 | [Especificação de casos de uso](04-casos-de-uso.pdf) | Casos completos: atores, condições, fluxos principais, alternativos e exceções; UC01–UC14 e extensões identificadas. |
