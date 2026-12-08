@@ -1,20 +1,22 @@
 # Documentação do SIRE para consulta da banca
 
-Publicação de 07/12/2026. **Os documentos completos estão nesta pasta e podem ser abertos ou baixados sem acesso ao Drive.**
+Publicação atualizada em 08/12/2026. **Os documentos completos estão nesta pasta e podem ser abertos ou baixados sem acesso ao Drive.**
 
 ## Situação desta publicação
 
-**Desenvolvimento, verificação e avaliação executados:** a monografia recebeu revisão estrutural, sete apêndices e evidências antes e depois das correções. A avaliação acrescentou reprodução por HTTP em uma cópia limpa, conferência bibliográfica parcial, diagramas do processo e da arquitetura e folha de aprovação com a composição informada pela autora. Data de aprovação, ficha catalográfica e conferência bibliográfica e institucional integral continuam pendentes. Consulte a [avaliação e continuidade](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md), a [matriz bibliográfica](avaliacao-etapa4/CONFERENCIA_BIBLIOGRAFICA.md) e o [registro histórico da etapa anterior](REVISAO_ETAPA3.md). Não se declara aprovação da banca ou conformidade ABNT integral.
+**Desenvolvimento, verificação e avaliação executados:** a monografia recebeu revisão estrutural, oito apêndices e evidências antes e depois das correções. A avaliação acrescentou reprodução por HTTP em uma cópia limpa, conferência bibliográfica parcial, diagramas do processo e da arquitetura e folha de aprovação com a composição informada pela autora. Data de aprovação, ficha catalográfica e conferência bibliográfica e institucional integral continuam pendentes. Consulte a [avaliação e continuidade](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md), a [matriz bibliográfica](avaliacao-etapa4/CONFERENCIA_BIBLIOGRAFICA.md) e o [registro histórico da etapa anterior](REVISAO_ETAPA3.md). Não se declara aprovação da banca ou conformidade ABNT integral.
 
 A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendos posteriores. As notas sobre propostas e PRs não integradas foram preservadas. Leia os adendos finais antes de tratar uma descrição como funcionalidade publicada. A monografia distingue o recorte original das extensões de dezembro; as fontes históricas e propostas não integradas foram preservadas como registros datados.
 
 ## Ordem sugerida de leitura
 
+**Consolidação aplicada:** requisitos 3.1, casos UC31–35, matriz atual e 12 vistas das extensões foram incorporados aos documentos oficiais e à monografia. Consulte o [registro das alterações e verificações](consolidacao-2026-12-08/README.md) e a [matriz atual](consolidacao-2026-12-08/MATRIZ_ATUAL.md).
+
 **Auditoria de 08/12/2026:** o confronto com o site no commit live `720dc3e` identificou cobertura documental parcial: requisitos de extensões dispersos, identificadores reutilizados e diagramas históricos sem representação completa da versão atual. Consulte o [relatório com correções propostas](auditoria-site-2026-12-08/RELATORIO.md) e a [matriz das 46 rotas](auditoria-site-2026-12-08/matriz-rotas.md). Essa auditoria não declara nova aprovação funcional nem altera os requisitos oficiais.
 
 | Material completo | Função |
 | --- | --- |
-| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 180 páginas, incluindo os apêndices A–G; referências e elementos institucionais ainda têm pendências explicitadas na avaliação. |
+| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 202 páginas, incluindo os apêndices A–H; referências e elementos institucionais ainda têm pendências explicitadas na avaliação. |
 | [Documentação de desenvolvimento](02-documentacao-desenvolvimento.pdf) | Processo, modelos, verificações, apêndices técnicos e adendos. |
 | [Especificação de requisitos](03-requisitos.pdf) | Requisitos, prioridades, escopo original e extensões. |
 | [Especificação de casos de uso](04-casos-de-uso.pdf) | Casos completos: atores, condições, fluxos principais, alternativos e exceções; UC01–UC14 e extensões identificadas. |
@@ -25,6 +27,10 @@ A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendo
 | [Definição da tecnologia](09-definicao-tecnologia.pdf) | Justificativas e decisões históricas de tecnologia. |
 
 ## Diagramas em arquivos separados
+
+**Modelagem atual das extensões:** [casos de uso](13-diagramas-casos-de-uso-atual.pdf), [classes](14-diagramas-classes-atual.pdf) e [modelo relacional](15-diagramas-relacional-atual.pdf). Os arquivos editáveis, o gerador e os limites estão na [consolidação](consolidacao-2026-12-08/README.md).
+
+**Diagramas históricos da baseline:**
 
 São extrações das páginas da documentação publicada acima, sem redesenho ou atualização de escopo. Os desenhos representam a baseline e não todo o esquema ampliado de dezembro.
 
@@ -61,7 +67,7 @@ A demonstração no Render tem ciclo de vida próprio. O commit acima identifica
 
 ## Proveniência e preservação
 
-[Manifesto de arquivos](manifesto.json): identificação das fontes, datas de alteração informadas e SHA-256 de cada PDF. As nove cópias foram exportadas dos documentos editáveis existentes em 07/12/2026. Não se utilizou o PDF com comentários da banca para substituir a monografia.
+[Manifesto de arquivos](manifesto.json): identificação das fontes, datas de alteração informadas e SHA-256 de cada PDF. As cópias iniciais foram exportadas em 07/12/2026; seis documentos oficiais foram atualizados e reexportados em 08/12/2026. O manifesto identifica as fontes de cada arquivo. Não se utilizou o PDF com comentários da banca para substituir a monografia.
 
 A disponibilização no GitHub complementa a entrega. A monografia revisada já reúne os documentos essenciais como apêndices chamados no texto; esta pasta oferece cópias para consulta e não substitui esses apêndices. O depósito institucional será tratado separadamente, se aplicável.
 

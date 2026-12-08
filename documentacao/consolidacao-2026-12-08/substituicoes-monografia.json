@@ -1,0 +1,18 @@
+[
+  {
+    "antes": "Modelagem: os três atores, os 14 casos de uso e as seis entidades caracterizam o recorte original. A especificação atual preserva essa referência e identifica separadamente as extensões, inclusive o ator Administrador e os casos UC15–UC20 e UC25–UC30. Os números reservados a propostas não integradas não representam funcionalidades verificadas. O conteúdo e as notas de versão estão nos Apêndices A e B.\n",
+    "depois": "Modelagem: os três atores, os 14 casos de uso e as seis entidades caracterizam o recorte original. As extensões abrangem o ator Administrador, UC15–UC20 e UC25–UC30 e os objetivos de acesso e conta UC31–UC35; o envio por e-mail permanece condicionado à configuração. A especificação está nos Apêndices A e B e as vistas atuais no Apêndice H. As Figuras 8–11 representam os objetivos por perfil; as Figuras 12–15 apresentam as classes; as Figuras 16–19 mostram as relações e os dados. Os identificadores reservados a propostas não integradas não representam funcionalidades verificadas.\n"
+  },
+  {
+    "antes": "Modelagem: Visual Paradigm Online, Free Edition, para casos de uso, classes e modelo relacional; sem Forward Engineering automático.\n",
+    "depois": "Modelagem: Visual Paradigm Online, Free Edition, para as figuras originais de casos de uso, classes e modelo relacional; Graphviz para as vistas complementares da especificação consolidada. A conferência relaciona identificadores, classes e associações ao código, sem Forward Engineering automático.\n"
+  },
+  {
+    "antes": "A Figura 5 apresenta o diagrama de classes da baseline ER-SIRE 2.1. As extensões posteriores são identificadas nas especificações e no registro técnico dos Apêndices A, B e D; a figura histórica não representa o banco ampliado de dezembro.\n",
+    "depois": "A Figura 5 apresenta o diagrama de classes da baseline ER-SIRE 2.1. As Figuras 12–15, no Apêndice H, complementam essa representação com as entidades e associações da versão ampliada, preservando a distinção entre os dois recortes.\n"
+  },
+  {
+    "antes": "A Figura 6 representa os vínculos das seis entidades da baseline ER-SIRE 2.1, com agência opcional no perfil. Ela documenta o recorte original, anterior às migrações de fotos, assentos e aprovação de agências, identificadas separadamente nos Apêndices A e D.\n",
+    "depois": "A Figura 6 representa os vínculos das seis entidades da baseline ER-SIRE 2.1, com agência opcional no perfil. As Figuras 16–19, no Apêndice H, apresentam o modelo relacional das extensões, incluindo os novos vínculos e suas cardinalidades.\n"
+  }
+]

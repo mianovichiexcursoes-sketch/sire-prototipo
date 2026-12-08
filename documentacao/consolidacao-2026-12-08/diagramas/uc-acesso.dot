@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+Visitante [shape=box, label="«ator»\nVisitante"];
+Passageiro [shape=box, label="«ator»\nPassageiro"];
+Agente [shape=box, label="«ator»\nAgente"];
+Administrador [shape=box, label="«ator»\nAdministrador"];
+subgraph cluster_sire { label="SIRE — Acesso e própria conta"; color="#888888";
+u1 [shape=ellipse,label="UC01\nCadastrar passageiro"];
+u2 [shape=ellipse,label="UC02\nAutenticar usuário"];
+u31 [shape=ellipse,label="UC31\nConsultar própria conta"];
+u32 [shape=ellipse,label="UC32\nConsultar código de recuperação"];
+u33 [shape=ellipse,label="UC33\nAlterar própria senha"];
+u34 [shape=ellipse,label="UC34\nRecuperar acesso por código"];
+u35 [shape=ellipse,label="UC35\nRecuperar por e-mail configurado",style="dashed"];
+}
+Visitante -> u1 [dir=none];
+Visitante -> u2 [dir=none];
+Visitante -> u34 [dir=none];
+Visitante -> u35 [dir=none];
+Passageiro -> u31 [dir=none];
+Passageiro -> u32 [dir=none];
+Passageiro -> u33 [dir=none];
+Agente -> u31 [dir=none];
+Agente -> u32 [dir=none];
+Agente -> u33 [dir=none];
+Administrador -> u31 [dir=none];
+Administrador -> u32 [dir=none];
+Administrador -> u33 [dir=none];
+}

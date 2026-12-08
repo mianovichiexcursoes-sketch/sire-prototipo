@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+Visitante [shape=box, label="«ator»\nVisitante"];
+Passageiro [shape=box, label="«ator»\nPassageiro"];
+subgraph cluster_sire { label="SIRE — Consulta e operações do passageiro"; color="#888888";
+u3 [shape=ellipse,label="UC03\nConsultar catálogo"];
+u4 [shape=ellipse,label="UC04\nPesquisar excursões"];
+u5 [shape=ellipse,label="UC05\nConsultar detalhes"];
+u10 [shape=ellipse,label="UC10\nRealizar reserva"];
+u11 [shape=ellipse,label="UC11\nSelecionar embarque"];
+u12 [shape=ellipse,label="UC12\nConsultar minhas reservas"];
+u16 [shape=ellipse,label="UC16\nSelecionar assento"];
+u20 [shape=ellipse,label="UC20\nFavoritar excursão"];
+u25 [shape=ellipse,label="UC25\nCompletar dados do viajante"];
+}
+Visitante -> u3 [dir=none];
+Visitante -> u4 [dir=none];
+Visitante -> u5 [dir=none];
+Passageiro -> u3 [dir=none];
+Passageiro -> u4 [dir=none];
+Passageiro -> u5 [dir=none];
+Passageiro -> u10 [dir=none];
+Passageiro -> u11 [dir=none];
+Passageiro -> u12 [dir=none];
+Passageiro -> u16 [dir=none];
+Passageiro -> u20 [dir=none];
+Passageiro -> u25 [dir=none];
+u10 -> u11 [style=dashed,constraint=false,label="«include»"];
+u16 -> u10 [style=dashed,constraint=false,label="«extend»\n[com mapa]"];
+}

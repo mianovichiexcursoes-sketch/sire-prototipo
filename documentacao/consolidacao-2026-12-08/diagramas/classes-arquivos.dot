@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+FotoExcursao [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>FotoExcursao</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>excursao : ref.<BR ALIGN="LEFT"/>drive_id : CharField</TD></TR></TABLE>>];
+ComprovacaoViagem [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>ComprovacaoViagem</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>excursao : ref.<BR ALIGN="LEFT"/>numero : CharField<BR ALIGN="LEFT"/>assinatura_lista : CharField<BR ALIGN="LEFT"/>enviada_por : ref. [0..1]</TD></TR></TABLE>>];
+User [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>User</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+Excursao [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>Excursao</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+FotoExcursao -> Excursao [label="excursao",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+ComprovacaoViagem -> Excursao [label="excursao",headlabel="1",taillabel="0..1",labeldistance=2.5,labelangle=30];
+ComprovacaoViagem -> User [label="enviada_por",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+}

@@ -1,0 +1,41 @@
+UC31 – Consultar dados da própria conta
+Descrição: permitir que o usuário consulte seus dados e encontre as ações da própria conta.
+Atores: Passageiro, Agente ou Administrador autenticado.
+Pré-condições: sessão válida.
+Fluxo principal: 1. O usuário abre Minha conta. 2. O sistema apresenta identificação, nome, e-mail, nascimento e perfil disponíveis, indicando dados ausentes. 3. O Passageiro navega entre Meus dados, Minhas reservas e Favoritos; o Agente acessa os atalhos pertinentes à sua agência.
+Alternativas: A1. Sem sessão, o sistema solicita autenticação. A2. Conta compartilhada recebe a indicação de que sua senha é administrada pela responsável da demonstração. A3. Perfil ausente é indicado sem conceder permissões adicionais.
+Pós-condições: dados próprios consultados; nenhuma edição de perfil é realizada.
+Rastreabilidade: AC-RF-01; RNF-01/02/03; minha_conta; minha_conta.html e _conta_menu.html; test_conta.py e test_viajantes_favoritos.py.
+UC32 – Consultar código de recuperação
+Descrição: permitir que uma conta individual autenticada obtenha seu código atual.
+Atores: Passageiro, Agente ou Administrador autenticado.
+Pré-condições: conta individual ativa e sessão válida.
+Fluxo principal: 1. O usuário abre Minha conta e seleciona Ver código de recuperação. 2. O sistema calcula e apresenta o código da própria conta com orientação de guarda segura.
+Alternativas: A1. Sem sessão, solicitar login. A2. Conta compartilhada recebe mensagem e não obtém código utilizável. A3. Após troca de senha ou da chave de derivação, o código anterior não deve ser considerado atual.
+Pós-condições: código apresentado somente ao titular; senha e chave secreta não exibidas; nenhuma tabela de código criada.
+Rastreabilidade: AC-RF-02; RNF-01/03; meu_codigo e recuperacao.codigo_de; test_recuperacao.py.
+UC33 – Alterar a própria senha
+Descrição: permitir a troca da senha de uma conta individual mediante a senha atual.
+Atores: Passageiro, Agente ou Administrador autenticado.
+Pré-condições: sessão válida em conta individual.
+Fluxo principal: 1. O usuário escolhe Trocar senha. 2. Informa senha atual, nova senha e confirmação. 3. O sistema valida os três campos e grava a nova senha. 4. Preserva a sessão corrente e apresenta o novo código de recuperação.
+Alternativas: A1. Senha atual incorreta, confirmação diferente ou senha inválida: informar erro e não alterar credencial. A2. Sem sessão: solicitar login. A3. Conta compartilhada: recusar a operação.
+Pós-condições: senha alterada somente no sucesso; código anterior inválido; outras sessões dependentes do estado anterior devem autenticar novamente.
+Rastreabilidade: AC-RF-03; RNF-01/03; TrocarSenhaView; trocar_senha.html; test_conta.py.
+UC34 – Recuperar acesso por código
+Descrição: permitir redefinição de senha sem sessão por identificação e código de recuperação.
+Atores: titular de conta individual, sem sessão.
+Pré-condições: possuir código válido da conta ativa.
+Fluxo principal: 1. O usuário abre Esqueci minha senha. 2. Informa usuário, código, nova senha e confirmação. 3. O sistema confere elegibilidade, limite de tentativas, código e nova senha. 4. Grava a nova senha e apresenta o novo código. 5. O usuário pode autenticar com a nova senha.
+Alternativas: A1. Usuário/código inválidos ou conta inelegível: mensagem genérica, sem revelar existência da conta. A2. Senha fraca ou confirmação diferente: apresentar erro sem gravação. A3. Limite de cinco tentativas inválidas por IP ou identificação na janela de uma hora: recusar nova tentativa nessa janela. A4. Identificação com grafia ambígua: exigir correspondência exata. A5. Código perdido ou invalidado: não prometer redefinição sem outro meio de acesso.
+Pós-condições: no sucesso, senha e código anteriores não autenticam; sessões anteriores perdem validade. No erro, credencial anterior preservada.
+Rastreabilidade: AC-RF-04; refinamento do RF-02; recuperar_por_codigo; RecuperacaoPorCodigoForm; test_recuperacao.py. O controle em memória não equivale a limitação distribuída entre instâncias.
+UC35 – Recuperar senha por e-mail configurado
+Descrição: permitir redefinição por link quando o provedor de e-mail e o domínio de recuperação estiverem configurados.
+Atores: titular de conta individual.
+Pré-condições: fluxo de e-mail ativado; conta ativa, elegível e com endereço cadastrado.
+Fluxo principal: 1. O usuário solicita recuperação por e-mail. 2. O sistema recebe o endereço e apresenta resposta neutra. 3. Quando elegível e dentro do limite, envia um link com token. 4. O usuário abre o link e informa nova senha e confirmação. 5. O sistema valida o token e a senha e confirma a redefinição.
+Alternativas: A1. Fluxo desativado: informar indisponibilidade, mantendo a recuperação por código. A2. Endereço inexistente, conta compartilhada, limite alcançado ou falha de envio: resposta neutra, sem confirmar existência de conta ou entrega. A3. Token inválido, expirado ou já consumido: não redefinir. A4. Senha inválida: permitir correção sem gravação.
+Pós-condições: no sucesso, senha alterada e token anterior não reutilizável. Uma página de solicitação concluída não comprova recebimento do e-mail.
+Rastreabilidade: AC-RF-05; RecuperarSenhaView e views de redefinição do Django; test_recuperacao.py. Testes com caixa de e-mail simulada não são evidência de entrega externa.
+

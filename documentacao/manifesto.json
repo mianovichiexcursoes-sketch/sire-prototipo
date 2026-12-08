@@ -1,42 +1,42 @@
 {
-  "data_publicacao": "2026-12-07",
-  "estado": "Desenvolvimento, verificação e avaliação documentados; reprodução HTTP em cópia limpa concluída; auditoria bibliográfica e institucional integral pendente",
+  "data_publicacao": "2026-12-08",
+  "estado": "Especificação e modelagem das extensões consolidadas; pendências institucionais e bibliográficas mantidas",
   "codigo_referencia": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
   "documentos": [
     {
       "arquivo": "01-monografia-em-revisao.pdf",
-      "sha256": "79932093be39d0d7a158f286d4c487d525428a379ef5878ecccfa1f6a998cb9a",
-      "bytes": 2261924,
+      "sha256": "a25740a51e40a5a645d495c583db96ce73d4e0595a86f99f5052fa2780e79ebd",
+      "bytes": 4159366,
       "origem": {
         "documento_id": "1SPpcP6bf2Whsq3cCwjYRRDGqV45jsANOofaifG4b6jg",
-        "ultima_alteracao_informada": "2026-12-08T02:29:18.450Z"
+        "ultima_alteracao_informada": "2026-12-08T11:53:38.368Z"
       }
     },
     {
       "arquivo": "02-documentacao-desenvolvimento.pdf",
-      "sha256": "71dc69733affaf20f567e5c1da70544d22b85705a990c0f8838067302227837f",
-      "bytes": 1864551,
+      "sha256": "2028fa84d64941aee82750b7734bd9c1ea419a10275d49fea5fa0fb2ef47f5ff",
+      "bytes": 3749249,
       "origem": {
         "documento_id": "19U5JhTHfk8IbvWfdAAUg8Z81fwQ8wsji6m4vxTN9Ed8",
-        "ultima_alteracao_informada": "2026-12-08T01:41:21.549Z"
+        "ultima_alteracao_informada": "2026-12-08T11:53:39.404Z"
       }
     },
     {
       "arquivo": "03-requisitos.pdf",
-      "sha256": "1d2fb55ff84d12fb6eecfb727c20b4712cfeeb331570f3141b110653e750c638",
-      "bytes": 275679,
+      "sha256": "6a5c65ce43a88532fc2767236160942fb8f1289c80c4c076161156581fcf66ae",
+      "bytes": 315046,
       "origem": {
         "documento_id": "1RTgG9fDY71_8hsncRQKWNd2cQGwRTQfo72xLAitwBaM",
-        "ultima_alteracao_informada": "2026-12-08T01:39:21.121Z"
+        "ultima_alteracao_informada": "2026-12-08T11:37:56.055Z"
       }
     },
     {
       "arquivo": "04-casos-de-uso.pdf",
-      "sha256": "cb86d2f1b33882ed217366f1f481cdc0d38ed07928568bca77679c668831dd89",
-      "bytes": 324934,
+      "sha256": "6bb44daea83f06c112639b5ffe1c2b93e680f868b4fb88ab7c840a0e06f9dbbe",
+      "bytes": 365049,
       "origem": {
         "documento_id": "1h5T8l9PPBGralJYaTqjG0K-czRBrGok6tzWRCHenWOY",
-        "ultima_alteracao_informada": "2026-12-08T01:39:22.252Z"
+        "ultima_alteracao_informada": "2026-12-08T11:41:12.111Z"
       }
     },
     {
@@ -50,20 +50,20 @@
     },
     {
       "arquivo": "06-especificacao-catalogo-ficha.pdf",
-      "sha256": "a767a40134608765f37d3ad91a4b8deba3217a5393a48f468c5a581513155a12",
-      "bytes": 145833,
+      "sha256": "70992db7105574be8eaefdc8e5a1648dcf517feceb0ab072a61db3095bb1df13",
+      "bytes": 162701,
       "origem": {
         "documento_id": "1EKm59rEfdHFgK0Ze5EfxBc5AC1g4hwfx1UVogbXL7Is",
-        "ultima_alteracao_informada": "2026-11-27T12:45:01.858Z"
+        "ultima_alteracao_informada": "2026-12-08T11:37:57.686Z"
       }
     },
     {
       "arquivo": "07-registro-implementacao.pdf",
-      "sha256": "d189438b9552a7e662c88308caa61b50613f4899b113c47bced13c983f606e22",
-      "bytes": 354941,
+      "sha256": "238b8cf107d6250d4f414f5875df2982af178f4f7eadb499781a788a3e2ef9d0",
+      "bytes": 361762,
       "origem": {
         "documento_id": "1g3MnJfhbMFsDE-x42HemvypzXbAOh0wi3GPK7rwMqaM",
-        "ultima_alteracao_informada": "2026-12-08T02:22:40.735Z"
+        "ultima_alteracao_informada": "2026-12-08T11:50:50.817Z"
       }
     },
     {
@@ -116,6 +116,33 @@
           45
         ]
       }
+    },
+    {
+      "arquivo": "13-diagramas-casos-de-uso-atual.pdf",
+      "sha256": "33465493358caa8973a176e081197992cad93ddbcbb9e27cf5cc2566e4ce4f20",
+      "bytes": 83841,
+      "origem": {
+        "gerador": "consolidacao-2026-12-08/gerar_diagramas.py",
+        "codigo": "720dc3e31bbf0db343ed66758dce565bcb1656d8"
+      }
+    },
+    {
+      "arquivo": "14-diagramas-classes-atual.pdf",
+      "sha256": "df243fc590b696dce0084d035c5fda9f5751e3046457d6f5be16cd8900c3c027",
+      "bytes": 77845,
+      "origem": {
+        "gerador": "consolidacao-2026-12-08/gerar_diagramas.py",
+        "codigo": "720dc3e31bbf0db343ed66758dce565bcb1656d8"
+      }
+    },
+    {
+      "arquivo": "15-diagramas-relacional-atual.pdf",
+      "sha256": "838b6558090180059f442646871b6eaa61ec51dbac0042a4126b9d97293e0b48",
+      "bytes": 82626,
+      "origem": {
+        "gerador": "consolidacao-2026-12-08/gerar_diagramas.py",
+        "codigo": "720dc3e31bbf0db343ed66758dce565bcb1656d8"
+      }
     }
   ],
   "codigo_revisao": "5f2a5292a9c870bcca651f6d17924d961832ab12",
@@ -149,5 +176,26 @@
     "data_aprovacao_e_ficha": "a tratar pela autora com o professor",
     "status_abnt": "conferência parcial; conformidade integral não declarada",
     "instante_conferencia_utc": "2026-12-08T02:36:52.175347+00:00"
+  },
+  "consolidacao_20261208": {
+    "monografia_paginas": 202,
+    "desenvolvimento_paginas": 129,
+    "apendices_monografia": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "entidades": 14,
+    "relacoes_declaradas": 23,
+    "vistas_novas": 12,
+    "codigo_alterado": false,
+    "novo_teste_funcional_executado": false,
+    "implantacao_realizada": false,
+    "instante_conferencia_utc": "2026-12-08T11:58:59.276394+00:00"
   }
 }

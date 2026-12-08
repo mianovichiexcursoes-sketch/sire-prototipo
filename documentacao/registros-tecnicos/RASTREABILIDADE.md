@@ -1,5 +1,8 @@
 # Rastreabilidade — ER-SIRE 2.1
 
+> Situação atual: consulte a [consolidação documental de 08/12](../consolidacao-2026-12-08/README.md) e a [matriz vigente](../consolidacao-2026-12-08/MATRIZ_ATUAL.md). O conteúdo abaixo preserva a auditoria ou o registro histórico.
+
+
 Fontes originais consultadas em 20/10/2026, sem alteração:
 
 - [Guia de Implementação](https://docs.google.com/document/d/1QzjUnoxF9MBukMQEexTuzK1O16czpMIParG5QgSab8U/edit).

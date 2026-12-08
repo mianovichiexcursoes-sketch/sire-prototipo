@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+Excursao [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>Excursao</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>titulo : CharField<BR ALIGN="LEFT"/>data_saida : DateField<BR ALIGN="LEFT"/>capacidade : PositiveIntegerField<BR ALIGN="LEFT"/>status : CharField<BR ALIGN="LEFT"/>agencia : ref.<BR ALIGN="LEFT"/>modelo_onibus : ref. [0..1]</TD></TR></TABLE>>];
+ModeloOnibus [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>ModeloOnibus</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>agencia : ref.<BR ALIGN="LEFT"/>nome : CharField<BR ALIGN="LEFT"/>poltronas_andar_1 : PositiveSmallIntegerField<BR ALIGN="LEFT"/>poltronas_andar_2 : PositiveSmallIntegerField</TD></TR></TABLE>>];
+LocalEmbarque [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>LocalEmbarque</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>agencia : ref.<BR ALIGN="LEFT"/>nome : CharField</TD></TR></TABLE>>];
+PontoEmbarque [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>PontoEmbarque</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>excursao : ref.</TD></TR></TABLE>>];
+Assento [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>Assento</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>excursao : ref.<BR ALIGN="LEFT"/>numero : PositiveSmallIntegerField<BR ALIGN="LEFT"/>andar : PositiveSmallIntegerField</TD></TR></TABLE>>];
+Agencia [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>Agencia</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+Excursao -> Agencia [label="agencia",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Excursao -> ModeloOnibus [label="modelo_onibus",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+ModeloOnibus -> Agencia [label="agencia",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+LocalEmbarque -> Agencia [label="agencia",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+PontoEmbarque -> Excursao [label="excursao",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Assento -> Excursao [label="excursao",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+}

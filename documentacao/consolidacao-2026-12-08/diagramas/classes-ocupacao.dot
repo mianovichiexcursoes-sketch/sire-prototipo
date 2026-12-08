@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+Reserva [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>Reserva</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>data_reserva : DateTimeField<BR ALIGN="LEFT"/>passageiro : ref.<BR ALIGN="LEFT"/>excursao : ref.<BR ALIGN="LEFT"/>ponto_embarque : ref.<BR ALIGN="LEFT"/>assento : ref. [0..1]<BR ALIGN="LEFT"/>nome_viajante : CharField<BR ALIGN="LEFT"/>rg_numero : CharField<BR ALIGN="LEFT"/>cpf : CharField</TD></TR></TABLE>>];
+VendaExterna [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>VendaExterna</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>excursao : ref.<BR ALIGN="LEFT"/>rg_numero : CharField<BR ALIGN="LEFT"/>cpf : CharField<BR ALIGN="LEFT"/>ponto_embarque : ref. [0..1]<BR ALIGN="LEFT"/>assento : ref. [0..1]<BR ALIGN="LEFT"/>registrada_por : ref. [0..1]</TD></TR></TABLE>>];
+Favorito [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>Favorito</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>usuario : ref.<BR ALIGN="LEFT"/>excursao : ref.</TD></TR></TABLE>>];
+User [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>User</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+Excursao [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>Excursao</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+PontoEmbarque [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>PontoEmbarque</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+Assento [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#eeeeee"><TR><TD><B>Assento</B></TD></TR><TR><TD ALIGN="LEFT">«ref.»</TD></TR></TABLE>>];
+Reserva -> User [label="passageiro",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Reserva -> Excursao [label="excursao",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Reserva -> PontoEmbarque [label="ponto_embarque",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Reserva -> Assento [label="assento",headlabel="0..1",taillabel="0..1",labeldistance=2.5,labelangle=30];
+VendaExterna -> Excursao [label="excursao",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+VendaExterna -> PontoEmbarque [label="ponto_embarque",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+VendaExterna -> Assento [label="assento",headlabel="0..1",taillabel="0..1",labeldistance=2.5,labelangle=30];
+VendaExterna -> User [label="registrada_por",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Favorito -> User [label="usuario",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+Favorito -> Excursao [label="excursao",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+}

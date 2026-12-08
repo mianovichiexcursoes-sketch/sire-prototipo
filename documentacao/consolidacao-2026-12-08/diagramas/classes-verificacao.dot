@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+User [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>User</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>username : String<BR ALIGN="LEFT"/>email : String<BR ALIGN="LEFT"/>is_staff : Boolean</TD></TR></TABLE>>];
+PerfilUsuario [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>PerfilUsuario</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>usuario : ref.<BR ALIGN="LEFT"/>tipo : CharField<BR ALIGN="LEFT"/>agencia : ref. [0..1]</TD></TR></TABLE>>];
+Agencia [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>Agencia</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>nome : CharField<BR ALIGN="LEFT"/>status : CharField<BR ALIGN="LEFT"/>email : EmailField<BR ALIGN="LEFT"/>analisada_por : ref. [0..1]</TD></TR></TABLE>>];
+ComprovanteAgencia [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>ComprovanteAgencia</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>agencia : ref.<BR ALIGN="LEFT"/>tipo : CharField<BR ALIGN="LEFT"/>numero : CharField</TD></TR></TABLE>>];
+Agencia -> User [label="analisada_por",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+ComprovanteAgencia -> Agencia [label="agencia",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+PerfilUsuario -> User [label="usuario",headlabel="1",taillabel="0..1",labeldistance=2.5,labelangle=30];
+PerfilUsuario -> Agencia [label="agencia",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+}

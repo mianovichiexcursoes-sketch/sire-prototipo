@@ -1,0 +1,44 @@
+{
+  "01-monografia-em-revisao.pdf": {
+    "paginas": 202,
+    "paginas_vazias": [],
+    "texto_fora_da_pagina": [],
+    "sha256": "a25740a51e40a5a645d495c583db96ce73d4e0595a86f99f5052fa2780e79ebd"
+  },
+  "02-documentacao-desenvolvimento.pdf": {
+    "paginas": 129,
+    "paginas_vazias": [],
+    "texto_fora_da_pagina": [],
+    "sha256": "2028fa84d64941aee82750b7734bd9c1ea419a10275d49fea5fa0fb2ef47f5ff"
+  },
+  "03-requisitos.pdf": {
+    "paginas": 34,
+    "paginas_vazias": [],
+    "texto_fora_da_pagina": [],
+    "sha256": "6a5c65ce43a88532fc2767236160942fb8f1289c80c4c076161156581fcf66ae"
+  },
+  "04-casos-de-uso.pdf": {
+    "paginas": 37,
+    "paginas_vazias": [],
+    "texto_fora_da_pagina": [],
+    "sha256": "6bb44daea83f06c112639b5ffe1c2b93e680f868b4fb88ab7c840a0e06f9dbbe"
+  },
+  "06-especificacao-catalogo-ficha.pdf": {
+    "paginas": 8,
+    "paginas_vazias": [],
+    "texto_fora_da_pagina": [],
+    "sha256": "70992db7105574be8eaefdc8e5a1648dcf517feceb0ab072a61db3095bb1df13"
+  },
+  "07-registro-implementacao.pdf": {
+    "paginas": 30,
+    "paginas_vazias": [],
+    "texto_fora_da_pagina": [],
+    "sha256": "238b8cf107d6250d4f414f5875df2982af178f4f7eadb499781a788a3e2ef9d0"
+  },
+  "escopo": {
+    "verificacao_documental": true,
+    "novos_testes_funcionais": false,
+    "deploy": false,
+    "codigo": "720dc3e31bbf0db343ed66758dce565bcb1656d8"
+  }
+}

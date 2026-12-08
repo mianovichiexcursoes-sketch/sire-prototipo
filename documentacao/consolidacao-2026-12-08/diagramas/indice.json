@@ -1,0 +1,233 @@
+{
+  "codigo": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
+  "figuras": [
+    {
+      "arquivo": "uc-acesso",
+      "titulo": "Acesso e própria conta"
+    },
+    {
+      "arquivo": "uc-passageiro",
+      "titulo": "Consulta e operações do passageiro"
+    },
+    {
+      "arquivo": "uc-agente",
+      "titulo": "Gestão de excursões e ocupação"
+    },
+    {
+      "arquivo": "uc-verificacao",
+      "titulo": "Consultas e verificação de agências e viagens"
+    },
+    {
+      "arquivo": "classes-viagem",
+      "titulo": "Classes — Excursões, ônibus e embarques"
+    },
+    {
+      "arquivo": "classes-ocupacao",
+      "titulo": "Classes — Reservas, vendas externas e favoritos"
+    },
+    {
+      "arquivo": "classes-verificacao",
+      "titulo": "Classes — Contas, agências e documentos cadastrais"
+    },
+    {
+      "arquivo": "classes-arquivos",
+      "titulo": "Classes — Fotos e comprovação de viagem"
+    },
+    {
+      "arquivo": "relacional-viagem",
+      "titulo": "Relacional — Excursões, ônibus e embarques"
+    },
+    {
+      "arquivo": "relacional-ocupacao",
+      "titulo": "Relacional — Reservas, vendas externas e favoritos"
+    },
+    {
+      "arquivo": "relacional-verificacao",
+      "titulo": "Relacional — Contas, agências e documentos cadastrais"
+    },
+    {
+      "arquivo": "relacional-arquivos",
+      "titulo": "Relacional — Fotos e comprovação de viagem"
+    }
+  ],
+  "classes": [
+    "Agencia",
+    "ComprovanteAgencia",
+    "PerfilUsuario",
+    "Excursao",
+    "ModeloOnibus",
+    "LocalEmbarque",
+    "PontoEmbarque",
+    "Assento",
+    "Reserva",
+    "VendaExterna",
+    "FotoExcursao",
+    "Favorito",
+    "ComprovacaoViagem",
+    "User"
+  ],
+  "relacoes": [
+    {
+      "origem": "Agencia",
+      "destino": "User",
+      "campo": "analisada_por",
+      "opcional": true,
+      "um_para_um": false
+    },
+    {
+      "origem": "ComprovanteAgencia",
+      "destino": "Agencia",
+      "campo": "agencia",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "PerfilUsuario",
+      "destino": "User",
+      "campo": "usuario",
+      "opcional": false,
+      "um_para_um": true
+    },
+    {
+      "origem": "PerfilUsuario",
+      "destino": "Agencia",
+      "campo": "agencia",
+      "opcional": true,
+      "um_para_um": false
+    },
+    {
+      "origem": "Excursao",
+      "destino": "Agencia",
+      "campo": "agencia",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Excursao",
+      "destino": "ModeloOnibus",
+      "campo": "modelo_onibus",
+      "opcional": true,
+      "um_para_um": false
+    },
+    {
+      "origem": "ModeloOnibus",
+      "destino": "Agencia",
+      "campo": "agencia",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "LocalEmbarque",
+      "destino": "Agencia",
+      "campo": "agencia",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "PontoEmbarque",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Assento",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Reserva",
+      "destino": "User",
+      "campo": "passageiro",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Reserva",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Reserva",
+      "destino": "PontoEmbarque",
+      "campo": "ponto_embarque",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Reserva",
+      "destino": "Assento",
+      "campo": "assento",
+      "opcional": true,
+      "um_para_um": true
+    },
+    {
+      "origem": "VendaExterna",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "VendaExterna",
+      "destino": "PontoEmbarque",
+      "campo": "ponto_embarque",
+      "opcional": true,
+      "um_para_um": false
+    },
+    {
+      "origem": "VendaExterna",
+      "destino": "Assento",
+      "campo": "assento",
+      "opcional": true,
+      "um_para_um": true
+    },
+    {
+      "origem": "VendaExterna",
+      "destino": "User",
+      "campo": "registrada_por",
+      "opcional": true,
+      "um_para_um": false
+    },
+    {
+      "origem": "FotoExcursao",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Favorito",
+      "destino": "User",
+      "campo": "usuario",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "Favorito",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": false
+    },
+    {
+      "origem": "ComprovacaoViagem",
+      "destino": "Excursao",
+      "campo": "excursao",
+      "opcional": false,
+      "um_para_um": true
+    },
+    {
+      "origem": "ComprovacaoViagem",
+      "destino": "User",
+      "campo": "enviada_por",
+      "opcional": true,
+      "um_para_um": false
+    }
+  ],
+  "nota": "Classes: atributos centrais; relacional: campos declarados e arquivo herdado. User simplificado; vistas compartilham referências. UC35 é condicional e não comprova envio real."
+}

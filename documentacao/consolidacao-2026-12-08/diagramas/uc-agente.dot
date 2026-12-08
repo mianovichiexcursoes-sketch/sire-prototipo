@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+Agente [shape=box, label="«ator»\nAgente"];
+subgraph cluster_sire { label="SIRE — Gestão de excursões e ocupação"; color="#888888";
+u6 [shape=ellipse,label="UC06\nCadastrar excursão"];
+u7 [shape=ellipse,label="UC07\nEditar excursão"];
+u8 [shape=ellipse,label="UC08\nCadastrar embarque"];
+u9 [shape=ellipse,label="UC09\nPublicar excursão"];
+u15 [shape=ellipse,label="UC15\nDefinir ônibus do pacote"];
+u17 [shape=ellipse,label="UC17\nManter modelo de ônibus"];
+u18 [shape=ellipse,label="UC18\nManter local de embarque"];
+u19 [shape=ellipse,label="UC19\nRegistrar e liberar venda externa"];
+}
+Agente -> u6 [dir=none];
+Agente -> u7 [dir=none];
+Agente -> u8 [dir=none];
+Agente -> u9 [dir=none];
+Agente -> u15 [dir=none];
+Agente -> u17 [dir=none];
+Agente -> u18 [dir=none];
+Agente -> u19 [dir=none];
+}

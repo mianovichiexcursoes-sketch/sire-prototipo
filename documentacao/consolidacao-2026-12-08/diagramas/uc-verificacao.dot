@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+Visitante [shape=box, label="«ator»\nVisitante"];
+Agente [shape=box, label="«ator»\nAgente"];
+Administrador [shape=box, label="«ator»\nAdministrador"];
+subgraph cluster_sire { label="SIRE — Consultas e verificação de agências e viagens"; color="#888888";
+u13 [shape=ellipse,label="UC13\nConsultar reservas da agência"];
+u14 [shape=ellipse,label="UC14\nConsultar passageiros"];
+u26 [shape=ellipse,label="UC26\nEmitir lista de passageiros"];
+u27 [shape=ellipse,label="UC27\nRegistrar comprovação da viagem"];
+u28 [shape=ellipse,label="UC28\nCadastrar agência"];
+u29 [shape=ellipse,label="UC29\nEnviar comprovantes"];
+u30 [shape=ellipse,label="UC30\nAnalisar agência"];
+}
+Visitante -> u28 [dir=none];
+Agente -> u13 [dir=none];
+Agente -> u14 [dir=none];
+Agente -> u26 [dir=none];
+Agente -> u27 [dir=none];
+Agente -> u29 [dir=none];
+Administrador -> u30 [dir=none];
+}

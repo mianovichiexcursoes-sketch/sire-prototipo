@@ -1,5 +1,8 @@
 # Auditoria do SIRE publicado versus requisitos, casos de uso e diagramas
 
+> Situação atual: consulte a [consolidação documental de 08/12](../consolidacao-2026-12-08/README.md) e a [matriz vigente](../consolidacao-2026-12-08/MATRIZ_ATUAL.md). O conteúdo abaixo preserva a auditoria ou o registro histórico.
+
+
 **Data:** 08/12/2026, America/Sao_Paulo. **Conclusão: a cobertura documental ainda é parcial.** As funcionalidades não estão ausentes de toda a documentação, mas os requisitos, casos de uso, modelos e registros não formam ainda uma versão atual única e inequívoca.
 
 ## Fonte executável confirmada

@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.7", dpi=180, splines=polyline];
+node [fontname="Arial", fontsize=12];
+edge [fontname="Arial", fontsize=10, labelfontsize=9, arrowsize=0.7];
+User [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>User</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>username : String<BR ALIGN="LEFT"/>email : String<BR ALIGN="LEFT"/>is_staff : Boolean</TD></TR></TABLE>>];
+PerfilUsuario [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>PerfilUsuario</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>usuario : FK<BR ALIGN="LEFT"/>tipo : CharField<BR ALIGN="LEFT"/>agencia : FK [0..1]<BR ALIGN="LEFT"/>data_nascimento : DateField [0..1]</TD></TR></TABLE>>];
+Agencia [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>Agencia</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>nome : CharField<BR ALIGN="LEFT"/>status : CharField<BR ALIGN="LEFT"/>cnpj : CharField<BR ALIGN="LEFT"/>cadastur : CharField<BR ALIGN="LEFT"/>responsavel : CharField<BR ALIGN="LEFT"/>telefone : CharField<BR ALIGN="LEFT"/>email : EmailField<BR ALIGN="LEFT"/>enviada_em : DateTimeField [0..1]<BR ALIGN="LEFT"/>analisada_em : DateTimeField [0..1]<BR ALIGN="LEFT"/>analisada_por : FK [0..1]<BR ALIGN="LEFT"/>parecer : TextField</TD></TR></TABLE>>];
+ComprovanteAgencia [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#ffffff"><TR><TD><B>ComprovanteAgencia</B></TD></TR><TR><TD ALIGN="LEFT">id : PK<BR ALIGN="LEFT"/>agencia : FK<BR ALIGN="LEFT"/>tipo : CharField<BR ALIGN="LEFT"/>numero : CharField<BR ALIGN="LEFT"/>validade : DateField [0..1]<BR ALIGN="LEFT"/>enviado_em : DateTimeField<BR ALIGN="LEFT"/>situacao : CharField<BR ALIGN="LEFT"/>motivo : CharField<BR ALIGN="LEFT"/>arquivo : Binary (herdado)<BR ALIGN="LEFT"/>nome_arquivo : String (herdado)<BR ALIGN="LEFT"/>tipo_arquivo : String (herdado)</TD></TR></TABLE>>];
+Agencia -> User [label="analisada_por",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+ComprovanteAgencia -> Agencia [label="agencia",headlabel="1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+PerfilUsuario -> User [label="usuario",headlabel="1",taillabel="0..1",labeldistance=2.5,labelangle=30];
+PerfilUsuario -> Agencia [label="agencia",headlabel="0..1",taillabel="0..*",labeldistance=2.5,labelangle=30];
+}
