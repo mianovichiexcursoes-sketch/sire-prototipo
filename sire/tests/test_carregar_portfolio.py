@@ -40,15 +40,26 @@ class CarregarPortfolio(TestCase):
                 self.assertTrue(excursao.descricao and excursao.inclusos and excursao.roteiro)
 
     def test_segunda_execucao_nao_duplica_nem_altera(self):
-        rodar()
-        primeira = Excursao.objects.order_by("id").first()
-        primeira.valor = 1
-        primeira.save()
-        total = Excursao.objects.count()
-        rodar()
-        self.assertEqual(Excursao.objects.count(), total)
-        primeira.refresh_from_db()
-        self.assertEqual(primeira.valor, 1)
+        # Itens marcados "ajustar" têm outra regra, ver AjustePelasArtes.
+        # A fixture relativa impede que a passagem do calendário escolha
+        # um item diferente e torne esta asserção contraditória.
+        from copy import deepcopy
+        from datetime import timedelta
+        item = deepcopy(next(i for i in ITENS["excursoes"] if not i.get("ajustar")))
+        item["saida"] = (date.today() + timedelta(days=30)).isoformat()
+        item["retorno"] = (date.today() + timedelta(days=31)).isoformat()
+        dados = {**ITENS, "excursoes": [item]}
+        with patch("sire.management.commands.carregar_portfolio.DADOS") as arquivo:
+            arquivo.read_text.return_value = json.dumps(dados)
+            rodar()
+            primeira = Excursao.objects.get(titulo=item["titulo"])
+            primeira.valor = 1
+            primeira.save()
+            total = Excursao.objects.count()
+            rodar()
+            self.assertEqual(Excursao.objects.count(), total)
+            primeira.refresh_from_db()
+            self.assertEqual(primeira.valor, 1)
 
     def test_fotos_existem_no_repositorio(self):
         pasta = DADOS.parent / "fotos"

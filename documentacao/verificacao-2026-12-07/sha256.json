@@ -1,0 +1,15 @@
+{
+  "DECISOES.md": "16318a06bf04879273a591f0ca1e4951595ef5c03b844a2fe99ab934735f1a6a",
+  "RELATORIO.md": "f3ade529264eaed5183fe4c9a8d8f8bc1a721006429228fdf73bf15681e5830b",
+  "antes/fotos-postgresql.log": "900f98657e78d0320fc406573ed6c326125c39f0e83d443633772850947a12d0",
+  "antes/seguranca-postgresql.log": "d3f9c6d67f438202490c6bd6832b34bdb1d8a5e3ae7d86c07398bb51298cd19b",
+  "antes/seguranca-sqlite.log": "fc56a41921465471343dfd4b37b2622d57b8bcd566fd0c84a5d679e1e5feae8c",
+  "antes/suite-postgresql.log": "55e0d41c88cf5ebcaa8659cbd01aa4d43ba4ffbcf8500ba0ee10b16d1fe00928",
+  "antes/suite-sqlite.log": "cb5e119599f6dd8a96f808e9f28a01b56df439ea70a11fbb0882a876902df837",
+  "depois/seguranca-postgresql.log": "e518a48a9d6e4fe076fb9a7b4f3f484a7d13198378d7762e88b35a435767ee4d",
+  "depois/seguranca-sqlite.log": "2ad72076dd01c41b46b69ee9ddf870c62e708218f5213effde9d02bab1542c33",
+  "depois/suite-postgresql.log": "b911c35ffa8ef876e7b23881fb5eb69c3cc73a60de33ac7afbf7d9f6d63e97d6",
+  "depois/suite-sqlite.log": "021f052d1a58872550d8aa1598671003b3935aa608b128abb8bc1ba477438951",
+  "resultados.json": "0f34b4186d1a23208db7d90d2a6ae7fd4302d9cd328ba52b7fa215ecdbe79cf2",
+  "test_seguranca_revisao.py": "fa1e2319d580fa20d11a68bb1ab0b6bdbf73ca65c21998ce57cf3b0580f27cca"
+}

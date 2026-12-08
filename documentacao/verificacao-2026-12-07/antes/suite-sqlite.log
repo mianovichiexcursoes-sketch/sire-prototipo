@@ -1,0 +1,45 @@
+Creating test database for alias 'default'...
+..................................................F.......................................................................................[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+...[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+.[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] WARNING Recuperação por código: limite de tentativas atingido.
+.[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+.[sire.recuperacao] INFO Recuperação por código: senha redefinida.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+.[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+[sire.recuperacao] INFO Recuperação por código: tentativa recusada.
+.[sire.recuperacao] INFO Recuperação por código: senha redefinida.
+.[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 0.
+.[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] WARNING Recuperação de senha: limite de pedidos atingido.
+[sire.recuperacao] WARNING Recuperação de senha: limite de pedidos atingido.
+[sire.recuperacao] WARNING Recuperação de senha: limite de pedidos atingido.
+.[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+.[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 1.
+[sire.recuperacao] INFO Recuperação de senha: pedido recebido; contas elegíveis: 0.
+............................ssss................
+======================================================================
+FAIL: test_segunda_execucao_nao_duplica_nem_altera (sire.tests.test_carregar_portfolio.CarregarPortfolio.test_segunda_execucao_nao_duplica_nem_altera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7d5b70c9f5e0/sire-documentacao/sire/tests/test_carregar_portfolio.py", line 51, in test_segunda_execucao_nao_duplica_nem_altera
+    self.assertEqual(primeira.valor, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('419.90') != 1
+
+----------------------------------------------------------------------
+Ran 198 tests in 4.628s
+
+FAILED (failures=1, skipped=4)
+Destroying test database for alias 'default'...
+Found 198 test(s).
+System check identified no issues (0 silenced).

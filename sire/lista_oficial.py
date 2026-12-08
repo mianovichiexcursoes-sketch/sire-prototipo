@@ -10,6 +10,7 @@ poltrona. O SIRE não envia nada aos órgãos.
 import csv
 import hashlib
 import io
+import unicodedata
 
 from .models import formatar_cpf
 
@@ -74,20 +75,36 @@ def situacao(excursao, itens=None):
     return "em_dia" if comprovacao.assinatura_lista == assinatura(itens) else "desatualizada"
 
 
+def _celula_textual_segura(valor):
+    """CR-SEG-CSV-01: exporta entradas de fórmula como texto, sem mudar o banco.
+
+    Limita o risco na exportação original; não garante o comportamento de
+    planilhas que removem escapes ao salvar e reabrir o CSV.
+    """
+    if isinstance(valor, str):
+        inicio = unicodedata.normalize("NFKC", valor).lstrip()
+        if inicio.startswith(("=", "+", "-", "@", "\x00")) or valor.startswith(("\t", "\r", "\n")):
+            return "'" + valor
+    return valor
+
+
 def csv_da_lista(excursao, itens):
     saida = io.StringIO()
     escritor = csv.writer(saida, delimiter=";")
-    escritor.writerow([f"Relação de passageiros — {excursao.titulo}"])
-    escritor.writerow([
+    def escrever(valores):
+        escritor.writerow([_celula_textual_segura(v) for v in valores])
+
+    escrever([f"Relação de passageiros — {excursao.titulo}"])
+    escrever([
         f"Agência: {excursao.agencia}", f"Destino: {excursao.destino}",
         f"Saída: {excursao.data_saida:%d/%m/%Y}",
     ])
-    escritor.writerow([
+    escrever([
         "Ordem", "Nome completo", "Nascimento", "RG", "Órgão emissor", "CPF",
         "Embarque", "Poltrona", "Origem", "Pendências",
     ])
     for i in itens:
-        escritor.writerow([
+        escrever([
             i["ordem"], i["nome"], i["nascimento"].strftime("%d/%m/%Y") if i["nascimento"] else "",
             i["rg"], i["orgao"], i["cpf_formatado"], i["embarque"],
             f'{i["poltrona"]:02d}' if i["poltrona"] else "", i["origem"],
