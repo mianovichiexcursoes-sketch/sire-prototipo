@@ -1,0 +1,15 @@
+digraph processo {
+  graph [layout=neato, bgcolor="white", pad="0.12", nodesep="0.40", ranksep="0.45", splines=polyline, dpi=200];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#333333", fontname="Arial", fontsize=12, margin="0.14,0.12", width=2.8];
+  edge [color="#333333", fontname="Arial", fontsize=10, arrowsize=0.8];
+  objetivos [pos="0,160!", label="Objetivos e restrições\nNecessidade, escopo e\ncritérios de aceitação"];
+  riscos [pos="300,160!", label="Análise de riscos\nAlternativas, impactos\ne decisão registrada"];
+  desenvolvimento [pos="300,0!", label="Desenvolvimento e verificação\nAlteração identificada,\ntestes e evidências"];
+  avaliacao [pos="0,0!", label="Avaliação e planejamento\nResultado, limites e\npróximas prioridades"];
+  
+  
+  objetivos:e -> riscos:w;
+  riscos:s -> desenvolvimento:n;
+  desenvolvimento:w -> avaliacao:e;
+  avaliacao:n -> objetivos:s [label="Reavaliar pendências\nou novo incremento"];
+}

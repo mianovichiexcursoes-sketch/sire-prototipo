@@ -1,0 +1,15 @@
+Using CPython 3.14.10
+Creating virtual environment at: /tmp/sire-etapa4-venv
+Activate with: source /tmp/sire-etapa4-venv/bin/activate
+Using Python 3.14.10 environment at: /tmp/sire-etapa4-venv
+Resolved 6 packages in 5.96s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 6 packages in 510ms
+ + asgiref==3.13.0
+ + django==6.1.2
+ + pillow==12.0.0
+ + psycopg==3.3.9
+ + psycopg-binary==3.3.9
+ + sqlparse==0.6.1

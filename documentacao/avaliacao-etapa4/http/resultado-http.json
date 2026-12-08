@@ -1,0 +1,125 @@
+{
+  "codigo": "5f2a5292a9c870bcca651f6d17924d961832ab12",
+  "inicio_utc": "2026-12-08T02:10:52.233595+00:00",
+  "execucao": "HTTP real local, sem navegador gráfico",
+  "passos": [
+    {
+      "etapa": "check",
+      "codigo_retorno": 0
+    },
+    {
+      "etapa": "migrate",
+      "codigo_retorno": 0
+    },
+    {
+      "etapa": "criar_demo",
+      "codigo_retorno": 0
+    },
+    {
+      "metodo": "GET",
+      "rota": "/login/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "POST",
+      "rota": "/login/",
+      "esperado": 302,
+      "observado": 302
+    },
+    {
+      "metodo": "GET",
+      "rota": "/agente/excursoes/nova/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "POST",
+      "rota": "/agente/excursoes/nova/",
+      "esperado": 302,
+      "observado": 302
+    },
+    {
+      "metodo": "GET",
+      "rota": "/agente/excursoes/4/embarques/novo/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "POST",
+      "rota": "/agente/excursoes/4/embarques/novo/",
+      "esperado": 302,
+      "observado": 302
+    },
+    {
+      "metodo": "POST",
+      "rota": "/agente/excursoes/4/publicar/",
+      "esperado": 302,
+      "observado": 302
+    },
+    {
+      "metodo": "GET",
+      "rota": "/login/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "POST",
+      "rota": "/login/",
+      "esperado": 302,
+      "observado": 302
+    },
+    {
+      "metodo": "GET",
+      "rota": "/excursao/4/reservar/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "POST",
+      "rota": "/excursao/4/reservar/",
+      "esperado": 302,
+      "observado": 302
+    },
+    {
+      "metodo": "GET",
+      "rota": "/minhas-reservas/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "GET",
+      "rota": "/agente/excursoes/4/reservas/",
+      "esperado": 200,
+      "observado": 200
+    },
+    {
+      "metodo": "GET",
+      "rota": "/agente/excursoes/4/lista-oficial.csv",
+      "esperado": 200,
+      "observado": 200
+    }
+  ],
+  "limites": [
+    "SQLite; não revalida bloqueios do PostgreSQL",
+    "Não mede usabilidade, carga ou segurança abrangente",
+    "Não configura armazenamento externo nem e-mail real"
+  ],
+  "ambiente": {
+    "python": "3.14.10",
+    "django": "6.1.2",
+    "banco": "sqlite",
+    "sqlite": "3.53.1"
+  },
+  "conferencias": {
+    "excursao_publicada": true,
+    "reservas_gravadas": 1,
+    "capacidade": 3,
+    "vagas_disponiveis": 2,
+    "login_maiusculo": true,
+    "csv_neutralizado": true,
+    "nome_original_preservado_no_banco": true
+  },
+  "resultado": "conforme",
+  "fim_utc": "2026-12-08T02:10:55.278621+00:00"
+}

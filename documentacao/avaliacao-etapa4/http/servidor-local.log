@@ -1,0 +1,15 @@
+[07/Dec/2026 23:10:54] "GET / HTTP/1.1" 200 12697
+[07/Dec/2026 23:10:54] "GET /login/ HTTP/1.1" 200 2608
+[07/Dec/2026 23:10:54] "POST /login/ HTTP/1.1" 302 0
+[07/Dec/2026 23:10:54] "GET /agente/excursoes/nova/ HTTP/1.1" 200 8034
+[07/Dec/2026 23:10:54] "POST /agente/excursoes/nova/ HTTP/1.1" 302 0
+[07/Dec/2026 23:10:55] "GET /agente/excursoes/4/embarques/novo/ HTTP/1.1" 200 3708
+[07/Dec/2026 23:10:55] "POST /agente/excursoes/4/embarques/novo/ HTTP/1.1" 302 0
+[07/Dec/2026 23:10:55] "POST /agente/excursoes/4/publicar/ HTTP/1.1" 302 0
+[07/Dec/2026 23:10:55] "GET /login/ HTTP/1.1" 200 2608
+[07/Dec/2026 23:10:55] "POST /login/ HTTP/1.1" 302 0
+[07/Dec/2026 23:10:55] "GET /excursao/4/reservar/ HTTP/1.1" 200 6678
+[07/Dec/2026 23:10:55] "POST /excursao/4/reservar/ HTTP/1.1" 302 0
+[07/Dec/2026 23:10:55] "GET /minhas-reservas/ HTTP/1.1" 200 3356
+[07/Dec/2026 23:10:55] "GET /agente/excursoes/4/reservas/ HTTP/1.1" 200 4256
+[07/Dec/2026 23:10:55] "GET /agente/excursoes/4/lista-oficial.csv HTTP/1.1" 200 406

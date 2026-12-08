@@ -1,6 +1,6 @@
 # Roteiro de execução local — versão documental de 07/12/2026
 
-A execução complementar examinou o código `720dc3e31bbf0db343ed66758dce565bcb1656d8` e verificou a correção em `5f2a5292a9c870bcca651f6d17924d961832ab12`. A suíte e os testes complementares foram executados em ambiente isolado Linux com Python 3.14.10, Django 6.1.2, SQLite e PostgreSQL 18.6. A instalação interativa e a navegação real deste roteiro não foram repetidas em outro computador; distinguem-se execução dos testes e reprodução integral da demonstração.
+A execução complementar examinou o código `720dc3e31bbf0db343ed66758dce565bcb1656d8` e verificou a correção em `5f2a5292a9c870bcca651f6d17924d961832ab12`. A suíte e os testes complementares foram executados em ambiente isolado Linux com Python 3.14.10, Django 6.1.2, SQLite e PostgreSQL 18.6. Na avaliação posterior, um checkout novo e uma venv nova foram usados para instalar as dependências e executar o fluxo por HTTP real com SQLite. As [evidências da reprodução](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md) distinguem esse ensaio automatizado de navegação em navegador gráfico e de reprodução por outro leitor.
 
 ## Preparação
 
@@ -69,3 +69,23 @@ $env:PYTHONPATH = "documentacao/verificacao-2026-12-07"
 ```
 
 Depois de configurar as variáveis do PostgreSQL de teste, repita a suíte e esse comando. As variáveis de senha são preenchidas localmente, sem registrar seus valores nas evidências. O relatório explica as limitações de CSRF, simulação do Drive e inspeção de HTML.
+
+## Reprodução HTTP automatizada da avaliação
+
+Baixe [reproduzir_http.py](avaliacao-etapa4/reproduzir_http.py) desta mesma publicação documental e salve-o na pasta imediatamente acima do checkout do código. Esse arquivo foi acrescentado após o commit de implementação; por isso, ele não aparece dentro do checkout fixado em 5f2a529. Mantenha o checkout limpo e grave as evidências fora dele.
+
+Após instalar as dependências, execute da raiz do checkout. Linux/macOS:
+
+```bash
+.venv/bin/python ../reproduzir_http.py . ../evidencias-http
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe ..\reproduzir_http.py . ..\evidencias-http
+```
+
+O roteiro confere o commit e a ausência de modificações locais, cria um SQLite temporário, gera credenciais descartáveis e sobe um servidor restrito ao próprio computador. Executa 14 requisições de aplicação com sessões e CSRF: agente cria e publica excursão e embarque; passageiro entra com usuário em maiúsculas e reserva; os dois consultam o resultado; o CSV é conferido. O esperado é uma reserva, capacidade três, duas vagas disponíveis e texto de fórmula neutralizado somente na exportação. Não use dados nem senhas reais.
+
+Os comandos e resultados ficam na pasta de evidências indicada. A execução preliminar desta avaliação e o erro de coleta estão preservados separadamente; o roteiro atual corrige esse instrumento. Esse ensaio não comprova concorrência PostgreSQL, armazenamento externo, SMTP, usabilidade ou implantação no Render.

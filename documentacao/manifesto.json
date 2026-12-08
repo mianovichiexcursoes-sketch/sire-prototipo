@@ -1,15 +1,15 @@
 {
   "data_publicacao": "2026-12-07",
-  "estado": "Revisão estrutural e verificação complementar executadas; auditoria bibliográfica e institucional pendente",
+  "estado": "Desenvolvimento, verificação e avaliação documentados; reprodução HTTP em cópia limpa concluída; auditoria bibliográfica e institucional integral pendente",
   "codigo_referencia": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
   "documentos": [
     {
       "arquivo": "01-monografia-em-revisao.pdf",
-      "sha256": "37e25d39d23285bf3e098e336af2bd616a17aae68b3a33fb75c7b42eff6c55a2",
-      "bytes": 2030236,
+      "sha256": "79932093be39d0d7a158f286d4c487d525428a379ef5878ecccfa1f6a998cb9a",
+      "bytes": 2261924,
       "origem": {
         "documento_id": "1SPpcP6bf2Whsq3cCwjYRRDGqV45jsANOofaifG4b6jg",
-        "ultima_alteracao_informada": "2026-12-08T01:48:13.631Z"
+        "ultima_alteracao_informada": "2026-12-08T02:29:18.450Z"
       }
     },
     {
@@ -59,11 +59,11 @@
     },
     {
       "arquivo": "07-registro-implementacao.pdf",
-      "sha256": "4b7027585337f4dabb24260d7e95293acc063bb2da0c890292a883aa03663b53",
-      "bytes": 343746,
+      "sha256": "d189438b9552a7e662c88308caa61b50613f4899b113c47bced13c983f606e22",
+      "bytes": 354941,
       "origem": {
         "documento_id": "1g3MnJfhbMFsDE-x42HemvypzXbAOh0wi3GPK7rwMqaM",
-        "ultima_alteracao_informada": "2026-12-08T01:39:23.193Z"
+        "ultima_alteracao_informada": "2026-12-08T02:22:40.735Z"
       }
     },
     {
@@ -125,5 +125,29 @@
     "status_abnt": "conferencia_integral_pendente",
     "implantado": false,
     "instante_conferencia_utc": "2026-12-08T01:53:04.138137+00:00"
+  },
+  "avaliacao_etapa4": {
+    "codigo_reproduzido": "5f2a5292a9c870bcca651f6d17924d961832ab12",
+    "tree_sha": "978b5b4327a5a923d8ca403f2d851c21e7060a73",
+    "pdf_paginas": 180,
+    "apendices": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "requisicoes_http": 14,
+    "testes_complementares_sqlite": {
+      "aprovados": 9,
+      "falhas": 0
+    },
+    "implantado_por_esta_revisao": false,
+    "aceite_academico": "não declarado",
+    "data_aprovacao_e_ficha": "a tratar pela autora com o professor",
+    "status_abnt": "conferência parcial; conformidade integral não declarada",
+    "instante_conferencia_utc": "2026-12-08T02:36:52.175347+00:00"
   }
 }

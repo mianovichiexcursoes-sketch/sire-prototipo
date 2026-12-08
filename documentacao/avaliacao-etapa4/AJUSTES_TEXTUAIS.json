@@ -1,0 +1,115 @@
+{
+  "nota": "Substituições efetivamente aplicadas na etapa de avaliação. Índices da API são transitórios, não identificadores estáveis; sumário, inserções e estilos estão descritos no relatório.",
+  "alteracoes": [
+    {
+      "antes": "A fundamentação metodológica deste trabalho apoia-se nos critérios de classificação para projetos de base tecnológica no ambiente das engenharias (Dias, 2021). O estudo enquadra-se nas seguintes categorias:\n",
+      "depois": "A classificação da pesquisa utiliza as distinções apresentadas no material didático de Metodologia Científica de Dias ([2025?]). A natureza, a abordagem e os objetivos são relacionados a seguir às atividades efetivamente realizadas no SIRE.\n"
+    },
+    {
+      "antes": "Quanto à Natureza (Pesquisa Aplicada): Caracteriza-se pela aplicação do conhecimento científico e das teorias de modelagem de software e banco de dados para gerar uma solução prática direcionada às necessidades operacionais do turismo rodoviário de lazer (Dias, 2021). O resultado consolida-se na documentação técnica de engenharia acompanhada da implementação das regras de negócio essenciais do sistema.\n",
+      "depois": "Quanto à natureza, o trabalho é de pesquisa aplicada e desenvolvimento tecnológico, pois constrói e verifica uma solução para necessidades do domínio das excursões. Essa classificação acompanha a definição de criação ou melhoria de soluções práticas apresentada por Dias ([2025?], p. 6). O resultado reúne a aplicação e a documentação de seu desenvolvimento.\n"
+    },
+    {
+      "antes": "A abordagem é predominantemente qualitativa: as necessidades, decisões e alterações são examinadas nos documentos e no histórico do SIRE. As contagens dos testes descrevem cenários e condições particulares. Não se utiliza inferência estatística para generalizar os resultados a outros sistemas ou estabelecer superioridade de uma ferramenta de IA.\n",
+      "depois": "A abordagem é predominantemente qualitativa, centrada na interpretação de necessidades, significados e contexto (Dias, [2025?], p. 2). No SIRE, são examinados documentos, decisões e alterações do projeto. As contagens dos testes descrevem cenários particulares; não se utiliza inferência estatística para generalizar os resultados ou estabelecer superioridade de uma ferramenta de IA.\n"
+    },
+    {
+      "antes": "Quanto aos Objetivos (Pesquisa Descritiva): Alinha-se à pesquisa descritiva ao registrar, analisar e detalhar as características, comportamentos e restrições funcionais esperadas para a aplicação, estabelecendo uma representação do sistema projetado a cada ciclo de evolução (Dias, 2021).\n",
+      "depois": "Quanto aos objetivos, o estudo é descritivo: registra e interpreta necessidades, decisões e comportamentos do sistema, seguindo a distinção apresentada por Dias ([2025?], p. 8). Os testes verificam condições especificadas; não constituem um experimento comparativo sobre a eficácia de diferentes ferramentas de IA.\n"
+    },
+    {
+      "antes": "DIAS, André Luís. Metodologia Científica . Sertãozinho: IFSP, 2021. 9 f. Material Didático.\n",
+      "depois": "DIAS, André Luís. Metodologia científica. [S. l.: s. n.], [2025?]. 9 diapositivos. Material didático.\n"
+    },
+    {
+      "antes": "Comparação: o SIRE delimita excursões rodoviárias, pontos de embarque e consultas por perfil, sem seleção de poltronas.\n",
+      "depois": "Comparação: no recorte original ER-SIRE 2.1, o SIRE delimita excursões rodoviárias, pontos de embarque e consultas por perfil, sem seleção de poltronas. A escolha de assento foi incorporada em extensão posterior, identificada nos apêndices.\n"
+    },
+    {
+      "antes": "Comparação: o SIRE aborda excursões rodoviárias com embarques vinculados e consultas por perfil e agência; não inclui mapa de assentos nem apresenta comprovação de conformidade regulatória.\n",
+      "depois": "Comparação: o recorte original do SIRE aborda excursões rodoviárias com embarques vinculados e consultas por perfil e agência. O mapa de assentos pertence a uma extensão posterior. Os testes realizados não constituem comprovação de conformidade regulatória.\n"
+    },
+    {
+      "antes": "O Quadro 1 apresenta as características descritas pelos autores e pelo protótipo SIRE, sem comparação experimental entre as soluções.\n",
+      "depois": "O Quadro 1 compara as características descritas pelos autores com o recorte original ER-SIRE 2.1. As extensões posteriores do SIRE estão identificadas separadamente nos apêndices. Não foi realizado experimento comparando desempenho ou qualidade entre as soluções.\n"
+    },
+    {
+      "antes": "A documentação de desenvolvimento registra essas decisões e os documentos complementares detalham os casos de uso e a implementação, evitando sua reprodução integral nesta monografia.\n",
+      "depois": "Nesta monografia, os Apêndices A, B e C reúnem requisitos, casos de uso e regras; os Apêndices D e F apresentam os registros e os procedimentos de verificação. O Apêndice G sistematiza as necessidades do registro contextual e sua relação com a delimitação do produto.\n"
+    },
+    {
+      "antes": "A Figura 1 representa as duas iterações acadêmicas iniciais. O incremento de concorrência e a evolução de usabilidade, ficha e catálogo foram realizados posteriormente. A sequência de entregas e datas efetivamente registradas é sintetizada no Apêndice D.\n",
+      "depois": "A Figura 2 representa as duas iterações acadêmicas iniciais. O incremento de concorrência e a evolução de usabilidade, ficha e catálogo foram realizados posteriormente. A sequência de entregas e datas efetivamente registradas é sintetizada no Apêndice D.\n"
+    },
+    {
+      "antes": "Figura 1 – Modelo Espiral aplicado às duas iterações do SIRE\n",
+      "depois": "Figura 2 – Modelo Espiral aplicado às duas iterações do SIRE\n"
+    },
+    {
+      "antes": "Persistência: SQLite como banco da implementação original e PostgreSQL como opção configurável por variáveis de ambiente na iteração complementar. O Django ORM e as migrations mantêm o mesmo esquema de domínio.\n",
+      "depois": "Persistência: SQLite na implementação original e PostgreSQL como opção configurável por variáveis de ambiente. A migração inicial preservou o esquema do recorte original. As migrações posteriores registram as extensões de fotos, catálogo, assentos e outros dados, sem alterar retroativamente a baseline.\n"
+    },
+    {
+      "antes": "Na demonstração com capacidade para duas vagas, a primeira reserva reduziu a disponibilidade para uma e a segunda para zero. Uma tentativa adicional por HTTP foi rejeitada. O resultado confirma o comportamento observado no cenário sequencial e é ilustrado na Figura 5.\n",
+      "depois": "Na demonstração com capacidade para duas vagas, a primeira reserva reduziu a disponibilidade para uma e a segunda para zero. Uma tentativa adicional por HTTP foi rejeitada. O resultado confirma o comportamento observado no cenário sequencial e é ilustrado na Figura 7.\n"
+    },
+    {
+      "antes": "A Figura 2 representa os três atores e os 14 casos de uso da baseline, incluindo a seleção obrigatória de embarque.\n",
+      "depois": "A Figura 4 representa os três atores e os 14 casos de uso da baseline, incluindo a seleção obrigatória de embarque.\n"
+    },
+    {
+      "antes": "Figura 2 – Diagrama de Casos de Uso do SIRE\n",
+      "depois": "Figura 4 – Diagrama de Casos de Uso do SIRE\n"
+    },
+    {
+      "antes": "A Figura 3 apresenta o diagrama de classes da baseline ER-SIRE 2.1. As extensões posteriores são identificadas nas especificações e no registro técnico dos Apêndices A, B e D; a figura histórica não representa o banco ampliado de dezembro.\n",
+      "depois": "A Figura 5 apresenta o diagrama de classes da baseline ER-SIRE 2.1. As extensões posteriores são identificadas nas especificações e no registro técnico dos Apêndices A, B e D; a figura histórica não representa o banco ampliado de dezembro.\n"
+    },
+    {
+      "antes": "Figura 3 – Diagrama de Classes do SIRE\n",
+      "depois": "Figura 5 – Diagrama de Classes do SIRE\n"
+    },
+    {
+      "antes": "A Figura 4 representa os vínculos das seis entidades da baseline ER-SIRE 2.1, com agência opcional no perfil. Ela documenta o recorte original, anterior às migrações de fotos, assentos e aprovação de agências, identificadas separadamente nos Apêndices A e D.\n",
+      "depois": "A Figura 6 representa os vínculos das seis entidades da baseline ER-SIRE 2.1, com agência opcional no perfil. Ela documenta o recorte original, anterior às migrações de fotos, assentos e aprovação de agências, identificadas separadamente nos Apêndices A e D.\n"
+    },
+    {
+      "antes": "Figura 4 – Modelo Relacional do SIRE\n",
+      "depois": "Figura 6 – Modelo Relacional do SIRE\n"
+    },
+    {
+      "antes": "A Figura 5 apresenta a ausência de vagas após duas reservas sucessivas; as capturas de confirmação e a lista de passageiros permanecem nas Figuras 23 e 29 da documentação de desenvolvimento, preservadas como evidências complementares.\n",
+      "depois": "A Figura 7 apresenta a ausência de vagas após duas reservas sucessivas; as capturas de confirmação e a lista de passageiros permanecem nas Figuras 23 e 29 da documentação de desenvolvimento, preservadas como evidências complementares.\n"
+    },
+    {
+      "antes": "Figura 5 – Disponibilidade esgotada após duas reservas\n",
+      "depois": "Figura 7 – Disponibilidade esgotada após duas reservas\n"
+    },
+    {
+      "antes": "OWASP FOUNDATION. CSV Injection. [S. l.]: OWASP, [s. d.]. Disponível em: https://community.owasp.org/attacks/CSV_Injection. Acesso em: 7 dez. 2026.\n",
+      "depois": "OWASP FOUNDATION. CSV Injection. [S. l.]: OWASP, [2026?]. Disponível em: https://community.owasp.org/attacks/CSV_Injection. Acesso em: 7 dez. 2026.\n"
+    },
+    {
+      "antes": "A OWASP Foundation (s.d.) descreve o risco de fórmulas em exportações e ressalva que estratégias de escape não oferecem garantia universal entre aplicativos, sobretudo após salvar e reabrir o arquivo. Portanto, o critério desta revisão limita-se à exportação original examinada. Não se afirma compatibilidade comprovada com todas as planilhas.\n",
+      "depois": "A OWASP Foundation ([2026?]) descreve o risco de fórmulas em exportações e ressalva que estratégias de escape não oferecem garantia universal entre aplicativos, sobretudo após salvar e reabrir o arquivo. Portanto, o critério desta revisão limita-se à exportação original examinada. Não se afirma compatibilidade comprovada com todas as planilhas.\n"
+    }
+  ],
+  "acrescimos": [
+    {
+      "secao": "Elementos iniciais",
+      "texto": "JULIA MIANOVICHI\nDESENVOLVIMENTO DE UM SISTEMA WEB MULTIAGÊNCIA PARA GESTÃO E RESERVA DE EXCURSÕES RODOVIÁRIAS:\nENGENHARIA DE REQUISITOS, MODELAGEM E IMPLEMENTAÇÃO DE UM PROTÓTIPO\nTrabalho de Conclusão de Curso apresentado ao curso de Bacharelado em Engenharia Elétrica do Instituto Federal de Educação, Ciência e Tecnologia de São Paulo – Câmpus Sertãozinho, como requisito parcial para obtenção do título de Bacharel em Engenharia Elétrica.\nData de aprovação: ____/____/________.\nBANCA EXAMINADORA\n________________________________________\nProf. Dr. Rodrigo Palucci Pantoni\nPresidente\n________________________________________\nProf. Dr. Eduardo André Mossin\nMembro titular\n________________________________________\nProf. Dr. Nemésio Freitas Duarte Filho\nMembro titular\nSuplente: Prof. Dr. Afonso Celso Turcato\n"
+    },
+    {
+      "secao": "Apêndice D / registro técnico seção 16",
+      "texto": "16 AVALIAÇÃO E REPRODUÇÃO DA REVISÃO — 7 DE DEZEMBRO DE 2026\nA avaliação confirmou a publicação documental dcc03ed3d51b7f5fe0318c633adfedb512ed9903 e a revisão técnica 5f2a5292a9c870bcca651f6d17924d961832ab12. Os fluxos GitHub Actions Testes (execução 47964276421) e Tutorial no navegador (47964276391) constavam como concluídos com sucesso para a revisão. Isso não foi tratado como implantação no Render.\nUma cópia nova do repositório e uma venv nova foram utilizadas para instalar requirements.txt, executar check e migrate e preparar dados fictícios com criar_demo. O roteiro realizou 14 requisições HTTP de aplicação: autenticação, cadastro de excursão, embarque, publicação, reserva, consulta e CSV. Resultado: uma reserva para três vagas, duas vagas disponíveis, login maiúsculo aceito, célula CSV neutralizada e nome original preservado no banco. Os nove testes complementares de segurança passaram nessa cópia com SQLite. A árvore Git conferida foi 978b5b4327a5a923d8ca403f2d851c21e7060a73.\nO primeiro instrumento de coleta falhou ao montar o resumo com um nome de atributo inexistente; a aplicação já havia respondido às requisições. O roteiro foi corrigido para calcular_disponibilidade e repetido; o código da aplicação não foi alterado. A saída preliminar e a final estão preservadas em documentacao/avaliacao-etapa4. A reprodução pelo mesmo executor não equivale a avaliação de usabilidade por terceiros.\nA avaliação editorial identificou descrições de assentos que precisavam ser restritas à baseline; foram qualificadas. O material original de Dias foi localizado: nove diapositivos, sem ano impresso, com criação do arquivo em 03/11/2025. A referência 2021 não estava sustentada. Na revisão atual, a data provável foi identificada por [2025?], com sua incerteza preservada. O conteúdo sustenta as classificações qualitativa, aplicada e descritiva.\nForam acrescentados à monografia um fluxograma do processo e uma visão simplificada da arquitetura, correspondentes aos trechos assinalados na devolutiva escrita. O Apêndice G sistematiza as 14 perguntas do registro contextual e a redução do escopo; não identifica participante nem data que a fonte não informa. A folha de aprovação foi preparada com os nomes dos titulares e do suplente informados pela autora, sem atribuir data de aprovação ou assinaturas.\nSituação: verificação técnica local conforme nos cenários executados; revisão acadêmica e normalização com ressalvas. Não houve novo requisito de domínio nem novo ciclo numerado. Permanecem a conferência integral das edições e paráfrases, a ficha catalográfica, a data de aprovação, a conferência final institucional e a decisão de implantação. O pacote de avaliação distingue cumprimento técnico, lacuna de fonte e aceite acadêmico.\n"
+    },
+    {
+      "secao": "Apêndice F.7",
+      "texto": "F.7 Reprodução em cópia limpa\nNa avaliação seguinte, o commit 5f2a5292a9c870bcca651f6d17924d961832ab12 foi obtido em uma nova cópia do repositório, com ambiente Python separado e instalação das dependências declaradas. Também foi conferida a árvore Git 978b5b4327a5a923d8ca403f2d851c21e7060a73 a partir do código inicial e dos arquivos da revisão. Nenhum banco ou arquivo de configuração da demonstração foi reutilizado.\nO roteiro iniciou um servidor Django local e realizou requisições HTTP com sessões e tokens CSRF. O agente cadastrou uma excursão fictícia com três vagas, adicionou um embarque e publicou a viagem. O passageiro autenticou com o nome de usuário em maiúsculas e reservou uma vaga. A reserva foi consultada pelas duas perspectivas. Ao final, havia uma reserva e duas vagas disponíveis.\nO nome fictício iniciado por =1+1 foi exportado no CSV com neutralização, enquanto o banco conservou o texto informado. Os nove testes complementares de segurança também passaram na cópia limpa com SQLite. Essa execução não repete os ensaios de concorrência do PostgreSQL nem constitui teste de interface em navegador gráfico.\nA primeira execução do roteiro concluiu as requisições, mas falhou ao montar o resumo por utilizar um atributo inexistente no instrumento de coleta. O roteiro foi corrigido para consultar calcular_disponibilidade, sem alteração do código da aplicação, e a execução foi repetida. O resultado preliminar foi preservado separadamente. Os comandos, as saídas e os resumos criptográficos estão no pacote de avaliação. A reprodução foi automatizada pelo mesmo executor; permanece distinta de uma avaliação por outro leitor.\n"
+    },
+    {
+      "secao": "Apêndice G",
+      "texto": "APÊNDICE G – SISTEMATIZAÇÃO DO LEVANTAMENTO CONTEXTUAL\nG.1 Fonte e limites de interpretação\nO arquivo Entrevista.pdf reúne 14 perguntas e respostas sobre a operação de excursões. A cópia fornecida no projeto não identifica nominalmente a pessoa participante nem a data da entrevista. Por isso, seu conteúdo é utilizado como registro contextual de necessidades, e não como pesquisa amostral ou validação externa do SIRE. Não se acrescentam autoria, data ou consentimento que o arquivo não informa.\nA sistematização a seguir foi elaborada nesta revisão. Ela confronta o conteúdo do registro com os casos de uso e com a delimitação documentada do SIRE; não pretende reconstruir uma decisão histórica de requisito que não tenha registro próprio. Os identificadores UC01–UC14 remetem à baseline ER-SIRE 2.1; as ampliações são identificadas como extensões.\nG.2 Necessidades e delimitação do produto\nQuestão 1 — Fluxo da excursão. O registro descreve planejamento, divulgação, reserva, controle de vagas e preparação da viagem, com apoio de um sistema comercial e de ferramentas de comunicação. O recorte inicial do SIRE cobre catálogo, gestão da excursão, embarques, reserva e consultas (UC03–UC14). A descrição do fluxo completo não significa que todas as atividades foram implementadas.\nQuestão 2 — Ferramentas existentes. São mencionados SAGTur e planilhas para gestão, além de Instagram e WhatsApp para divulgação e contato. Essa resposta contextualiza a operação; não comprova que os sistemas existentes sejam obsoletos ou que o SIRE os substitua integralmente.\nQuestão 3 — Dificuldades operacionais. O registro destaca a emissão de listas e o financeiro. As consultas UC13 e UC14 atendem parte da necessidade de informação sobre reservas e passageiros. Gestão financeira e integração de pagamentos não pertencem ao recorte original. A lista documental ampliada é uma extensão posterior.\nQuestão 4 — Origem dos clientes. Instagram, grupos de WhatsApp e indicação são citados como canais. O catálogo público dos UC03–UC05 pode apoiar a consulta às viagens, mas não foram medidos aquisição de clientes ou desempenho de campanhas.\nQuestão 5 — Prioridade inicial. Cadastro de passageiros, lista de embarque e pagamentos são apontados como necessidades. O cadastro e as consultas aparecem no recorte inicial; pagamentos foram excluídos da implementação entregue. Essa diferença explicita a redução do escopo.\nQuestão 6 — Interesse em migração. A resposta manifesta interesse em facilitar a operação e reduzir custos. Trata-se de expectativa declarada; o trabalho não mede redução de custo nem demonstra migração integral da agência.\nQuestão 7 — Funcionalidades desejadas. Pacotes, clientes, veículos, vagas, reservas, pagamentos, listas, comunicação e embarque compõem uma visão ampla do produto. O protótipo inicial selecionou catálogo, publicação, reserva, ponto de embarque e consultas. Assentos e outros cadastros foram incorporados posteriormente; o desejo de uma função não comprova sua implementação.\nQuestão 8 — Avaliações. O registro considera útil receber e responder avaliações. Essa necessidade permanece como possibilidade de evolução; não foi verificado um módulo de avaliações na versão examinada.\nQuestão 9 — Pagamentos. Pix e cartão são mencionados como meios desejados. O SIRE não realizou integração financeira. Não se atribuem ao protótipo confirmações bancárias, cobranças ou conciliações do sistema comercial utilizado pela agência.\nQuestão 10 — Informações da viagem. Roteiro e documentos são considerados relevantes. A consulta aos detalhes pertence ao UC05; descrição, roteiro, inclusos e fotos foram detalhados em extensão de catálogo e ficha. A presença dessas informações não equivale à emissão automatizada de todos os documentos da operação.\nQuestão 11 — Notificações. A resposta manifesta interesse em lembretes e avisos. Não foi verificado envio operacional de notificações no recorte original. Os testes de recuperação de acesso não comprovam um serviço geral de comunicação com passageiros.\nQuestão 12 — Comunicação e centralização. O registro relata dificuldades em acompanhar mensagens e mudanças. O SIRE concentra informações da excursão e do embarque, mas não foi medido se essa centralização reduz perda de informação ou incidentes reais.\nQuestão 13 — Relatórios. Reservas, valores e histórico são desejados. Os UC13 e UC14 cobrem consultas delimitadas de reservas e passageiros. Essa cobertura não inclui demonstrações financeiras ou análise automatizada da operação.\nQuestão 14 — Divulgação e gestão. A resposta informa que já existe ferramenta de gestão e manifesta maior interesse em divulgação. Esse ponto ajuda a compreender o catálogo multiagência do SIRE e impede justificar o projeto como se a agência não utilizasse sistema algum.\nG.3 Interpretação para o trabalho\nO levantamento apresenta uma visão de produto mais ampla que o protótipo inicial. A delimitação da ER-SIRE 2.1 selecionou um fluxo verificável de consulta, publicação, embarque e reserva. Extensões posteriores não são retroativamente atribuídas à primeira entrega. O valor acadêmico examinado é o percurso documentado entre essas decisões, a implementação assistida por IA e as verificações; não uma demonstração de superioridade comercial sobre o SAGTur.\n"
+    }
+  ]
+}

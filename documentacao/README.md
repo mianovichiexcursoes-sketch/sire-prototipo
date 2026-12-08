@@ -4,7 +4,7 @@ Publicação de 07/12/2026. **Os documentos completos estão nesta pasta e podem
 
 ## Situação desta publicação
 
-**A etapa de desenvolvimento e verificação foi executada:** a monografia recebeu revisão estrutural, seis apêndices e protocolo com evidências antes e depois das correções. A suíte foi repetida em SQLite e PostgreSQL 18.6; nove testes complementares passaram após correção da exportação CSV. A auditoria bibliográfica e institucional integral continua pendente. Não se declara aprovação da banca ou conformidade ABNT integral. Veja o [registro desta revisão](REVISAO_ETAPA3.md).
+**Desenvolvimento, verificação e avaliação executados:** a monografia recebeu revisão estrutural, sete apêndices e evidências antes e depois das correções. A avaliação acrescentou reprodução por HTTP em uma cópia limpa, conferência bibliográfica parcial, diagramas do processo e da arquitetura e folha de aprovação com a composição informada pela autora. Data de aprovação, ficha catalográfica e conferência bibliográfica e institucional integral continuam pendentes. Consulte a [avaliação e continuidade](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md), a [matriz bibliográfica](avaliacao-etapa4/CONFERENCIA_BIBLIOGRAFICA.md) e o [registro histórico da etapa anterior](REVISAO_ETAPA3.md). Não se declara aprovação da banca ou conformidade ABNT integral.
 
 A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendos posteriores. As notas sobre propostas e PRs não integradas foram preservadas. Leia os adendos finais antes de tratar uma descrição como funcionalidade publicada. A monografia distingue o recorte original das extensões de dezembro; as fontes históricas e propostas não integradas foram preservadas como registros datados.
 
@@ -12,7 +12,7 @@ A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendo
 
 | Material completo | Função |
 | --- | --- |
-| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 172 páginas, incluindo os apêndices A–F; auditoria bibliográfica e institucional ainda pendente. |
+| [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 180 páginas, incluindo os apêndices A–G; referências e elementos institucionais ainda têm pendências explicitadas na avaliação. |
 | [Documentação de desenvolvimento](02-documentacao-desenvolvimento.pdf) | Processo, modelos, verificações, apêndices técnicos e adendos. |
 | [Especificação de requisitos](03-requisitos.pdf) | Requisitos, prioridades, escopo original e extensões. |
 | [Especificação de casos de uso](04-casos-de-uso.pdf) | Casos completos: atores, condições, fluxos principais, alternativos e exceções; UC01–UC14 e extensões identificadas. |
@@ -34,7 +34,7 @@ Os diagramas completos e seus comentários continuam disponíveis no documento d
 
 ## Requisitos, código, teste e evidência
 
-Os registros abaixo preservam suas datas. Para a execução de 07/12, consulte o [protocolo e os resultados](verificacao-2026-12-07/RELATORIO.md), as [decisões](verificacao-2026-12-07/DECISOES.md) e as saídas integrais em antes/depois. As contagens históricas continuam vinculadas às respectivas versões.
+Os registros abaixo preservam suas datas. Para a execução de 07/12, consulte o [protocolo e os resultados](verificacao-2026-12-07/RELATORIO.md), as [decisões](verificacao-2026-12-07/DECISOES.md) e as saídas integrais em antes/depois. A [reprodução em cópia limpa](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md) registra a execução HTTP posterior e a repetição dos nove testes complementares. As contagens históricas continuam vinculadas às respectivas versões.
 
 - [Matriz de rastreabilidade](registros-tecnicos/RASTREABILIDADE.md).
 - [Verificação funcional original](registros-tecnicos/VERIFICACAO.md).

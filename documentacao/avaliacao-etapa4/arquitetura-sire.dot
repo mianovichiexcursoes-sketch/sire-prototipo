@@ -1,0 +1,19 @@
+digraph arquitetura {
+  graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.35", ranksep="0.35", splines=polyline, dpi=200];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#333333", fontname="Arial", fontsize=12, margin="0.15,0.12"];
+  edge [color="#333333", fontname="Arial", fontsize=10, arrowsize=0.8];
+  navegador [label="Navegador\nHTML, CSS e JavaScript"];
+  rotas [label="Rotas Django\nsire/urls.py"];
+  aplicacao [label="Views e formulários\nValidação, sessão e autorização\nsire/views.py e sire/forms.py"];
+  modelos [label="Modelos e ORM\nsire/models.py"];
+  dados [label="Persistência configurável\nSQLite ou PostgreSQL"];
+  telas [label="Templates\nsire/templates/sire"];
+  navegador -> rotas [label="Requisição HTTP"];
+  rotas -> aplicacao;
+  aplicacao -> modelos [label="Operações autorizadas"];
+  modelos -> dados;
+  dados -> modelos [style=dashed, constraint=false];
+  aplicacao -> telas [label="Dados para a página"];
+  {rank=same; modelos; telas;}
+  telas -> navegador [label="Resposta HTML", constraint=false];
+}

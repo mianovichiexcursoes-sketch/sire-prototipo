@@ -1,5 +1,7 @@
 # Desenvolvimento e verificação após a devolutiva relatada pela autora
 
+**Registro histórico da etapa 3.** A paginação e as pendências abaixo descrevem o fechamento dessa etapa. A [avaliação posterior](avaliacao-etapa4/AVALIACAO_E_CONTINUIDADE.md) registra o novo PDF com 180 páginas, o Apêndice G, a localização do material original de Dias e a reprodução HTTP em cópia limpa. A data Dias (2021) mencionada abaixo foi corrigida com incerteza explícita; consulte a [conferência bibliográfica atual](avaliacao-etapa4/CONFERENCIA_BIBLIOGRAFICA.md).
+
 ## O que foi alterado
 
 | Documento e seção | Alteração | Conferência e limite |

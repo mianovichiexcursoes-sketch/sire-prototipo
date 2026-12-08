@@ -1,0 +1,577 @@
+{
+  "arquivo": "01-monografia-em-revisao.pdf",
+  "sha256": "79932093be39d0d7a158f286d4c487d525428a379ef5878ecccfa1f6a998cb9a",
+  "paginas": 180,
+  "titulo_pagina": [
+    {
+      "grupo": "main",
+      "titulo": "1 INTRODUÇÃO",
+      "pagina_impressa": 11,
+      "pagina_fisica": 12,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "1.1 Problema de Pesquisa",
+      "pagina_impressa": 12,
+      "pagina_fisica": 13,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "1.2 Questões de Pesquisa",
+      "pagina_impressa": 13,
+      "pagina_fisica": 14,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "1.3 Justificativa",
+      "pagina_impressa": 13,
+      "pagina_fisica": 14,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "1.4 Objetivos",
+      "pagina_impressa": 14,
+      "pagina_fisica": 15,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "1.4.1 Objetivo Geral",
+      "pagina_impressa": 14,
+      "pagina_fisica": 15,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "1.4.2 Objetivos Específicos",
+      "pagina_impressa": 14,
+      "pagina_fisica": 15,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2 REFERENCIAL TEÓRICO",
+      "pagina_impressa": 15,
+      "pagina_fisica": 16,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.1 Engenharia de Requisitos e a Especificação de Sistemas",
+      "pagina_impressa": 15,
+      "pagina_fisica": 16,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.2 Técnicas de Elicitação de Requisitos",
+      "pagina_impressa": 16,
+      "pagina_fisica": 17,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.3 Modelagem Comportamental: Diagrama e Especificação de Casos de Uso",
+      "pagina_impressa": 16,
+      "pagina_fisica": 17,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.4 Modelagem Estrutural: Diagrama de Classes e Persistência de Dados",
+      "pagina_impressa": 17,
+      "pagina_fisica": 18,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.5 Modelos de Processo de Software: O Modelo Espiral",
+      "pagina_impressa": 17,
+      "pagina_fisica": 18,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.6 Técnicas de Validação e Testes de Software",
+      "pagina_impressa": 18,
+      "pagina_fisica": 19,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.7 Gerenciamento de Configuração de Software (GCS)",
+      "pagina_impressa": 18,
+      "pagina_fisica": 19,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.8 Padrões de Projeto (Design Patterns)",
+      "pagina_impressa": 19,
+      "pagina_fisica": 20,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.9 Padrão Arquitetural Model-View-Controller (MVC)",
+      "pagina_impressa": 19,
+      "pagina_fisica": 20,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.10 Trabalhos Correlatos",
+      "pagina_impressa": 20,
+      "pagina_fisica": 21,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.10.1 O Sistema de Reservas de Viagens de Mahadu et al. (2026)",
+      "pagina_impressa": 20,
+      "pagina_fisica": 21,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.10.2 Plataforma de Reserva Web para Pequenas Agências de Amelia, Nurlaili e Aditiawan (2026)",
+      "pagina_impressa": 21,
+      "pagina_fisica": 22,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "2.10.3 A Plataforma Traveltrek de Himanshu, Singh e Singh (2025)",
+      "pagina_impressa": 21,
+      "pagina_fisica": 22,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3 METODOLOGIA",
+      "pagina_impressa": 23,
+      "pagina_fisica": 24,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.1 Classificação da Pesquisa",
+      "pagina_impressa": 23,
+      "pagina_fisica": 24,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2 Desenvolvimento do Sistema sob o Modelo Espiral",
+      "pagina_impressa": 24,
+      "pagina_fisica": 25,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.1 Primeira Iteração (PFC1)",
+      "pagina_impressa": 25,
+      "pagina_fisica": 26,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.1.1 Quadrante I - Definição dos Objetivos",
+      "pagina_impressa": 26,
+      "pagina_fisica": 27,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.1.2 Quadrante II - Avaliação e Mitigação de Riscos",
+      "pagina_impressa": 26,
+      "pagina_fisica": 27,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.1.3 Quadrante III - Modelagem e preparação do protótipo",
+      "pagina_impressa": 27,
+      "pagina_fisica": 28,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.1.4 Quadrante IV - Avaliação do Incremento e Planejamento da Próxima Iteração",
+      "pagina_impressa": 28,
+      "pagina_fisica": 29,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.2 Segunda Iteração (PFC2)",
+      "pagina_impressa": 29,
+      "pagina_fisica": 30,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.2.1 Quadrante I - Revisão dos Objetivos e do Escopo",
+      "pagina_impressa": 29,
+      "pagina_fisica": 30,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.2.2 Quadrante II - Reavaliação e Mitigação de Riscos",
+      "pagina_impressa": 29,
+      "pagina_fisica": 30,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.2.3 Quadrante III - Desenvolvimento e Validação do Incremento",
+      "pagina_impressa": 30,
+      "pagina_fisica": 31,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.2.4 Quadrante IV - Avaliação do Incremento e Consolidação da Baseline",
+      "pagina_impressa": 30,
+      "pagina_fisica": 31,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.3 Avaliação de uso e planejamento do incremento EVO-USO-01",
+      "pagina_impressa": 31,
+      "pagina_fisica": 32,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.3.1 Objetivos, alternativas e restrições",
+      "pagina_impressa": 31,
+      "pagina_fisica": 32,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.3.2 Riscos e medidas previstas",
+      "pagina_impressa": 32,
+      "pagina_fisica": 33,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.3.3 Desenvolvimento e verificação do incremento",
+      "pagina_impressa": 32,
+      "pagina_fisica": 33,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.3.4 Reavaliação e continuidade",
+      "pagina_impressa": 32,
+      "pagina_fisica": 33,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.2.3.5 Consolidação técnica e limites da verificação em 18 de novembro de 2026",
+      "pagina_impressa": 33,
+      "pagina_fisica": 34,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.3 Ferramentas Utilizadas",
+      "pagina_impressa": 34,
+      "pagina_fisica": 35,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4 Implementação do Protótipo",
+      "pagina_impressa": 34,
+      "pagina_fisica": 35,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.1 Organização dos Componentes e Atendimento das Requisições",
+      "pagina_impressa": 35,
+      "pagina_fisica": 36,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.2 Persistência e Restrições das Entidades",
+      "pagina_impressa": 36,
+      "pagina_fisica": 37,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.3 Cadastro Autenticação e Autorização",
+      "pagina_impressa": 37,
+      "pagina_fisica": 38,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.4 Cadastro de Embarques e Publicação da Excursão",
+      "pagina_impressa": 37,
+      "pagina_fisica": 38,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.5 Catálogo Pesquisa e Seleção de Embarque",
+      "pagina_impressa": 38,
+      "pagina_fisica": 39,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.6 Disponibilidade e Confirmação da Reserva",
+      "pagina_impressa": 39,
+      "pagina_fisica": 40,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.7 Transações e Tratamento de Falhas",
+      "pagina_impressa": 40,
+      "pagina_fisica": 41,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.4.8 Consultas e Rastreabilidade da Implementação",
+      "pagina_impressa": 41,
+      "pagina_fisica": 42,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "3.5 Análise documental e protocolo de verificação",
+      "pagina_impressa": 42,
+      "pagina_fisica": 43,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "4 RESULTADOS E DISCUSSÃO",
+      "pagina_impressa": 44,
+      "pagina_fisica": 45,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "4.1 Documentação de Engenharia de Software",
+      "pagina_impressa": 44,
+      "pagina_fisica": 45,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "4.2 Protótipo Funcional Implementado",
+      "pagina_impressa": 44,
+      "pagina_fisica": 45,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "4.3 Verificação Funcional e Evidências",
+      "pagina_impressa": 45,
+      "pagina_fisica": 46,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "4.3.1 Verificação complementar e correção da exportação",
+      "pagina_impressa": 51,
+      "pagina_fisica": 52,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "4.4 Discussão dos Resultados e Limitações",
+      "pagina_impressa": 52,
+      "pagina_fisica": 53,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "5 CONSIDERAÇÕES FINAIS",
+      "pagina_impressa": 54,
+      "pagina_fisica": 55,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "5.1 Disciplinas Relacionadas à Engenharia Elétrica",
+      "pagina_impressa": 54,
+      "pagina_fisica": 55,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "5.2 Contribuições do Processo de Desenvolvimento",
+      "pagina_impressa": 55,
+      "pagina_fisica": 56,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "5.3 Limitações Operacionais e Fronteiras do Escopo",
+      "pagina_impressa": 55,
+      "pagina_fisica": 56,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "5.4 Evoluções e Encerramento Acadêmico",
+      "pagina_impressa": 56,
+      "pagina_fisica": 57,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "REFERÊNCIAS",
+      "pagina_impressa": 57,
+      "pagina_fisica": 58,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE A – ESPECIFICAÇÃO DE REQUISITOS",
+      "pagina_impressa": 58,
+      "pagina_fisica": 59,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE B – ESPECIFICAÇÃO DOS CASOS DE USO",
+      "pagina_impressa": 87,
+      "pagina_fisica": 88,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE C – REGRAS DE NEGÓCIO",
+      "pagina_impressa": 120,
+      "pagina_fisica": 121,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE D – REGISTRO DE IMPLEMENTAÇÃO, RASTREABILIDADE E VERIFICAÇÃO",
+      "pagina_impressa": 126,
+      "pagina_fisica": 127,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE E – CATÁLOGO E FICHA DA EXCURSÃO",
+      "pagina_impressa": 161,
+      "pagina_fisica": 162,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE F – PROTOCOLO E RESULTADOS DA VERIFICAÇÃO COMPLEMENTAR",
+      "pagina_impressa": 172,
+      "pagina_fisica": 173,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "main",
+      "titulo": "APÊNDICE G – SISTEMATIZAÇÃO DO LEVANTAMENTO CONTEXTUAL",
+      "pagina_impressa": 177,
+      "pagina_fisica": 178,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Quadro 1 – Comparativo técnico dos trabalhos correlatos",
+      "pagina_impressa": 22,
+      "pagina_fisica": 23,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 1 – Fluxo das atividades da espiral adotada no SIRE",
+      "pagina_impressa": 24,
+      "pagina_fisica": 25,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 2 – Modelo Espiral aplicado às duas iterações do SIRE",
+      "pagina_impressa": 25,
+      "pagina_fisica": 26,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 3 – Organização dos componentes do SIRE",
+      "pagina_impressa": 35,
+      "pagina_fisica": 36,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Quadro 2 – Cálculo de disponibilidade em sire/models.py",
+      "pagina_impressa": 40,
+      "pagina_fisica": 41,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Quadro 3 – Núcleo transacional da reserva em sire/views.py",
+      "pagina_impressa": 40,
+      "pagina_fisica": 41,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 4 – Diagrama de Casos de Uso do SIRE",
+      "pagina_impressa": 48,
+      "pagina_fisica": 49,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 5 – Diagrama de Classes do SIRE",
+      "pagina_impressa": 49,
+      "pagina_fisica": 50,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 6 – Modelo Relacional do SIRE",
+      "pagina_impressa": 50,
+      "pagina_fisica": 51,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Figura 7 – Disponibilidade esgotada após duas reservas",
+      "pagina_impressa": 51,
+      "pagina_fisica": 52,
+      "titulo_na_pagina": true
+    },
+    {
+      "grupo": "illustrations",
+      "titulo": "Quadro 4 – Disciplinas utilizadas na elaboração do projeto",
+      "pagina_impressa": 54,
+      "pagina_fisica": 55,
+      "titulo_na_pagina": true
+    }
+  ],
+  "paginas_vazias": [],
+  "texto_fora_limites_laterais_examinados": [],
+  "limites": "Confronto de títulos e páginas e limites laterais; não certifica todas as normas ABNT ou a diagramação de todas as tabelas. Conferência visual seletiva registrada no relatório."
+}
