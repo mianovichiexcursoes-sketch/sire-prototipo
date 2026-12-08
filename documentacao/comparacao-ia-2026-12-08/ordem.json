@@ -1,0 +1,38 @@
+[
+  {
+    "id": "E04",
+    "condicao": "B",
+    "repeticao": 2,
+    "ordem": 1
+  },
+  {
+    "id": "E06",
+    "condicao": "B",
+    "repeticao": 3,
+    "ordem": 2
+  },
+  {
+    "id": "E03",
+    "condicao": "A",
+    "repeticao": 2,
+    "ordem": 3
+  },
+  {
+    "id": "E01",
+    "condicao": "A",
+    "repeticao": 1,
+    "ordem": 4
+  },
+  {
+    "id": "E02",
+    "condicao": "B",
+    "repeticao": 1,
+    "ordem": 5
+  },
+  {
+    "id": "E05",
+    "condicao": "A",
+    "repeticao": 3,
+    "ordem": 6
+  }
+]

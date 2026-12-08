@@ -1,0 +1,13 @@
+{
+  "registrado_em_utc": "2026-12-08T12:29:11.746471+00:00",
+  "estado": "congelado antes das gerações",
+  "arquivos": {
+    "CONTRATO.md": "d9832f20703c384819b31ac969855701910a9c0e0771ca85914d961e5e7813ed",
+    "PROTOCOLO.md": "5d5bc78283750541b993589e9a255ff257c1193827f5163401eab5a0395f3b9c",
+    "avaliar.py": "2dcb2cc01826971096679af270b34ff1d4ac25c1681fe2e3b5f39502400dfce5",
+    "equivalencia-informacao.json": "c3fc7b32f06fe006772bf8dcb1a1797287a0f29c9415e24ffb97bbf92da33021",
+    "ordem.json": "27915a2ea98f66d3488e58e4fe75b129e8d9b57413d619c7d10352553f4b1bc3",
+    "solicitacao-estruturada.md": "7aee9ebdc886f972a338ca70cf65dfbd77fdadc19a0a3518dcda423fe2057e51",
+    "solicitacao-informal.md": "4c6d162644afe8ec360d241ff1c5466a4cb291c8dc2f14ffb8b5ff7bbfc2442f"
+  }
+}
