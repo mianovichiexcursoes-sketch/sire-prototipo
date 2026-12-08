@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-08",
+  "codigo": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
+  "branch": "etapa/postgresql-windows",
+  "deploy": "dep-dc93qo7avr4c73bvmc8g",
+  "estado_render": "live",
+  "documentos": [
+    {
+      "id": "1RTgG9fDY71_8hsncRQKWNd2cQGwRTQfo72xLAitwBaM",
+      "revisao": "AIABs580I7sHj0ewaHKRGKPBJtwDR4CVuZr9WSi_tR_FscT3eDm131Ncfz_z71MvMRqeXjeApJcAC57Qa8PQ674vaxf0LXm7u8RtsfQQ3tE",
+      "nome": "SIRE — Especificação de Requisitos de Software"
+    },
+    {
+      "id": "1h5T8l9PPBGralJYaTqjG0K-czRBrGok6tzWRCHenWOY",
+      "revisao": "AIABs5-vYU8kXBqabDp0TooTt2b-jxdq6fbEmNJDjSoHaIanplOHERuNcLP-q2zerpTnKLNkkiEpZl3GQz87rJjshXQYL3RietuXKCJ8XY0",
+      "nome": "SIRE — Especificação de Casos de Uso"
+    },
+    {
+      "id": "19U5JhTHfk8IbvWfdAAUg8Z81fwQ8wsji6m4vxTN9Ed8",
+      "revisao": "AIABs5_cJ7TEDDuLrYMIS0w0kpAveLdKTUhrRjOOI8r-yEdG97z1wPSFZzyboj17gBmuUfaho9ewa9lECt-G7N8ECbrevpUbpLRjX9N6_BA",
+      "nome": "SIRE — Documentação de Desenvolvimento de Software (original editável)"
+    }
+  ],
+  "complementos": [
+    {
+      "id": "1EKm59rEfdHFgK0Ze5EfxBc5AC1g4hwfx1UVogbXL7Is",
+      "revisao": "AIABs5_-oJ-tnsdtd3-vUSDlOCZ8xXz1L2Zr2k4jFAH4JAUMZclKhdQPJXO-2ByJrGgQtwrhJhiP08GxJwA5EL2V3FkHGUxBpcIT0Ikztz0",
+      "nome": "SIRE — Especificação Complementar do Catálogo e da Ficha"
+    },
+    {
+      "id": "1REAmrici0i-JKgP8N78OlN4lVsLUs4blV8A0fE09kQ0",
+      "revisao": "AHj4eMSwOuUypUxas4tafIXjsnRpRG_bEp0QSdrOYxtrMqE5dvjV-1EebfEXjmhMY7BYomsAnDzfKFk0_ma0PWgqwILj2C53SePlY4sim28",
+      "nome": "SIRE — Regras de Negócio (baseline ER-SIRE 2.1)"
+    }
+  ],
+  "limites": [
+    "Inspeção de código e documentos, com navegação de passageiro e agente na demonstração; não é nova execução integral de aceitação.",
+    "Administrador conferido por código, formulários e templates; não houve login nesse perfil.",
+    "Não houve reserva, envio de documento, alteração de senha, aprovação de agência ou deploy.",
+    "Estado live confirma versão servida, não atendimento integral dos requisitos."
+  ]
+}

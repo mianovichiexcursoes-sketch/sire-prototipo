@@ -1,0 +1,821 @@
+{
+  "commit": "720dc3e31bbf0db343ed66758dce565bcb1656d8",
+  "rotas": [
+    {
+      "rota": "",
+      "nome": "catalogo",
+      "linha": 9,
+      "view": "views.catalogo"
+    },
+    {
+      "rota": "cadastro/",
+      "nome": "cadastro_passageiro",
+      "linha": 10,
+      "view": "views.cadastro_passageiro"
+    },
+    {
+      "rota": "login/",
+      "nome": "login",
+      "linha": 11,
+      "view": "auth_views.LoginView.as_view"
+    },
+    {
+      "rota": "recuperar-acesso/",
+      "nome": "recuperar_por_codigo",
+      "linha": 22,
+      "view": "views.recuperar_por_codigo"
+    },
+    {
+      "rota": "minha-conta/",
+      "nome": "minha_conta",
+      "linha": 23,
+      "view": "views.minha_conta"
+    },
+    {
+      "rota": "minha-conta/codigo/",
+      "nome": "meu_codigo",
+      "linha": 24,
+      "view": "views.meu_codigo"
+    },
+    {
+      "rota": "minha-conta/senha/",
+      "nome": "trocar_senha",
+      "linha": 25,
+      "view": "views.TrocarSenhaView.as_view"
+    },
+    {
+      "rota": "privacidade/",
+      "nome": "privacidade",
+      "linha": 26,
+      "view": "views.privacidade"
+    },
+    {
+      "rota": "recuperar-senha/",
+      "nome": "recuperar_senha",
+      "linha": 27,
+      "view": "views.RecuperarSenhaView.as_view"
+    },
+    {
+      "rota": "recuperar-senha/enviado/",
+      "nome": "recuperacao_enviada",
+      "linha": 38,
+      "view": "auth_views.PasswordResetDoneView.as_view"
+    },
+    {
+      "rota": "redefinir-senha/<uidb64>/<token>/",
+      "nome": "redefinir_senha",
+      "linha": 45,
+      "view": "auth_views.PasswordResetConfirmView.as_view"
+    },
+    {
+      "rota": "redefinir-senha/concluida/",
+      "nome": "senha_redefinida",
+      "linha": 53,
+      "view": "auth_views.PasswordResetCompleteView.as_view"
+    },
+    {
+      "rota": "logout/",
+      "nome": "logout",
+      "linha": 60,
+      "view": "auth_views.LogoutView.as_view"
+    },
+    {
+      "rota": "agente/excursoes/",
+      "nome": "agente_excursoes",
+      "linha": 63,
+      "view": "views.agente_excursoes"
+    },
+    {
+      "rota": "agente/reservas/",
+      "nome": "reservas_recentes_agencia",
+      "linha": 64,
+      "view": "views.reservas_recentes_agencia"
+    },
+    {
+      "rota": "agente/excursoes/nova/",
+      "nome": "cadastrar_excursao",
+      "linha": 65,
+      "view": "views.cadastrar_excursao"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/fotos/nova/",
+      "nome": "adicionar_foto",
+      "linha": 66,
+      "view": "views.adicionar_foto"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/fotos/<int:foto_id>/excluir/",
+      "nome": "remover_foto",
+      "linha": 67,
+      "view": "views.remover_foto"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/editar/",
+      "nome": "editar_excursao",
+      "linha": 68,
+      "view": "views.editar_excursao"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/embarques/novo/",
+      "nome": "cadastrar_ponto_embarque",
+      "linha": 75,
+      "view": "views.cadastrar_ponto_embarque"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/publicar/",
+      "nome": "publicar_excursao",
+      "linha": 80,
+      "view": "views.publicar_excursao"
+    },
+    {
+      "rota": "buscar/",
+      "nome": "buscar_excursoes",
+      "linha": 88,
+      "view": "views.buscar_excursoes"
+    },
+    {
+      "rota": "excursao/<int:id>/",
+      "nome": "detalhe_excursao",
+      "linha": 89,
+      "view": "views.detalhe_excursao"
+    },
+    {
+      "rota": "fotos/<int:foto_id>/imagem/",
+      "nome": "imagem_excursao",
+      "linha": 90,
+      "view": "views.imagem_excursao"
+    },
+    {
+      "rota": "excursao/<int:id>/reservar/",
+      "nome": "realizar_reserva",
+      "linha": 93,
+      "view": "views.realizar_reserva"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/assentos/",
+      "nome": "mapa_assentos",
+      "linha": 94,
+      "view": "views.mapa_assentos"
+    },
+    {
+      "rota": "agente/onibus/",
+      "nome": "modelos_onibus",
+      "linha": 95,
+      "view": "views.modelos_onibus"
+    },
+    {
+      "rota": "agente/onibus/<int:modelo_id>/",
+      "nome": "editar_modelo_onibus",
+      "linha": 96,
+      "view": "views.modelos_onibus"
+    },
+    {
+      "rota": "agente/embarques/",
+      "nome": "locais_embarque",
+      "linha": 97,
+      "view": "views.locais_embarque"
+    },
+    {
+      "rota": "agente/embarques/<int:local_id>/excluir/",
+      "nome": "excluir_local_embarque",
+      "linha": 98,
+      "view": "views.locais_embarque"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/vendas-externas/",
+      "nome": "vendas_externas",
+      "linha": 99,
+      "view": "views.vendas_externas"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/vendas-externas/<int:venda_id>/liberar/",
+      "nome": "liberar_venda_externa",
+      "linha": 100,
+      "view": "views.vendas_externas"
+    },
+    {
+      "rota": "minhas-reservas/",
+      "nome": "minhas_reservas",
+      "linha": 103,
+      "view": "views.minhas_reservas"
+    },
+    {
+      "rota": "minhas-reservas/<int:reserva_id>/viajante/",
+      "nome": "dados_viajante",
+      "linha": 104,
+      "view": "views.dados_viajante"
+    },
+    {
+      "rota": "minha-conta/favoritos/",
+      "nome": "favoritos",
+      "linha": 107,
+      "view": "views.favoritos"
+    },
+    {
+      "rota": "excursao/<int:id>/favorito/",
+      "nome": "alternar_favorito",
+      "linha": 108,
+      "view": "views.alternar_favorito"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/lista-oficial/",
+      "nome": "lista_oficial",
+      "linha": 110,
+      "view": "views_aprovacao.lista_oficial_view"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/lista-oficial.csv",
+      "nome": "lista_oficial_csv",
+      "linha": 111,
+      "view": "views_aprovacao.lista_oficial_csv"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/comprovacao/",
+      "nome": "baixar_comprovacao",
+      "linha": 112,
+      "view": "views_aprovacao.baixar_comprovacao"
+    },
+    {
+      "rota": "agencias/cadastro/",
+      "nome": "cadastro_agencia",
+      "linha": 114,
+      "view": "views_aprovacao.cadastro_agencia"
+    },
+    {
+      "rota": "agente/verificacao/",
+      "nome": "verificacao_agencia",
+      "linha": 115,
+      "view": "views_aprovacao.verificacao_agencia"
+    },
+    {
+      "rota": "comprovantes/<int:comprovante_id>/",
+      "nome": "baixar_comprovante",
+      "linha": 116,
+      "view": "views_aprovacao.baixar_comprovante"
+    },
+    {
+      "rota": "administracao/agencias/",
+      "nome": "adm_agencias",
+      "linha": 117,
+      "view": "views_aprovacao.adm_agencias"
+    },
+    {
+      "rota": "administracao/agencias/<int:agencia_id>/",
+      "nome": "adm_agencia",
+      "linha": 118,
+      "view": "views_aprovacao.adm_agencia"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/reservas/",
+      "nome": "reservas_excursao",
+      "linha": 121,
+      "view": "views.reservas_excursao"
+    },
+    {
+      "rota": "agente/excursoes/<int:id>/passageiros/",
+      "nome": "passageiros_excursao",
+      "linha": 126,
+      "view": "views.passageiros_excursao"
+    }
+  ],
+  "models": [
+    {
+      "classe": "Agencia",
+      "abstrata": false,
+      "linha": 18,
+      "campos": [
+        {
+          "campo": "nome",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=150)"
+        },
+        {
+          "campo": "status",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=12, choices=StatusAgencia.choices, default=StatusAgencia.APROVADA)"
+        },
+        {
+          "campo": "cnpj",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('CNPJ', max_length=14, blank=True)"
+        },
+        {
+          "campo": "cadastur",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('número do Cadastur', max_length=30, blank=True)"
+        },
+        {
+          "campo": "responsavel",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('responsável', max_length=120, blank=True)"
+        },
+        {
+          "campo": "telefone",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=20, blank=True)"
+        },
+        {
+          "campo": "email",
+          "tipo": "models.EmailField",
+          "definicao": "models.EmailField('e-mail', blank=True)"
+        },
+        {
+          "campo": "enviada_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField('enviada para análise em', null=True, blank=True)"
+        },
+        {
+          "campo": "analisada_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(null=True, blank=True)"
+        },
+        {
+          "campo": "analisada_por",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')"
+        },
+        {
+          "campo": "parecer",
+          "tipo": "models.TextField",
+          "definicao": "models.TextField('parecer do administrador', blank=True)"
+        }
+      ]
+    },
+    {
+      "classe": "ArquivoPrivado",
+      "abstrata": true,
+      "linha": 94,
+      "campos": [
+        {
+          "campo": "arquivo",
+          "tipo": "models.BinaryField",
+          "definicao": "models.BinaryField(editable=False)"
+        },
+        {
+          "campo": "nome_arquivo",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=150)"
+        },
+        {
+          "campo": "tipo_arquivo",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=40)"
+        }
+      ]
+    },
+    {
+      "classe": "ComprovanteAgencia",
+      "abstrata": false,
+      "linha": 105,
+      "campos": [
+        {
+          "campo": "agencia",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Agencia, on_delete=models.CASCADE, related_name='comprovantes')"
+        },
+        {
+          "campo": "tipo",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=10, choices=TipoComprovante.choices)"
+        },
+        {
+          "campo": "numero",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('número do documento', max_length=60)"
+        },
+        {
+          "campo": "validade",
+          "tipo": "models.DateField",
+          "definicao": "models.DateField('válido até', null=True, blank=True)"
+        },
+        {
+          "campo": "enviado_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(auto_now_add=True)"
+        },
+        {
+          "campo": "situacao",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=10, choices=SituacaoComprovante.choices, default=SituacaoComprovante.PENDENTE)"
+        },
+        {
+          "campo": "motivo",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('motivo da recusa', max_length=300, blank=True)"
+        }
+      ]
+    },
+    {
+      "classe": "PerfilUsuario",
+      "abstrata": false,
+      "linha": 137,
+      "campos": [
+        {
+          "campo": "usuario",
+          "tipo": "models.OneToOneField",
+          "definicao": "models.OneToOneField(User, on_delete=models.CASCADE, related_name='perfil')"
+        },
+        {
+          "campo": "tipo",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=20, choices=TipoPerfil.choices)"
+        },
+        {
+          "campo": "agencia",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Agencia, null=True, blank=True, on_delete=models.PROTECT)"
+        },
+        {
+          "campo": "data_nascimento",
+          "tipo": "models.DateField",
+          "definicao": "models.DateField('data de nascimento', null=True, blank=True)"
+        }
+      ]
+    },
+    {
+      "classe": "Excursao",
+      "abstrata": false,
+      "linha": 275,
+      "campos": [
+        {
+          "campo": "titulo",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=200)"
+        },
+        {
+          "campo": "destino",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=150)"
+        },
+        {
+          "campo": "tipo_pacote",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('tipo de pacote', max_length=20, choices=TipoPacote.choices, blank=True, null=True)"
+        },
+        {
+          "campo": "categoria",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('categoria da viagem', max_length=20, choices=CategoriaViagem.choices, blank=True, default='')"
+        },
+        {
+          "campo": "descricao",
+          "tipo": "models.TextField",
+          "definicao": "models.TextField('Descrição do pacote', blank=True, default='')"
+        },
+        {
+          "campo": "roteiro",
+          "tipo": "models.TextField",
+          "definicao": "models.TextField('Roteiro da viagem', blank=True, default='')"
+        },
+        {
+          "campo": "inclusos",
+          "tipo": "models.TextField",
+          "definicao": "models.TextField('Itens inclusos (um por linha)', blank=True, default='')"
+        },
+        {
+          "campo": "data_saida",
+          "tipo": "models.DateField",
+          "definicao": "models.DateField()"
+        },
+        {
+          "campo": "data_retorno",
+          "tipo": "models.DateField",
+          "definicao": "models.DateField(null=True, blank=True)"
+        },
+        {
+          "campo": "valor",
+          "tipo": "models.DecimalField",
+          "definicao": "models.DecimalField(max_digits=10, decimal_places=2)"
+        },
+        {
+          "campo": "capacidade",
+          "tipo": "models.PositiveIntegerField",
+          "definicao": "models.PositiveIntegerField()"
+        },
+        {
+          "campo": "status",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=20, choices=StatusExcursao.choices, default=StatusExcursao.RASCUNHO)"
+        },
+        {
+          "campo": "agencia",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Agencia, on_delete=models.PROTECT)"
+        },
+        {
+          "campo": "modelo_onibus",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey('ModeloOnibus', on_delete=models.SET_NULL, null=True, blank=True, related_name='excursoes', verbose_name='modelo de ônibus')"
+        }
+      ]
+    },
+    {
+      "classe": "ModeloOnibus",
+      "abstrata": false,
+      "linha": 375,
+      "campos": [
+        {
+          "campo": "agencia",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Agencia, on_delete=models.CASCADE, related_name='modelos_onibus')"
+        },
+        {
+          "campo": "nome",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('nome do modelo', max_length=80)"
+        },
+        {
+          "campo": "poltronas_andar_1",
+          "tipo": "models.PositiveSmallIntegerField",
+          "definicao": "models.PositiveSmallIntegerField('poltronas no andar inferior (ou único)', help_text='Ônibus comum: todas as poltronas ficam aqui.')"
+        },
+        {
+          "campo": "poltronas_andar_2",
+          "tipo": "models.PositiveSmallIntegerField",
+          "definicao": "models.PositiveSmallIntegerField('poltronas no andar superior', default=0, help_text='Só para ônibus de dois andares (DD). Deixe 0 no ônibus comum.')"
+        }
+      ]
+    },
+    {
+      "classe": "LocalEmbarque",
+      "abstrata": false,
+      "linha": 417,
+      "campos": [
+        {
+          "campo": "agencia",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Agencia, on_delete=models.CASCADE, related_name='locais_embarque')"
+        },
+        {
+          "campo": "nome",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('local', max_length=200)"
+        },
+        {
+          "campo": "referencia",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('referência (opcional)', max_length=200, blank=True)"
+        }
+      ]
+    },
+    {
+      "classe": "PontoEmbarque",
+      "abstrata": false,
+      "linha": 435,
+      "campos": [
+        {
+          "campo": "local",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=200)"
+        },
+        {
+          "campo": "horario",
+          "tipo": "models.TimeField",
+          "definicao": "models.TimeField()"
+        },
+        {
+          "campo": "excursao",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name='pontos_embarque')"
+        }
+      ]
+    },
+    {
+      "classe": "Assento",
+      "abstrata": false,
+      "linha": 450,
+      "campos": [
+        {
+          "campo": "excursao",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name='assentos')"
+        },
+        {
+          "campo": "numero",
+          "tipo": "models.PositiveSmallIntegerField",
+          "definicao": "models.PositiveSmallIntegerField('número da poltrona')"
+        },
+        {
+          "campo": "andar",
+          "tipo": "models.PositiveSmallIntegerField",
+          "definicao": "models.PositiveSmallIntegerField(default=1)"
+        }
+      ]
+    },
+    {
+      "classe": "Reserva",
+      "abstrata": false,
+      "linha": 484,
+      "campos": [
+        {
+          "campo": "data_reserva",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(auto_now_add=True)"
+        },
+        {
+          "campo": "passageiro",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(User, on_delete=models.PROTECT, related_name='reservas_sire')"
+        },
+        {
+          "campo": "excursao",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Excursao, on_delete=models.PROTECT, related_name='reservas')"
+        },
+        {
+          "campo": "ponto_embarque",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(PontoEmbarque, on_delete=models.PROTECT)"
+        },
+        {
+          "campo": "assento",
+          "tipo": "models.OneToOneField",
+          "definicao": "models.OneToOneField(Assento, on_delete=models.PROTECT, null=True, blank=True, related_name='reserva')"
+        },
+        {
+          "campo": "nome_viajante",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('nome completo do viajante', max_length=150, blank=True)"
+        },
+        {
+          "campo": "nascimento_viajante",
+          "tipo": "models.DateField",
+          "definicao": "models.DateField('data de nascimento', null=True, blank=True)"
+        },
+        {
+          "campo": "telefone_viajante",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('telefone (WhatsApp)', max_length=20, blank=True)"
+        },
+        {
+          "campo": "titular",
+          "tipo": "models.BooleanField",
+          "definicao": "models.BooleanField('comprador (titular da conta)', default=False)"
+        },
+        {
+          "campo": "rg_numero",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('RG', max_length=20, blank=True)"
+        },
+        {
+          "campo": "rg_orgao",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('órgão emissor do RG', max_length=20, blank=True)"
+        },
+        {
+          "campo": "cpf",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('CPF', max_length=11, blank=True)"
+        }
+      ]
+    },
+    {
+      "classe": "VendaExterna",
+      "abstrata": false,
+      "linha": 595,
+      "campos": [
+        {
+          "campo": "excursao",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name='vendas_externas')"
+        },
+        {
+          "campo": "nome_passageiro",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('nome do passageiro', max_length=120)"
+        },
+        {
+          "campo": "observacao",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('canal ou observação (opcional)', max_length=200, blank=True, help_text='Ex.: venda no balcão, WhatsApp, parceiro. Não informe dados de pagamento.')"
+        },
+        {
+          "campo": "nascimento",
+          "tipo": "models.DateField",
+          "definicao": "models.DateField('data de nascimento', null=True, blank=True)"
+        },
+        {
+          "campo": "rg_numero",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('RG', max_length=20, blank=True)"
+        },
+        {
+          "campo": "rg_orgao",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('órgão emissor do RG', max_length=20, blank=True)"
+        },
+        {
+          "campo": "cpf",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('CPF', max_length=11, blank=True)"
+        },
+        {
+          "campo": "ponto_embarque",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(PontoEmbarque, on_delete=models.PROTECT, null=True, blank=True, verbose_name='embarque')"
+        },
+        {
+          "campo": "assento",
+          "tipo": "models.OneToOneField",
+          "definicao": "models.OneToOneField(Assento, on_delete=models.PROTECT, null=True, blank=True, related_name='venda_externa')"
+        },
+        {
+          "campo": "registrada_por",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)"
+        },
+        {
+          "campo": "registrada_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(auto_now_add=True)"
+        }
+      ]
+    },
+    {
+      "classe": "FotoExcursao",
+      "abstrata": false,
+      "linha": 658,
+      "campos": [
+        {
+          "campo": "excursao",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name='fotos')"
+        },
+        {
+          "campo": "drive_id",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('ID no Google Drive', max_length=128, unique=True)"
+        },
+        {
+          "campo": "criada_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(auto_now_add=True)"
+        }
+      ]
+    },
+    {
+      "classe": "Favorito",
+      "abstrata": false,
+      "linha": 675,
+      "campos": [
+        {
+          "campo": "usuario",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(User, on_delete=models.CASCADE, related_name='favoritos')"
+        },
+        {
+          "campo": "excursao",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(Excursao, on_delete=models.CASCADE, related_name='favoritada_por')"
+        },
+        {
+          "campo": "criado_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(auto_now_add=True)"
+        }
+      ]
+    },
+    {
+      "classe": "ComprovacaoViagem",
+      "abstrata": false,
+      "linha": 698,
+      "campos": [
+        {
+          "campo": "excursao",
+          "tipo": "models.OneToOneField",
+          "definicao": "models.OneToOneField(Excursao, on_delete=models.CASCADE, related_name='comprovacao')"
+        },
+        {
+          "campo": "orgao",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('órgão', max_length=6, choices=OrgaoRegulador.choices)"
+        },
+        {
+          "campo": "numero",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField('nº da licença de viagem ou protocolo do comunicado', max_length=60)"
+        },
+        {
+          "campo": "assinatura_lista",
+          "tipo": "models.CharField",
+          "definicao": "models.CharField(max_length=64)"
+        },
+        {
+          "campo": "passageiros_na_lista",
+          "tipo": "models.PositiveIntegerField",
+          "definicao": "models.PositiveIntegerField()"
+        },
+        {
+          "campo": "enviada_em",
+          "tipo": "models.DateTimeField",
+          "definicao": "models.DateTimeField(auto_now=True)"
+        },
+        {
+          "campo": "enviada_por",
+          "tipo": "models.ForeignKey",
+          "definicao": "models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='+')"
+        }
+      ]
+    }
+  ]
+}

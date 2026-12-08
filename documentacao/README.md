@@ -10,6 +10,8 @@ A baseline ER-SIRE 2.1 é a referência histórica; os documentos incluem adendo
 
 ## Ordem sugerida de leitura
 
+**Auditoria de 08/12/2026:** o confronto com o site no commit live `720dc3e` identificou cobertura documental parcial: requisitos de extensões dispersos, identificadores reutilizados e diagramas históricos sem representação completa da versão atual. Consulte o [relatório com correções propostas](auditoria-site-2026-12-08/RELATORIO.md) e a [matriz das 46 rotas](auditoria-site-2026-12-08/matriz-rotas.md). Essa auditoria não declara nova aprovação funcional nem altera os requisitos oficiais.
+
 | Material completo | Função |
 | --- | --- |
 | [Monografia em revisão](01-monografia-em-revisao.pdf) | Texto revisado com 180 páginas, incluindo os apêndices A–G; referências e elementos institucionais ainda têm pendências explicitadas na avaliação. |
